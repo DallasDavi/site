@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clube do Livro — Comunidade de Leitores</title>
+  <title>Clube de Resenhas — Comunidade de Leitores</title>
   <style>
     :root {
       --bg: #FAF7F2;
@@ -945,6 +945,36 @@
       gap: 0.75rem;
     }
 
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      background: var(--surface-alt);
+      padding: 0.3rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .auth-tab {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1005,7 +1035,7 @@
       <button class="brand" id="btnHome" type="button">
         <span class="brand-icon">CR</span>
         <span>
-          <span class="brand-title">Clube do Livro</span>
+          <span class="brand-title">Clube de Resenhas</span>
           <span class="brand-sub">Avaliações de 0 a 11 e debates literários</span>
         </span>
       </button>
@@ -1032,22 +1062,30 @@
   <div class="modal-backdrop" id="loginModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
       <div class="modal-header">
-        <h2 id="loginModalTitle">Entrar com seu e-mail</h2>
+        <h2 id="loginModalTitle">Acessar sua conta</h2>
         <button type="button" class="btn btn-ghost btn-sm" id="closeLoginModal">Fechar</button>
       </div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="tabAuthLogin" data-auth-mode="login">Entrar</button>
+        <button type="button" class="auth-tab" id="tabAuthSignup" data-auth-mode="signup">Criar conta</button>
+      </div>
       <p class="panel-sub" id="loginModalDesc">
-        Digite apenas seu e-mail para acessar sua conta, dar notas de 0 a 11 e salvar suas resenhas.
+        Entre direto com seu e-mail e uma senha curta — sem precisar abrir o e-mail.
       </p>
       <form id="loginForm">
         <div class="form-group">
           <label for="loginEmail">E-mail</label>
-          <input class="input" type="email" id="loginEmail" required placeholder="voce@exemplo.com" />
+          <input class="input" type="email" id="loginEmail" required placeholder="voce@exemplo.com" autocomplete="email" />
         </div>
-        <div class="form-group" id="loginNameGroup">
-          <label for="loginName">Nome público no clube (opcional no primeiro acesso)</label>
+        <div class="form-group">
+          <label for="loginPassword">Senha curta (mínimo 6 caracteres)</label>
+          <input class="input" type="password" id="loginPassword" required minlength="6" placeholder="Ex.: 123456 ou uma palavra fácil" autocomplete="current-password" />
+        </div>
+        <div class="form-group" id="loginNameGroup" style="display:none;">
+          <label for="loginName">Nome público no clube (opcional)</label>
           <input class="input" type="text" id="loginName" maxlength="40" placeholder="Como outros leitores vão te ver" />
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%" id="loginSubmitBtn">Continuar com e-mail</button>
+        <button type="submit" class="btn btn-primary" style="width:100%" id="loginSubmitBtn">Entrar</button>
       </form>
     </div>
   </div>
@@ -1127,6 +1165,10 @@
         <div class="form-group">
           <label for="profileCurrentReading">Lendo agora (opcional)</label>
           <input class="input" type="text" id="profileCurrentReading" maxlength="80" placeholder="Ex.: Grande Sertão: Veredas" />
+        </div>
+        <div class="form-group">
+          <label for="profileNewPassword">Definir ou trocar senha (opcional, mín. 6 caracteres)</label>
+          <input class="input" type="password" id="profileNewPassword" minlength="6" placeholder="Deixe em branco para manter a atual" autocomplete="new-password" />
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%" id="profileSubmitBtn">Salvar perfil</button>
       </form>
@@ -1221,7 +1263,7 @@
     };
 
     const USE_SUPABASE = Boolean(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
-    const STORAGE_KEY = "clube_livros_demo_v1";
+    const STORAGE_KEY = "clube_resenhas_demo_v1";
 
     const COVER_GRADIENTS = [
       "linear-gradient(135deg, #2C3E50 0%, #B44B2A 100%)",
@@ -1349,6 +1391,7 @@
       replyingToId: null,
       confirmDeleteBookId: null,
       confirmDeleteUserBookId: null,
+      authMode: "login",
       supabase: null,
       authUser: null,
       data: USE_SUPABASE
@@ -1544,32 +1587,90 @@
     }
 
     /* ================= AÇÕES ================= */
+    function setAuthMode(mode) {
+      state.authMode = mode === "signup" ? "signup" : "login";
+      const isSignup = state.authMode === "signup";
+      document.getElementById("tabAuthLogin").classList.toggle("active", !isSignup);
+      document.getElementById("tabAuthSignup").classList.toggle("active", isSignup);
+      document.getElementById("loginNameGroup").style.display = isSignup ? "block" : "none";
+      document.getElementById("loginSubmitBtn").textContent = isSignup ? "Criar conta e entrar" : "Entrar";
+      document.getElementById("loginPassword").setAttribute("autocomplete", isSignup ? "new-password" : "current-password");
+      document.getElementById("loginModalDesc").textContent = isSignup
+        ? "Crie sua conta com e-mail e uma senha curta (mín. 6 caracteres) — entra na hora."
+        : "Entre direto com seu e-mail e senha — sem precisar abrir o e-mail.";
+    }
+
     async function handleLoginSubmit(e) {
       e.preventDefault();
       const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
       const displayNameInput = document.getElementById("loginName").value.trim();
-      if (!email) return;
+      if (!email || !password) return;
+
+      if (password.length < 6) {
+        showToast("A senha precisa ter pelo menos 6 caracteres.");
+        return;
+      }
 
       if (USE_SUPABASE) {
         const submitBtn = document.getElementById("loginSubmitBtn");
+        const isSignup = state.authMode === "signup";
         submitBtn.disabled = true;
-        submitBtn.textContent = "Enviando link...";
-        const { error } = await state.supabase.auth.signInWithOtp({
-          email,
-          options: {
-            emailRedirectTo: window.location.href,
-            data: displayNameInput ? { display_name: displayNameInput } : undefined
+        submitBtn.textContent = isSignup ? "Criando conta..." : "Entrando...";
+        try {
+          if (isSignup) {
+            const { data, error } = await state.supabase.auth.signUp({
+              email,
+              password,
+              options: {
+                data: displayNameInput ? { display_name: displayNameInput } : undefined
+              }
+            });
+            if (error) {
+              const msg = /already registered/i.test(error.message)
+                ? "Este e-mail já tem conta. Troque para a aba Entrar."
+                : error.message;
+              showToast("Erro ao criar conta: " + msg);
+              return;
+            }
+            if (!data.session) {
+              closeModal("loginModal");
+              showToast("Conta criada! Desative 'Confirm email' no Supabase para entrar na hora sem confirmar e-mail.");
+              return;
+            }
+            state.authUser = data.session.user;
+            state.data.currentUserId = data.session.user.id;
+            await fetchSupabaseData();
+            closeModal("loginModal");
+            document.getElementById("loginForm").reset();
+            showToast("Conta criada! Bem-vindo(a) ao clube.");
+            render();
+            return;
+          } else {
+            const { data, error } = await state.supabase.auth.signInWithPassword({ email, password });
+            if (error) {
+              const msg = /invalid login credentials/i.test(error.message)
+                ? "E-mail ou senha incorretos (se ainda não tem conta, clique em Criar conta)."
+                : error.message;
+              showToast(msg);
+              return;
+            }
+            state.authUser = data.session.user;
+            state.data.currentUserId = data.session.user.id;
+            await fetchSupabaseData();
+            closeModal("loginModal");
+            document.getElementById("loginForm").reset();
+            showToast("Login realizado!");
+            render();
+            return;
           }
-        });
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Continuar com e-mail";
-        if (error) {
-          showToast("Erro ao enviar link: " + error.message);
+        } catch (err) {
+          showToast("Erro ao autenticar: " + (err && err.message ? err.message : err));
           return;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = state.authMode === "signup" ? "Criar conta e entrar" : "Entrar";
         }
-        closeModal("loginModal");
-        showToast("Link de acesso enviado para " + email + "! Confira sua caixa de entrada.");
-        return;
       }
 
       // Modo Demonstração
@@ -1798,6 +1899,18 @@
             showToast("Erro ao atualizar perfil: " + error.message);
             return;
           }
+          const newPassword = document.getElementById("profileNewPassword").value;
+          if (newPassword) {
+            if (newPassword.length < 6) {
+              showToast("A nova senha precisa ter pelo menos 6 caracteres.");
+              return;
+            }
+            const { error: pwdErr } = await state.supabase.auth.updateUser({ password: newPassword });
+            if (pwdErr) {
+              showToast("Perfil salvo, mas erro ao salvar senha: " + pwdErr.message);
+              return;
+            }
+          }
           await fetchSupabaseData();
         } catch (err) {
           showToast("Erro ao atualizar perfil: " + (err && err.message ? err.message : err));
@@ -1945,6 +2058,7 @@
       document.getElementById("profileFavoriteGenre").value = user.favorite_genre || "";
       document.getElementById("profileCurrentReading").value = user.current_reading || "";
       document.getElementById("profileReadingGoal").value = user.reading_goal || "";
+      document.getElementById("profileNewPassword").value = "";
       openModal("profileModal");
     }
 
@@ -2689,6 +2803,9 @@
       });
     });
 
+    document.querySelectorAll("[data-auth-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => setAuthMode(btn.dataset.authMode));
+    });
     document.getElementById("loginForm").addEventListener("submit", handleLoginSubmit);
     document.getElementById("bookForm").addEventListener("submit", handleSaveBook);
     document.getElementById("profileForm").addEventListener("submit", handleSaveProfile);
@@ -2699,8 +2816,7 @@
       if (USE_SUPABASE) {
         const banner = document.getElementById("demoBanner");
         if (banner) banner.style.display = "none";
-        document.getElementById("loginModalDesc").textContent =
-          "Digite seu e-mail e enviaremos um link mágico de acesso — sem precisar criar senha.";
+        setAuthMode("login");
         await initSupabase();
       } else {
         loadDemoState();
