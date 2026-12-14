@@ -967,7 +967,7 @@
           </div>
           <div class="form-group">
             <label for="bookCoverUrl">URL da capa (opcional)</label>
-            <input class="input" type="url" id="bookCoverUrl" placeholder="https://..." />
+            <input class="input" type="text" id="bookCoverUrl" placeholder="https://..." />
           </div>
         </div>
         <div class="form-group">
@@ -1143,7 +1143,10 @@
       replyingToId: null,
       confirmDeleteBookId: null,
       supabase: null,
-      data: defaultDemoData()
+      authUser: null,
+      data: USE_SUPABASE
+        ? { currentUserId: null, profiles: [], books: [], ratings: [], comments: [] }
+        : defaultDemoData()
     };
 
     /* ================= PERSISTÊNCIA DEMO ================= */
@@ -1182,23 +1185,32 @@
     }
 
     async function initSupabase() {
-      await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js");
-      state.supabase = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+      try {
+        await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2");
+        const cleanUrl = CONFIG.SUPABASE_URL.trim().replace(/\/rest\/v1\/?$/i, "").replace(/\/+$/, "");
+        state.supabase = window.supabase.createClient(cleanUrl, CONFIG.SUPABASE_ANON_KEY.trim());
 
-      const { data: sessionData } = await state.supabase.auth.getSession();
-      if (sessionData && sessionData.session && sessionData.session.user) {
-        state.data.currentUserId = sessionData.session.user.id;
-      } else {
-        state.data.currentUserId = null;
-      }
+        const { data: sessionData } = await state.supabase.auth.getSession();
+        if (sessionData && sessionData.session && sessionData.session.user) {
+          state.authUser = sessionData.session.user;
+          state.data.currentUserId = sessionData.session.user.id;
+        } else {
+          state.authUser = null;
+          state.data.currentUserId = null;
+        }
 
-      state.supabase.auth.onAuthStateChange(async (_event, session) => {
-        state.data.currentUserId = session && session.user ? session.user.id : null;
+        state.supabase.auth.onAuthStateChange(async (_event, session) => {
+          state.authUser = session && session.user ? session.user : null;
+          state.data.currentUserId = state.authUser ? state.authUser.id : null;
+          await fetchSupabaseData();
+          render();
+        });
+
         await fetchSupabaseData();
-        render();
-      });
-
-      await fetchSupabaseData();
+      } catch (err) {
+        console.error("Erro ao inicializar Supabase:", err);
+        showToast("Erro ao conectar ao Supabase: " + (err && err.message ? err.message : err));
+      }
     }
 
     async function fetchSupabaseData() {
@@ -1231,7 +1243,21 @@
 
     function getCurrentUser() {
       if (!state.data.currentUserId) return null;
-      return state.data.profiles.find((p) => p.id === state.data.currentUserId) || null;
+      const found = state.data.profiles.find((p) => p.id === state.data.currentUserId);
+      if (found) return found;
+      if (state.authUser && state.authUser.id === state.data.currentUserId) {
+        const email = state.authUser.email || "";
+        const fallbackName = (state.authUser.user_metadata && state.authUser.user_metadata.display_name) ||
+          (email ? email.split("@")[0] : "Leitor");
+        return {
+          id: state.authUser.id,
+          email,
+          display_name: fallbackName,
+          bio: "",
+          is_moderator: email.toLowerCase() === CONFIG.MODERATOR_EMAIL.toLowerCase()
+        };
+      }
+      return null;
     }
 
     function isModerator(user) {
@@ -1380,15 +1406,32 @@
       if (!payload.title || !payload.author || !payload.synopsis) return;
 
       if (USE_SUPABASE) {
-        const query = editId
-          ? state.supabase.from("books").update(payload).eq("id", editId)
-          : state.supabase.from("books").insert([{ ...payload, created_by: user.id }]);
-        const { error } = await query;
-        if (error) {
-          showToast("Erro ao salvar livro: " + error.message);
+        if (!state.supabase) {
+          showToast("Conexão com o Supabase não inicializada. Recarregue a página.");
           return;
         }
-        await fetchSupabaseData();
+        const submitBtn = document.getElementById("bookSubmitBtn");
+        const prevText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Publicando...";
+        try {
+          const query = editId
+            ? state.supabase.from("books").update(payload).eq("id", editId)
+            : state.supabase.from("books").insert([{ ...payload, created_by: user.id }]);
+          const { error } = await query;
+          if (error) {
+            showToast("Erro ao salvar livro: " + error.message);
+            return;
+          }
+          await fetchSupabaseData();
+        } catch (err) {
+          console.error("Erro ao salvar livro:", err);
+          showToast("Erro ao salvar livro: " + (err && err.message ? err.message : err));
+          return;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = prevText;
+        }
       } else {
         if (editId) {
           const idx = state.data.books.findIndex((b) => b.id === editId);
@@ -2143,6 +2186,7 @@
     });
 
     document.getElementById("btnQuickMod").addEventListener("click", () => {
+      if (USE_SUPABASE) return;
       state.data.currentUserId = "u_mod";
       saveDemoState();
       showToast("Modo Moderador ativado — você pode adicionar e editar livros.");
@@ -2150,6 +2194,7 @@
     });
 
     document.getElementById("btnQuickReader").addEventListener("click", () => {
+      if (USE_SUPABASE) return;
       state.data.currentUserId = "u_clara";
       saveDemoState();
       showToast("Logado como Clara Mendes (leitora comum).");
@@ -2173,6 +2218,8 @@
     /* ================= INICIALIZAÇÃO ================= */
     async function boot() {
       if (USE_SUPABASE) {
+        const banner = document.getElementById("demoBanner");
+        if (banner) banner.style.display = "none";
         document.getElementById("loginModalDesc").textContent =
           "Digite seu e-mail e enviaremos um link mágico de acesso — sem precisar criar senha.";
         await initSupabase();
