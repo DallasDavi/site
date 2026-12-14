@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clube do Livro — Comunidade de Leitores</title>
+  <title>Clube de Resenhas — Comunidade de Leitores</title>
   <style>
     :root {
       --bg: #FAF7F2;
@@ -773,6 +773,119 @@
       text-decoration: underline;
     }
 
+    /* Estante pessoal e detalhes do perfil */
+    .profile-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+
+    .profile-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .profile-pill strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .personal-shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .personal-book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .personal-book-cover {
+      height: 115px;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0.65rem 0.85rem;
+    }
+
+    .personal-book-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 17, 14, 0.72), rgba(20, 17, 14, 0.08));
+    }
+
+    .personal-book-cover > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .personal-book-body {
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+
+    .personal-book-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .personal-book-meta {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .personal-book-notes {
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+      margin-top: 0.35rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--border);
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+
+    .personal-book-actions {
+      display: flex;
+      gap: 0.45rem;
+      margin-top: auto;
+      padding-top: 0.65rem;
+    }
+
     /* Modal */
     .modal-backdrop {
       position: fixed;
@@ -791,7 +904,9 @@
 
     .modal {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
       background: var(--surface);
       border-radius: var(--radius);
       box-shadow: var(--shadow-lg);
@@ -888,9 +1003,9 @@
   <header class="topbar">
     <div class="topbar-inner">
       <button class="brand" id="btnHome" type="button">
-        <span class="brand-icon">CL</span>
+        <span class="brand-icon">CR</span>
         <span>
-          <span class="brand-title">Clube do Livro</span>
+          <span class="brand-title">Clube de Resenhas</span>
           <span class="brand-sub">Avaliações de 0 a 11 e debates literários</span>
         </span>
       </button>
@@ -956,19 +1071,23 @@
             <input class="input" type="text" id="bookAuthor" required placeholder="Ex.: Clarice Lispector" />
           </div>
           <div class="form-group">
-            <label for="bookYear">Ano</label>
-            <input class="input" type="number" id="bookYear" min="1000" max="2100" placeholder="1977" />
+            <label for="bookPublisher">Editora</label>
+            <input class="input" type="text" id="bookPublisher" placeholder="Ex.: Rocco, Companhia das Letras" />
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
+            <label for="bookPages">Quantidade de páginas</label>
+            <input class="input" type="number" id="bookPages" min="1" max="20000" placeholder="Ex.: 256" />
+          </div>
+          <div class="form-group">
             <label for="bookGenre">Gênero</label>
             <input class="input" type="text" id="bookGenre" required placeholder="Ex.: Ficção, Fantasia, Clássico" />
           </div>
-          <div class="form-group">
-            <label for="bookCoverUrl">URL da capa (opcional)</label>
-            <input class="input" type="text" id="bookCoverUrl" placeholder="https://..." />
-          </div>
+        </div>
+        <div class="form-group">
+          <label for="bookCoverUrl">URL da capa (opcional)</label>
+          <input class="input" type="text" id="bookCoverUrl" placeholder="https://..." />
         </div>
         <div class="form-group">
           <label for="bookSynopsis">Sinopse / texto de abertura do moderador</label>
@@ -993,9 +1112,92 @@
         </div>
         <div class="form-group">
           <label for="profileBio">Bio literária</label>
-          <textarea class="textarea" id="profileBio" rows="3" maxlength="200" placeholder="Conte seus gêneros favoritos ou o que você está lendo..."></textarea>
+          <textarea class="textarea" id="profileBio" rows="3" maxlength="260" placeholder="Conte um pouco sobre você, o que gosta de ler ou suas referências..."></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%">Salvar perfil</button>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="profileFavoriteGenre">Gênero favorito (opcional)</label>
+            <input class="input" type="text" id="profileFavoriteGenre" maxlength="50" placeholder="Ex.: Ficção Científica, Romance" />
+          </div>
+          <div class="form-group">
+            <label for="profileReadingGoal">Meta de livros no ano (opcional)</label>
+            <input class="input" type="number" id="profileReadingGoal" min="1" max="500" placeholder="Ex.: 24" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="profileCurrentReading">Lendo agora (opcional)</label>
+          <input class="input" type="text" id="profileCurrentReading" maxlength="80" placeholder="Ex.: Grande Sertão: Veredas" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%" id="profileSubmitBtn">Salvar perfil</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Adicionar / Editar Leitura Pessoal (apenas no perfil do usuário) -->
+  <div class="modal-backdrop" id="userBookModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="userBookModalTitle">
+      <div class="modal-header">
+        <h2 id="userBookModalTitle">Adicionar leitura feita</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeUserBookModal">Fechar</button>
+      </div>
+      <p class="panel-sub" style="margin-bottom:0.9rem;">
+        Este livro aparece apenas na sua estante pessoal de perfil (visível para quem visitar seu perfil, sem aparecer na aba principal do clube).
+      </p>
+      <form id="userBookForm">
+        <input type="hidden" id="userBookEditId" />
+        <div class="form-group">
+          <label for="userBookTitle">Título do livro</label>
+          <input class="input" type="text" id="userBookTitle" required placeholder="Ex.: Memórias Póstumas de Brás Cubas" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="userBookAuthor">Autor(a)</label>
+            <input class="input" type="text" id="userBookAuthor" required placeholder="Ex.: Machado de Assis" />
+          </div>
+          <div class="form-group">
+            <label for="userBookPublisher">Editora</label>
+            <input class="input" type="text" id="userBookPublisher" placeholder="Ex.: Antofágica" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="userBookPages">Quantidade de páginas</label>
+            <input class="input" type="number" id="userBookPages" min="1" max="20000" placeholder="Ex.: 320" />
+          </div>
+          <div class="form-group">
+            <label for="userBookGenre">Gênero (opcional)</label>
+            <input class="input" type="text" id="userBookGenre" placeholder="Ex.: Clássico, Fantasia" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="userBookScore">Minha nota (0 a 11, opcional)</label>
+            <select class="select" id="userBookScore" style="width:100%">
+              <option value="">Sem nota</option>
+              <option value="11">11 / 11</option>
+              <option value="10">10 / 11</option>
+              <option value="9">9 / 11</option>
+              <option value="8">8 / 11</option>
+              <option value="7">7 / 11</option>
+              <option value="6">6 / 11</option>
+              <option value="5">5 / 11</option>
+              <option value="4">4 / 11</option>
+              <option value="3">3 / 11</option>
+              <option value="2">2 / 11</option>
+              <option value="1">1 / 11</option>
+              <option value="0">0 / 11</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="userBookCoverUrl">URL da capa (opcional)</label>
+            <input class="input" type="text" id="userBookCoverUrl" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="userBookNotes">Minhas impressões / resenha (opcional)</label>
+          <textarea class="textarea" id="userBookNotes" rows="3" placeholder="O que você achou desta leitura?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%" id="userBookSubmitBtn">Salvar na minha estante</button>
       </form>
     </div>
   </div>
@@ -1060,7 +1262,8 @@
             id: "b_1",
             title: "Dom Casmurro",
             author: "Machado de Assis",
-            year: 1899,
+            publisher: "Garnier",
+            pages: 256,
             genre: "Clássico Brasileiro",
             cover_url: "",
             gradient: COVER_GRADIENTS[0],
@@ -1071,7 +1274,8 @@
             id: "b_2",
             title: "Duna",
             author: "Frank Herbert",
-            year: 1965,
+            publisher: "Aleph",
+            pages: 680,
             genre: "Ficção Científica",
             cover_url: "",
             gradient: COVER_GRADIENTS[4],
@@ -1082,7 +1286,8 @@
             id: "b_3",
             title: "Torto Arado",
             author: "Itamar Vieira Junior",
-            year: 2019,
+            publisher: "Todavia",
+            pages: 264,
             genre: "Romance Contemporâneo",
             cover_url: "",
             gradient: COVER_GRADIENTS[1],
@@ -1097,6 +1302,7 @@
           { book_id: "b_2", user_id: "u_clara", score: 8 },
           { book_id: "b_3", user_id: "u_clara", score: 10 }
         ],
+        userBooks: [],
         comments: [
           {
             id: "c_1",
@@ -1142,10 +1348,11 @@
       sort: "recent",
       replyingToId: null,
       confirmDeleteBookId: null,
+      confirmDeleteUserBookId: null,
       supabase: null,
       authUser: null,
       data: USE_SUPABASE
-        ? { currentUserId: null, profiles: [], books: [], ratings: [], comments: [] }
+        ? { currentUserId: null, profiles: [], books: [], ratings: [], comments: [], userBooks: [] }
         : defaultDemoData()
     };
 
@@ -1215,11 +1422,12 @@
 
     async function fetchSupabaseData() {
       if (!state.supabase) return;
-      const [booksRes, profilesRes, ratingsRes, commentsRes] = await Promise.all([
+      const [booksRes, profilesRes, ratingsRes, commentsRes, userBooksRes] = await Promise.all([
         state.supabase.from("books").select("*").order("created_at", { ascending: false }),
         state.supabase.from("profiles").select("*"),
         state.supabase.from("ratings").select("*"),
-        state.supabase.from("comments").select("*").order("created_at", { ascending: true })
+        state.supabase.from("comments").select("*").order("created_at", { ascending: true }),
+        state.supabase.from("user_books").select("*").order("created_at", { ascending: false })
       ]);
 
       state.data.books = (booksRes.data || []).map((b, idx) => ({
@@ -1229,6 +1437,10 @@
       state.data.profiles = profilesRes.data || [];
       state.data.ratings = ratingsRes.data || [];
       state.data.comments = commentsRes.data || [];
+      state.data.userBooks = (userBooksRes.data || []).map((b, idx) => ({
+        ...b,
+        gradient: COVER_GRADIENTS[(idx + 2) % COVER_GRADIENTS.length]
+      }));
     }
 
     /* ================= HELPERS ================= */
@@ -1239,6 +1451,14 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function formatBookMeta(book) {
+      const parts = [];
+      if (book.author) parts.push(escapeHtml(book.author));
+      if (book.publisher) parts.push(escapeHtml(book.publisher));
+      if (book.pages) parts.push(`${escapeHtml(book.pages)} págs.`);
+      return parts.join(" · ");
     }
 
     function getCurrentUser() {
@@ -1397,7 +1617,8 @@
       const payload = {
         title: document.getElementById("bookTitle").value.trim(),
         author: document.getElementById("bookAuthor").value.trim(),
-        year: Number(document.getElementById("bookYear").value) || null,
+        publisher: document.getElementById("bookPublisher").value.trim(),
+        pages: Number(document.getElementById("bookPages").value) || null,
         genre: document.getElementById("bookGenre").value.trim(),
         cover_url: document.getElementById("bookCoverUrl").value.trim(),
         synopsis: document.getElementById("bookSynopsis").value.trim()
@@ -1556,26 +1777,138 @@
       if (!user) return;
       const display_name = document.getElementById("profileDisplayName").value.trim();
       const bio = document.getElementById("profileBio").value.trim();
+      const favorite_genre = document.getElementById("profileFavoriteGenre").value.trim();
+      const current_reading = document.getElementById("profileCurrentReading").value.trim();
+      const reading_goal_raw = document.getElementById("profileReadingGoal").value.trim();
+      const reading_goal = reading_goal_raw ? Number(reading_goal_raw) : null;
       if (!display_name) return;
 
+      const updateFields = { display_name, bio, favorite_genre, current_reading, reading_goal };
+
       if (USE_SUPABASE) {
-        const { error } = await state.supabase
-          .from("profiles")
-          .update({ display_name, bio })
-          .eq("id", user.id);
-        if (error) {
-          showToast("Erro ao atualizar perfil: " + error.message);
+        const btn = document.getElementById("profileSubmitBtn");
+        btn.disabled = true;
+        btn.textContent = "Salvando...";
+        try {
+          const { error } = await state.supabase
+            .from("profiles")
+            .update(updateFields)
+            .eq("id", user.id);
+          if (error) {
+            showToast("Erro ao atualizar perfil: " + error.message);
+            return;
+          }
+          await fetchSupabaseData();
+        } catch (err) {
+          showToast("Erro ao atualizar perfil: " + (err && err.message ? err.message : err));
           return;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Salvar perfil";
         }
-        await fetchSupabaseData();
       } else {
-        user.display_name = display_name;
-        user.bio = bio;
+        Object.assign(user, updateFields);
         saveDemoState();
       }
 
       closeModal("profileModal");
       showToast("Perfil atualizado!");
+      render();
+    }
+
+    async function handleSaveUserBook(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) {
+        openModal("loginModal");
+        return;
+      }
+
+      const editId = document.getElementById("userBookEditId").value;
+      const scoreRaw = document.getElementById("userBookScore").value;
+      const payload = {
+        title: document.getElementById("userBookTitle").value.trim(),
+        author: document.getElementById("userBookAuthor").value.trim(),
+        publisher: document.getElementById("userBookPublisher").value.trim(),
+        pages: Number(document.getElementById("userBookPages").value) || null,
+        genre: document.getElementById("userBookGenre").value.trim(),
+        cover_url: document.getElementById("userBookCoverUrl").value.trim(),
+        score: scoreRaw === "" ? null : Number(scoreRaw),
+        notes: document.getElementById("userBookNotes").value.trim()
+      };
+
+      if (!payload.title || !payload.author) return;
+
+      if (USE_SUPABASE) {
+        const btn = document.getElementById("userBookSubmitBtn");
+        const prevText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Salvando...";
+        try {
+          const query = editId
+            ? state.supabase.from("user_books").update(payload).eq("id", editId).eq("user_id", user.id)
+            : state.supabase.from("user_books").insert([{ ...payload, user_id: user.id }]);
+          const { error } = await query;
+          if (error) {
+            showToast("Erro ao salvar leitura: " + error.message);
+            return;
+          }
+          await fetchSupabaseData();
+        } catch (err) {
+          showToast("Erro ao salvar leitura: " + (err && err.message ? err.message : err));
+          return;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = prevText;
+        }
+      } else {
+        if (!Array.isArray(state.data.userBooks)) state.data.userBooks = [];
+        if (editId) {
+          const idx = state.data.userBooks.findIndex((b) => b.id === editId && b.user_id === user.id);
+          if (idx !== -1) state.data.userBooks[idx] = { ...state.data.userBooks[idx], ...payload };
+        } else {
+          state.data.userBooks.unshift({
+            id: "ub_" + Date.now(),
+            user_id: user.id,
+            ...payload,
+            gradient: COVER_GRADIENTS[(state.data.userBooks.length + 2) % COVER_GRADIENTS.length],
+            created_at: new Date().toISOString()
+          });
+        }
+        saveDemoState();
+      }
+
+      closeModal("userBookModal");
+      document.getElementById("userBookForm").reset();
+      document.getElementById("userBookEditId").value = "";
+      showToast(editId ? "Leitura atualizada!" : "Leitura adicionada ao seu perfil!");
+      render();
+    }
+
+    async function handleDeleteUserBook(userBookId) {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase
+          .from("user_books")
+          .delete()
+          .eq("id", userBookId)
+          .eq("user_id", user.id);
+        if (error) {
+          showToast("Erro ao remover leitura: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        state.data.userBooks = (state.data.userBooks || []).filter(
+          (b) => !(b.id === userBookId && b.user_id === user.id)
+        );
+        saveDemoState();
+      }
+
+      state.confirmDeleteUserBookId = null;
+      showToast("Leitura removida do seu perfil.");
       render();
     }
 
@@ -1596,7 +1929,8 @@
       document.getElementById("bookEditId").value = book ? book.id : "";
       document.getElementById("bookTitle").value = book ? book.title : "";
       document.getElementById("bookAuthor").value = book ? book.author : "";
-      document.getElementById("bookYear").value = book && book.year ? book.year : "";
+      document.getElementById("bookPublisher").value = book && book.publisher ? book.publisher : "";
+      document.getElementById("bookPages").value = book && book.pages ? book.pages : "";
       document.getElementById("bookGenre").value = book ? book.genre : "";
       document.getElementById("bookCoverUrl").value = book ? book.cover_url || "" : "";
       document.getElementById("bookSynopsis").value = book ? book.synopsis : "";
@@ -1608,7 +1942,30 @@
       if (!user) return;
       document.getElementById("profileDisplayName").value = user.display_name || "";
       document.getElementById("profileBio").value = user.bio || "";
+      document.getElementById("profileFavoriteGenre").value = user.favorite_genre || "";
+      document.getElementById("profileCurrentReading").value = user.current_reading || "";
+      document.getElementById("profileReadingGoal").value = user.reading_goal || "";
       openModal("profileModal");
+    }
+
+    function openUserBookModal(userBook = null) {
+      document.getElementById("userBookModalTitle").textContent = userBook
+        ? "Editar leitura feita"
+        : "Adicionar leitura feita";
+      document.getElementById("userBookSubmitBtn").textContent = userBook
+        ? "Salvar alterações"
+        : "Salvar na minha estante";
+      document.getElementById("userBookEditId").value = userBook ? userBook.id : "";
+      document.getElementById("userBookTitle").value = userBook ? userBook.title || "" : "";
+      document.getElementById("userBookAuthor").value = userBook ? userBook.author || "" : "";
+      document.getElementById("userBookPublisher").value = userBook ? userBook.publisher || "" : "";
+      document.getElementById("userBookPages").value = userBook && userBook.pages ? userBook.pages : "";
+      document.getElementById("userBookGenre").value = userBook ? userBook.genre || "" : "";
+      document.getElementById("userBookScore").value =
+        userBook && userBook.score !== null && userBook.score !== undefined ? String(userBook.score) : "";
+      document.getElementById("userBookCoverUrl").value = userBook ? userBook.cover_url || "" : "";
+      document.getElementById("userBookNotes").value = userBook ? userBook.notes || "" : "";
+      openModal("userBookModal");
     }
 
     /* ================= RENDERIZAÇÃO ================= */
@@ -1706,7 +2063,7 @@
                   </div>
                   <div class="book-card-body">
                     <h2 class="book-card-title">${escapeHtml(book.title)}</h2>
-                    <div class="book-card-author">${escapeHtml(book.author)}${book.year ? ` · ${escapeHtml(book.year)}` : ""}</div>
+                    <div class="book-card-author">${formatBookMeta(book)}</div>
                     <p class="book-card-synopsis">${escapeHtml(book.synopsis)}</p>
                     <div class="book-card-footer">
                       <span>${stats.count} ${stats.count === 1 ? "avaliação" : "avaliações"}</span>
@@ -1900,7 +2257,8 @@
             <h1>${escapeHtml(book.title)}</h1>
             <div class="detail-meta">
               <span><strong>Autor(a):</strong> ${escapeHtml(book.author)}</span>
-              ${book.year ? `<span><strong>Ano:</strong> ${escapeHtml(book.year)}</span>` : ""}
+              ${book.publisher ? `<span><strong>Editora:</strong> ${escapeHtml(book.publisher)}</span>` : ""}
+              ${book.pages ? `<span><strong>Páginas:</strong> ${escapeHtml(book.pages)}</span>` : ""}
               <span><strong>Publicado em:</strong> ${formatDate(book.created_at)}</span>
             </div>
             <p>${escapeHtml(book.synopsis)}</p>
@@ -2094,7 +2452,7 @@
                   <div class="profile-review-top">
                     <div>
                       <button type="button" class="profile-book-link" data-go-book="${escapeHtml(book.id)}">${escapeHtml(book.title)}</button>
-                      <div class="book-card-author">${escapeHtml(book.author)}${book.year ? ` · ${escapeHtml(book.year)}` : ""}</div>
+                      <div class="book-card-author">${formatBookMeta(book)}</div>
                     </div>
                     <div style="display:flex; align-items:center; gap:0.5rem;">
                       ${
@@ -2112,10 +2470,82 @@
             .join("")
         : `<div class="empty-state">${escapeHtml(profile.display_name)} ainda não avaliou nem resenhou nenhum livro.</div>`;
 
+      const personalBooks = (state.data.userBooks || []).filter((b) => b.user_id === profileId);
+      const totalPersonalPages = personalBooks.reduce((sum, b) => sum + (Number(b.pages) || 0), 0);
+
+      const profilePills = [];
+      if (profile.current_reading) {
+        profilePills.push(`<span class="profile-pill"><strong>Lendo agora:</strong> ${escapeHtml(profile.current_reading)}</span>`);
+      }
+      if (profile.favorite_genre) {
+        profilePills.push(`<span class="profile-pill"><strong>Gênero favorito:</strong> ${escapeHtml(profile.favorite_genre)}</span>`);
+      }
+      if (profile.reading_goal) {
+        profilePills.push(`<span class="profile-pill"><strong>Meta anual:</strong> ${personalBooks.length} / ${escapeHtml(profile.reading_goal)} livros</span>`);
+      }
+
+      const personalBooksHtml = personalBooks.length
+        ? personalBooks
+            .map((ub) => {
+              const hasScore = ub.score !== null && ub.score !== undefined && ub.score !== "";
+              const isConfirming = state.confirmDeleteUserBookId === ub.id;
+              return `
+                <article class="personal-book-card">
+                  <div class="personal-book-cover" style="${coverStyle(ub)}">
+                    <span class="book-genre-pill">${escapeHtml(ub.genre || "Leitura pessoal")}</span>
+                    ${
+                      hasScore
+                        ? `<span class="book-score-pill ${Number(ub.score) === 11 ? "perfect" : ""}">${escapeHtml(ub.score)} / 11</span>`
+                        : ""
+                    }
+                  </div>
+                  <div class="personal-book-body">
+                    <div class="personal-book-title">${escapeHtml(ub.title)}</div>
+                    <div class="personal-book-meta">${formatBookMeta(ub)}</div>
+                    ${ub.notes ? `<div class="personal-book-notes">${escapeHtml(ub.notes)}</div>` : ""}
+                    ${
+                      isOwnProfile
+                        ? `
+                          <div class="personal-book-actions">
+                            ${
+                              isConfirming
+                                ? `
+                                  <button type="button" class="btn btn-danger btn-sm" data-confirm-del-ub="${escapeHtml(ub.id)}">Confirmar exclusão</button>
+                                  <button type="button" class="btn btn-outline btn-sm" data-cancel-del-ub>Cancelar</button>
+                                `
+                                : `
+                                  <button type="button" class="btn btn-outline btn-sm" data-edit-ub="${escapeHtml(ub.id)}">Editar</button>
+                                  <button type="button" class="btn btn-ghost btn-sm" data-ask-del-ub="${escapeHtml(ub.id)}">Excluir</button>
+                                `
+                            }
+                          </div>
+                        `
+                        : ""
+                    }
+                  </div>
+                </article>
+              `;
+            })
+            .join("")
+        : `<div class="empty-state" style="margin-bottom:2rem;">${
+            isOwnProfile
+              ? "Você ainda não adicionou leituras pessoais à sua estante. Clique em <strong>+ Adicionar leitura feita</strong> para registrar seus livros."
+              : `${escapeHtml(profile.display_name)} ainda não adicionou leituras pessoais à estante.`
+          }</div>`;
+
       app.innerHTML = `
         <div class="back-row">
-          <button type="button" class="btn btn-outline btn-sm" id="btnBackFromProfile">← Voltar à estante</button>
-          ${isOwnProfile ? `<button type="button" class="btn btn-outline btn-sm" id="btnEditProfile">Editar perfil</button>` : ""}
+          <button type="button" class="btn btn-outline btn-sm" id="btnBackFromProfile">← Voltar à estante do clube</button>
+          ${
+            isOwnProfile
+              ? `
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" id="btnEditProfile">Editar meu perfil</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btnAddUserBook">+ Adicionar leitura feita</button>
+                </div>
+              `
+              : ""
+          }
         </div>
 
         <section class="profile-card">
@@ -2124,28 +2554,44 @@
             <div>
               <h1>${escapeHtml(profile.display_name)} ${isModerator(profile) ? `<span class="mod-tag">Moderador</span>` : ""}</h1>
               <p style="color:var(--ink-muted); margin-top:0.25rem; max-width:520px;">
-                ${profile.bio ? escapeHtml(profile.bio) : "Leitor(a) participante do Clube do Livro."}
+                ${profile.bio ? escapeHtml(profile.bio) : "Leitor(a) participante do Clube de Resenhas."}
               </p>
+              ${profilePills.length ? `<div class="profile-meta-pills">${profilePills.join("")}</div>` : ""}
             </div>
           </div>
           <div class="detail-stats" style="margin-top:0; padding-top:0; border-top:none;">
             <div class="stat-box">
-              <div class="stat-label">Livros avaliados</div>
+              <div class="stat-label">Leituras pessoais</div>
+              <div class="stat-value">${personalBooks.length}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Páginas lidas</div>
+              <div class="stat-value">${totalPersonalPages}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Avaliações no clube</div>
               <div class="stat-value">${userRatings.length}</div>
             </div>
             <div class="stat-box">
-              <div class="stat-label">Resenhas</div>
-              <div class="stat-value">${userComments.length}</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Média dada</div>
+              <div class="stat-label">Média no clube</div>
               <div class="stat-value">${avgGiven}</div>
             </div>
           </div>
         </section>
 
+        <section style="margin-bottom:2rem;">
+          <div class="section-header-row">
+            <div>
+              <h2 class="panel-title">Estante pessoal de ${escapeHtml(profile.display_name)}</h2>
+              <p style="font-size:0.86rem; color:var(--ink-muted);">Leituras registradas no perfil (independentes da estante principal do clube).</p>
+            </div>
+            ${isOwnProfile ? `<button type="button" class="btn btn-primary btn-sm" id="btnAddUserBookInline">+ Adicionar leitura feita</button>` : ""}
+          </div>
+          ${personalBooks.length ? `<div class="personal-shelf-grid">${personalBooksHtml}</div>` : personalBooksHtml}
+        </section>
+
         <section>
-          <h2 class="panel-title" style="margin-bottom:0.85rem;">Livros avaliados e resenhas de ${escapeHtml(profile.display_name)}</h2>
+          <h2 class="panel-title" style="margin-bottom:0.85rem;">Avaliações e resenhas no clube</h2>
           <div class="profile-review-list">${entriesHtml}</div>
         </section>
       `;
@@ -2157,6 +2603,37 @@
 
       const editProfBtn = document.getElementById("btnEditProfile");
       if (editProfBtn) editProfBtn.addEventListener("click", openEditProfileModal);
+
+      const addUbBtn = document.getElementById("btnAddUserBook");
+      if (addUbBtn) addUbBtn.addEventListener("click", () => openUserBookModal(null));
+
+      const addUbInlineBtn = document.getElementById("btnAddUserBookInline");
+      if (addUbInlineBtn) addUbInlineBtn.addEventListener("click", () => openUserBookModal(null));
+
+      app.querySelectorAll("[data-edit-ub]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = personalBooks.find((b) => b.id === btn.dataset.editUb);
+          if (found) openUserBookModal(found);
+        });
+      });
+
+      app.querySelectorAll("[data-ask-del-ub]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.confirmDeleteUserBookId = btn.dataset.askDelUb;
+          render();
+        });
+      });
+
+      app.querySelectorAll("[data-cancel-del-ub]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.confirmDeleteUserBookId = null;
+          render();
+        });
+      });
+
+      app.querySelectorAll("[data-confirm-del-ub]").forEach((btn) => {
+        btn.addEventListener("click", () => handleDeleteUserBook(btn.dataset.confirmDelUb));
+      });
 
       app.querySelectorAll("[data-go-book]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -2204,8 +2681,9 @@
     document.getElementById("closeLoginModal").addEventListener("click", () => closeModal("loginModal"));
     document.getElementById("closeBookModal").addEventListener("click", () => closeModal("bookModal"));
     document.getElementById("closeProfileModal").addEventListener("click", () => closeModal("profileModal"));
+    document.getElementById("closeUserBookModal").addEventListener("click", () => closeModal("userBookModal"));
 
-    ["loginModal", "bookModal", "profileModal"].forEach((id) => {
+    ["loginModal", "bookModal", "profileModal", "userBookModal"].forEach((id) => {
       document.getElementById(id).addEventListener("click", (e) => {
         if (e.target.id === id) closeModal(id);
       });
@@ -2214,6 +2692,7 @@
     document.getElementById("loginForm").addEventListener("submit", handleLoginSubmit);
     document.getElementById("bookForm").addEventListener("submit", handleSaveBook);
     document.getElementById("profileForm").addEventListener("submit", handleSaveProfile);
+    document.getElementById("userBookForm").addEventListener("submit", handleSaveUserBook);
 
     /* ================= INICIALIZAÇÃO ================= */
     async function boot() {
