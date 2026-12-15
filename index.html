@@ -963,6 +963,7 @@
 
     .personal-book-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.45rem;
       margin-top: auto;
       padding-top: 0.65rem;
@@ -2312,6 +2313,97 @@
       render();
     }
 
+    async function handleRecommendFromProfile(userBook, triggerBtn = null) {
+      const user = getCurrentUser();
+      if (!user || !userBook) return;
+
+      const existing = state.data.books.find(
+        (b) =>
+          b.section === "recommendations" &&
+          b.created_by === user.id &&
+          (b.title || "").trim().toLowerCase() === (userBook.title || "").trim().toLowerCase() &&
+          (b.author || "").trim().toLowerCase() === (userBook.author || "").trim().toLowerCase()
+      );
+      if (existing) {
+        state.activeTab = "recommendations";
+        state.view = "book";
+        state.activeBookId = existing.id;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const payload = {
+        title: (userBook.title || "").trim(),
+        author: (userBook.author || "").trim(),
+        publisher: (userBook.publisher || "").trim(),
+        pages: Number(userBook.pages) || null,
+        genre: (userBook.genre || "").trim() || "Recomendação",
+        cover_url: (userBook.cover_url || "").trim(),
+        synopsis: (userBook.notes || "").trim() || "Recomendação de leitura compartilhada pela comunidade."
+      };
+
+      const hasScore = userBook.score !== null && userBook.score !== undefined && userBook.score !== "";
+      const scoreVal = hasScore ? Number(userBook.score) : null;
+
+      if (USE_SUPABASE) {
+        if (!state.supabase) {
+          showToast("Conexão com o Supabase não inicializada. Recarregue a página.");
+          return;
+        }
+        if (triggerBtn) {
+          triggerBtn.disabled = true;
+          triggerBtn.textContent = "Enviando...";
+        }
+        try {
+          const { data, error } = await state.supabase
+            .from("books")
+            .insert([{ ...payload, section: "recommendations", created_by: user.id }])
+            .select("id")
+            .single();
+          if (error) {
+            showToast("Erro ao recomendar livro: " + error.message);
+            return;
+          }
+          const newBookId = data && data.id ? data.id : null;
+          if (newBookId && scoreVal !== null) {
+            await state.supabase
+              .from("ratings")
+              .upsert(
+                [{ book_id: newBookId, user_id: user.id, score: scoreVal, updated_at: new Date().toISOString() }],
+                { onConflict: "book_id,user_id" }
+              );
+          }
+          await fetchSupabaseData();
+        } catch (err) {
+          showToast("Erro ao recomendar livro: " + (err && err.message ? err.message : err));
+          return;
+        } finally {
+          if (triggerBtn) {
+            triggerBtn.disabled = false;
+            triggerBtn.textContent = "Recomendar";
+          }
+        }
+      } else {
+        const newBookId = "b_" + Date.now();
+        state.data.books.unshift({
+          id: newBookId,
+          section: "recommendations",
+          created_by: user.id,
+          ...payload,
+          gradient: COVER_GRADIENTS[state.data.books.length % COVER_GRADIENTS.length],
+          created_at: new Date().toISOString()
+        });
+        if (scoreVal !== null) {
+          state.data.ratings.push({ book_id: newBookId, user_id: user.id, score: scoreVal });
+        }
+        saveDemoState();
+      }
+
+      showToast("Livro enviado para a aba Recomendações!");
+      render();
+    }
+
     /* ================= MODAIS ================= */
     function openModal(id) {
       document.getElementById(id).classList.add("open");
@@ -2989,6 +3081,13 @@
             .map((ub) => {
               const hasScore = ub.score !== null && ub.score !== undefined && ub.score !== "";
               const isConfirming = state.confirmDeleteUserBookId === ub.id;
+              const existingRec = state.data.books.find(
+                (b) =>
+                  b.section === "recommendations" &&
+                  b.created_by === ub.user_id &&
+                  (b.title || "").trim().toLowerCase() === (ub.title || "").trim().toLowerCase() &&
+                  (b.author || "").trim().toLowerCase() === (ub.author || "").trim().toLowerCase()
+              );
               return `
                 <article class="personal-book-card">
                   <div class="personal-book-cover" style="${coverStyle(ub)}">
@@ -3014,6 +3113,11 @@
                                   <button type="button" class="btn btn-outline btn-sm" data-cancel-del-ub>Cancelar</button>
                                 `
                                 : `
+                                  ${
+                                    existingRec
+                                      ? `<button type="button" class="btn btn-outline btn-sm" data-go-book="${escapeHtml(existingRec.id)}">✓ Recomendado</button>`
+                                      : `<button type="button" class="btn btn-primary btn-sm" data-recommend-ub="${escapeHtml(ub.id)}">Recomendar</button>`
+                                  }
                                   <button type="button" class="btn btn-outline btn-sm" data-edit-ub="${escapeHtml(ub.id)}">Editar</button>
                                   <button type="button" class="btn btn-ghost btn-sm" data-ask-del-ub="${escapeHtml(ub.id)}">Excluir</button>
                                 `
@@ -3109,6 +3213,13 @@
 
       const addUbInlineBtn = document.getElementById("btnAddUserBookInline");
       if (addUbInlineBtn) addUbInlineBtn.addEventListener("click", () => openUserBookModal(null));
+
+      app.querySelectorAll("[data-recommend-ub]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = personalBooks.find((b) => b.id === btn.dataset.recommendUb);
+          if (found) handleRecommendFromProfile(found, btn);
+        });
+      });
 
       app.querySelectorAll("[data-edit-ub]").forEach((btn) => {
         btn.addEventListener("click", () => {
