@@ -773,6 +773,88 @@
       text-decoration: underline;
     }
 
+    /* Abas principais: Clube e Recomendações */
+    .main-tabs-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .main-tabs-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .main-tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 0.78rem 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-bottom: 2.5px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .main-tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .main-tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .tab-count {
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      padding: 0.1rem 0.48rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .main-tab-btn.active .tab-count {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    .rec-author-line {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+    }
+
+    .rec-author-link {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font: inherit;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .rec-author-link:hover {
+      text-decoration: underline;
+    }
+
+    .reply-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+
     /* Estante pessoal e detalhes do perfil */
     .profile-meta-pills {
       display: flex;
@@ -1044,6 +1126,18 @@
     </div>
   </header>
 
+  <!-- Abas principais: Clube e Recomendações -->
+  <nav class="main-tabs-bar" aria-label="Seções principais">
+    <div class="main-tabs-inner" id="mainTabsInner">
+      <button type="button" class="main-tab-btn active" id="tabClub" data-main-tab="club">
+        Clube <span class="tab-count" id="tabClubCount">0</span>
+      </button>
+      <button type="button" class="main-tab-btn" id="tabRecs" data-main-tab="recommendations">
+        Recomendações <span class="tab-count" id="tabRecsCount">0</span>
+      </button>
+    </div>
+  </nav>
+
   <!-- Faixa informativa do modo Demo (some automaticamente quando o Supabase estiver configurado) -->
   <div class="mode-banner" id="demoBanner">
     <div class="mode-banner-inner">
@@ -1244,6 +1338,75 @@
     </div>
   </div>
 
+  <!-- Modal: Recomendar / Editar Livro na aba Recomendações (qualquer usuário logado) -->
+  <div class="modal-backdrop" id="recBookModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="recBookModalTitle">
+      <div class="modal-header">
+        <h2 id="recBookModalTitle">Recomendar um livro</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeRecBookModal">Fechar</button>
+      </div>
+      <p class="panel-sub" style="margin-bottom:0.9rem;">
+        Compartilhe uma sugestão de leitura na aba <strong>Recomendações</strong>. Outros leitores poderão avaliar e comentar abaixo.
+      </p>
+      <form id="recBookForm">
+        <input type="hidden" id="recBookEditId" />
+        <div class="form-group">
+          <label for="recBookTitle">Título do livro</label>
+          <input class="input" type="text" id="recBookTitle" required placeholder="Ex.: O Nome do Vento" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="recBookAuthor">Autor(a)</label>
+            <input class="input" type="text" id="recBookAuthor" required placeholder="Ex.: Patrick Rothfuss" />
+          </div>
+          <div class="form-group">
+            <label for="recBookPublisher">Editora</label>
+            <input class="input" type="text" id="recBookPublisher" placeholder="Ex.: Arqueiro" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="recBookPages">Quantidade de páginas</label>
+            <input class="input" type="number" id="recBookPages" min="1" max="20000" placeholder="Ex.: 656" />
+          </div>
+          <div class="form-group">
+            <label for="recBookGenre">Gênero (opcional)</label>
+            <input class="input" type="text" id="recBookGenre" placeholder="Ex.: Fantasia, Romance" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="recBookScore">Minha nota (0 a 11, opcional)</label>
+            <select class="select" id="recBookScore" style="width:100%">
+              <option value="">Sem nota</option>
+              <option value="11">11 / 11</option>
+              <option value="10">10 / 11</option>
+              <option value="9">9 / 11</option>
+              <option value="8">8 / 11</option>
+              <option value="7">7 / 11</option>
+              <option value="6">6 / 11</option>
+              <option value="5">5 / 11</option>
+              <option value="4">4 / 11</option>
+              <option value="3">3 / 11</option>
+              <option value="2">2 / 11</option>
+              <option value="1">1 / 11</option>
+              <option value="0">0 / 11</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="recBookCoverUrl">URL da capa (opcional)</label>
+            <input class="input" type="text" id="recBookCoverUrl" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="recBookNotes">Por que você recomenda este livro? / Resenha (opcional)</label>
+          <textarea class="textarea" id="recBookNotes" rows="3" placeholder="Conte o que mais gostou e por que vale a leitura..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%" id="recBookSubmitBtn">Publicar recomendação</button>
+      </form>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1388,7 +1551,10 @@
       activeProfileId: null,
       search: "",
       sort: "recent",
+      activeTab: "club", // 'club' | 'recommendations'
       replyingToId: null,
+      replyingRootId: null,
+      replyingToName: "",
       confirmDeleteBookId: null,
       confirmDeleteUserBookId: null,
       authMode: "login",
@@ -1739,7 +1905,7 @@
         try {
           const query = editId
             ? state.supabase.from("books").update(payload).eq("id", editId)
-            : state.supabase.from("books").insert([{ ...payload, created_by: user.id }]);
+            : state.supabase.from("books").insert([{ ...payload, section: "club", created_by: user.id }]);
           const { error } = await query;
           if (error) {
             showToast("Erro ao salvar livro: " + error.message);
@@ -1761,6 +1927,8 @@
         } else {
           const newBook = {
             id: "b_" + Date.now(),
+            section: "club",
+            created_by: user.id,
             ...payload,
             gradient: COVER_GRADIENTS[state.data.books.length % COVER_GRADIENTS.length],
             created_at: new Date().toISOString()
@@ -1779,9 +1947,126 @@
       render();
     }
 
+    function canManageBook(book, user) {
+      if (!user || !book) return false;
+      if (isModerator(user)) return true;
+      return (book.section === "recommendations") && book.created_by === user.id;
+    }
+
+    async function handleSaveRecBook(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) {
+        openModal("loginModal");
+        return;
+      }
+
+      const editId = document.getElementById("recBookEditId").value;
+      const scoreRaw = document.getElementById("recBookScore").value;
+      const scoreVal = scoreRaw === "" ? null : Number(scoreRaw);
+      const notesText = document.getElementById("recBookNotes").value.trim();
+
+      const payload = {
+        title: document.getElementById("recBookTitle").value.trim(),
+        author: document.getElementById("recBookAuthor").value.trim(),
+        publisher: document.getElementById("recBookPublisher").value.trim(),
+        pages: Number(document.getElementById("recBookPages").value) || null,
+        genre: document.getElementById("recBookGenre").value.trim() || "Recomendação",
+        cover_url: document.getElementById("recBookCoverUrl").value.trim(),
+        synopsis: notesText || "Recomendação de leitura compartilhada pela comunidade."
+      };
+
+      if (!payload.title || !payload.author) return;
+
+      let targetBookId = editId || null;
+
+      if (USE_SUPABASE) {
+        if (!state.supabase) {
+          showToast("Conexão com o Supabase não inicializada. Recarregue a página.");
+          return;
+        }
+        const btn = document.getElementById("recBookSubmitBtn");
+        const prevText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Publicando...";
+        try {
+          if (editId) {
+            const { error } = await state.supabase
+              .from("books")
+              .update(payload)
+              .eq("id", editId);
+            if (error) {
+              showToast("Erro ao atualizar recomendação: " + error.message);
+              return;
+            }
+          } else {
+            const { data, error } = await state.supabase
+              .from("books")
+              .insert([{ ...payload, section: "recommendations", created_by: user.id }])
+              .select("id")
+              .single();
+            if (error) {
+              showToast("Erro ao publicar recomendação: " + error.message);
+              return;
+            }
+            targetBookId = data && data.id ? data.id : null;
+          }
+
+          if (targetBookId && scoreVal !== null) {
+            await state.supabase
+              .from("ratings")
+              .upsert(
+                [{ book_id: targetBookId, user_id: user.id, score: scoreVal, updated_at: new Date().toISOString() }],
+                { onConflict: "book_id,user_id" }
+              );
+          }
+          await fetchSupabaseData();
+        } catch (err) {
+          showToast("Erro ao salvar recomendação: " + (err && err.message ? err.message : err));
+          return;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = prevText;
+        }
+      } else {
+        if (editId) {
+          const idx = state.data.books.findIndex((b) => b.id === editId);
+          if (idx !== -1) state.data.books[idx] = { ...state.data.books[idx], ...payload };
+        } else {
+          targetBookId = "b_" + Date.now();
+          state.data.books.unshift({
+            id: targetBookId,
+            section: "recommendations",
+            created_by: user.id,
+            ...payload,
+            gradient: COVER_GRADIENTS[state.data.books.length % COVER_GRADIENTS.length],
+            created_at: new Date().toISOString()
+          });
+        }
+        if (targetBookId && scoreVal !== null) {
+          const existing = state.data.ratings.find((r) => r.book_id === targetBookId && r.user_id === user.id);
+          if (existing) existing.score = scoreVal;
+          else state.data.ratings.push({ book_id: targetBookId, user_id: user.id, score: scoreVal });
+        }
+        saveDemoState();
+      }
+
+      closeModal("recBookModal");
+      document.getElementById("recBookForm").reset();
+      document.getElementById("recBookEditId").value = "";
+      state.activeTab = "recommendations";
+      if (!editId && targetBookId) {
+        state.view = "book";
+        state.activeBookId = targetBookId;
+      }
+      showToast(editId ? "Recomendação atualizada!" : "Recomendação publicada!");
+      render();
+    }
+
     async function handleDeleteBook(bookId) {
       const user = getCurrentUser();
-      if (!isModerator(user)) return;
+      const book = state.data.books.find((b) => b.id === bookId);
+      if (!canManageBook(book, user)) return;
 
       if (USE_SUPABASE) {
         const { error } = await state.supabase.from("books").delete().eq("id", bookId);
@@ -1868,6 +2153,8 @@
       }
 
       state.replyingToId = null;
+      state.replyingRootId = null;
+      state.replyingToName = "";
       showToast(parentId ? "Resposta publicada!" : "Resenha publicada nos comentários!");
       render();
     }
@@ -2082,6 +2369,33 @@
       openModal("userBookModal");
     }
 
+    function openRecBookModal(book = null) {
+      const user = getCurrentUser();
+      if (!user) {
+        openModal("loginModal");
+        showToast("Entre na sua conta para recomendar um livro.");
+        return;
+      }
+      document.getElementById("recBookModalTitle").textContent = book
+        ? "Editar recomendação"
+        : "Recomendar um livro";
+      document.getElementById("recBookSubmitBtn").textContent = book
+        ? "Salvar alterações"
+        : "Publicar recomendação";
+      document.getElementById("recBookEditId").value = book ? book.id : "";
+      document.getElementById("recBookTitle").value = book ? book.title || "" : "";
+      document.getElementById("recBookAuthor").value = book ? book.author || "" : "";
+      document.getElementById("recBookPublisher").value = book ? book.publisher || "" : "";
+      document.getElementById("recBookPages").value = book && book.pages ? book.pages : "";
+      document.getElementById("recBookGenre").value = book ? book.genre || "" : "";
+      const myScore = book ? getUserRating(book.id, user.id) : null;
+      document.getElementById("recBookScore").value =
+        myScore !== null && myScore !== undefined ? String(myScore) : "";
+      document.getElementById("recBookCoverUrl").value = book ? book.cover_url || "" : "";
+      document.getElementById("recBookNotes").value = book ? book.synopsis || "" : "";
+      openModal("recBookModal");
+    }
+
     /* ================= RENDERIZAÇÃO ================= */
     function renderHeader() {
       const nav = document.getElementById("navActions");
@@ -2132,6 +2446,18 @@
         document.getElementById("btnQuickMod").classList.toggle("active", Boolean(user && user.id === "u_mod"));
         document.getElementById("btnQuickReader").classList.toggle("active", Boolean(user && user.id === "u_clara"));
       }
+
+      // Atualizar abas principais (Clube / Recomendações)
+      const clubCount = state.data.books.filter((b) => (b.section || "club") === "club").length;
+      const recsCount = state.data.books.filter((b) => b.section === "recommendations").length;
+      const tabClub = document.getElementById("tabClub");
+      const tabRecs = document.getElementById("tabRecs");
+      if (tabClub && tabRecs) {
+        tabClub.classList.toggle("active", state.view === "catalog" && state.activeTab === "club");
+        tabRecs.classList.toggle("active", state.view === "catalog" && state.activeTab === "recommendations");
+        document.getElementById("tabClubCount").textContent = clubCount;
+        document.getElementById("tabRecsCount").textContent = recsCount;
+      }
     }
 
     function renderCatalog() {
@@ -2139,12 +2465,16 @@
       const user = getCurrentUser();
       const mod = isModerator(user);
 
+      const isRecsTab = state.activeTab === "recommendations";
       const query = state.search.trim().toLowerCase();
       let books = state.data.books.filter((b) => {
+        const sec = b.section || "club";
+        if (isRecsTab ? sec !== "recommendations" : sec !== "club") return false;
         if (!query) return true;
         return (
           b.title.toLowerCase().includes(query) ||
           b.author.toLowerCase().includes(query) ||
+          (b.publisher || "").toLowerCase().includes(query) ||
           (b.genre || "").toLowerCase().includes(query)
         );
       });
@@ -2178,6 +2508,11 @@
                   <div class="book-card-body">
                     <h2 class="book-card-title">${escapeHtml(book.title)}</h2>
                     <div class="book-card-author">${formatBookMeta(book)}</div>
+                    ${
+                      isRecsTab && book.created_by
+                        ? `<div class="rec-author-line">Recomendado por <strong>${escapeHtml(getProfile(book.created_by).display_name)}</strong></div>`
+                        : ""
+                    }
                     <p class="book-card-synopsis">${escapeHtml(book.synopsis)}</p>
                     <div class="book-card-footer">
                       <span>${stats.count} ${stats.count === 1 ? "avaliação" : "avaliações"}</span>
@@ -2188,15 +2523,31 @@
               `;
             })
             .join("")
-        : `<div class="empty-state">Nenhum livro encontrado com esse filtro.</div>`;
+        : `<div class="empty-state">${
+            query
+              ? "Nenhum livro encontrado com esse filtro."
+              : isRecsTab
+                ? "Ainda não há recomendações publicadas. Seja o primeiro a recomendar um livro!"
+                : "Nenhum livro publicado no Clube ainda."
+          }</div>`;
 
       app.innerHTML = `
         <section class="catalog-header">
           <div>
-            <h1>Estante em discussão</h1>
-            <p>Escolha um livro publicado pela moderação, dê sua nota de 0 a 11 e compartilhe sua resenha com outros leitores.</p>
+            <h1>${isRecsTab ? "Recomendações dos leitores" : "Clube — Estante em discussão"}</h1>
+            <p>${
+              isRecsTab
+                ? "Sugestões de leitura enviadas pela comunidade. Recomende um livro, dê sua nota de 0 a 11 e converse nos comentários."
+                : "Escolha um livro publicado pela moderação, dê sua nota de 0 a 11 e compartilhe sua resenha com outros leitores."
+            }</p>
           </div>
-          ${mod ? `<button type="button" class="btn btn-mod" id="btnAddBookHero">+ Publicar novo livro</button>` : ""}
+          ${
+            isRecsTab
+              ? `<button type="button" class="btn btn-primary" id="btnAddRecHero">+ Recomendar livro</button>`
+              : mod
+                ? `<button type="button" class="btn btn-mod" id="btnAddBookHero">+ Publicar novo livro</button>`
+                : ""
+          }
         </section>
 
         <section class="filters-bar">
@@ -2213,6 +2564,9 @@
 
       const addHero = document.getElementById("btnAddBookHero");
       if (addHero) addHero.addEventListener("click", () => openAddBookModal());
+
+      const addRecHero = document.getElementById("btnAddRecHero");
+      if (addRecHero) addRecHero.addEventListener("click", () => openRecBookModal(null));
 
       const searchInput = document.getElementById("searchInput");
       searchInput.addEventListener("input", (e) => {
@@ -2269,13 +2623,26 @@
               const author = getProfile(c.user_id);
               const authorScore = getUserRating(book.id, c.user_id);
               const replies = allComments.filter((r) => r.parent_id === c.id);
-              const isReplying = state.replyingToId === c.id;
+              const isReplyingToRoot = state.replyingToId === c.id;
+
+              const renderReplyForm = (rootId, targetName, prefillMention = false) => `
+                <form class="reply-box" data-reply-form="${escapeHtml(rootId)}">
+                  <textarea class="textarea" rows="2" required placeholder="Escreva sua resposta para ${escapeHtml(targetName)}...">${
+                    prefillMention ? `@${escapeHtml(targetName)} ` : ""
+                  }</textarea>
+                  <div style="display:flex; gap:0.5rem;">
+                    <button type="submit" class="btn btn-primary btn-sm">Enviar resposta</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-cancel-reply>Cancelar</button>
+                  </div>
+                </form>
+              `;
 
               const repliesHtml = replies.length
                 ? `<div class="replies-wrap">
                     ${replies
                       .map((rep) => {
                         const repAuthor = getProfile(rep.user_id);
+                        const isReplyingToThis = state.replyingToId === rep.id;
                         return `
                           <div class="reply-item">
                             <div class="comment-header">
@@ -2286,6 +2653,11 @@
                               <span class="comment-date">${formatDate(rep.created_at)}</span>
                             </div>
                             <div class="comment-body" style="margin-bottom:0">${escapeHtml(rep.body)}</div>
+                            <div class="reply-actions">
+                              <button type="button" class="btn btn-ghost btn-sm" data-start-reply="${escapeHtml(rep.id)}" data-root-id="${escapeHtml(c.id)}" data-reply-name="${escapeHtml(repAuthor.display_name)}">Responder</button>
+                              <button type="button" class="btn btn-ghost btn-sm" data-open-profile="${escapeHtml(rep.user_id)}">Ver perfil</button>
+                            </div>
+                            ${isReplyingToThis ? renderReplyForm(c.id, repAuthor.display_name, true) : ""}
                           </div>
                         `;
                       })
@@ -2293,16 +2665,8 @@
                   </div>`
                 : "";
 
-              const replyBoxHtml = isReplying
-                ? `
-                  <form class="reply-box" data-reply-form="${escapeHtml(c.id)}">
-                    <textarea class="textarea" rows="2" required placeholder="Escreva sua resposta para ${escapeHtml(author.display_name)}..."></textarea>
-                    <div style="display:flex; gap:0.5rem;">
-                      <button type="submit" class="btn btn-primary btn-sm">Enviar resposta</button>
-                      <button type="button" class="btn btn-ghost btn-sm" data-cancel-reply>Cancelar</button>
-                    </div>
-                  </form>
-                `
+              const replyBoxHtml = isReplyingToRoot
+                ? renderReplyForm(c.id, author.display_name, false)
                 : "";
 
               return `
@@ -2326,7 +2690,7 @@
                   </div>
                   <div class="comment-body">${escapeHtml(c.body)}</div>
                   <div class="comment-actions">
-                    <button type="button" class="btn btn-ghost btn-sm" data-start-reply="${escapeHtml(c.id)}">Responder</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-start-reply="${escapeHtml(c.id)}" data-root-id="${escapeHtml(c.id)}" data-reply-name="${escapeHtml(author.display_name)}">Responder</button>
                     <button type="button" class="btn btn-ghost btn-sm" data-open-profile="${escapeHtml(c.user_id)}">Ver perfil</button>
                   </div>
                   ${replyBoxHtml}
@@ -2337,7 +2701,10 @@
             .join("")
         : `<div class="empty-state">Ainda não há resenhas para este livro. Seja o primeiro a comentar!</div>`;
 
-      const modControlsHtml = mod
+      const isRecBook = book.section === "recommendations";
+      const recCreator = isRecBook && book.created_by ? getProfile(book.created_by) : null;
+      const canManage = canManageBook(book, user);
+      const modControlsHtml = canManage
         ? state.confirmDeleteBookId === book.id
           ? `
             <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
@@ -2356,7 +2723,7 @@
 
       app.innerHTML = `
         <div class="back-row">
-          <button type="button" class="btn btn-outline btn-sm" id="btnBackCatalog">← Voltar à estante</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnBackCatalog">← Voltar para ${isRecBook ? "Recomendações" : "o Clube"}</button>
           ${modControlsHtml}
         </div>
 
@@ -2373,6 +2740,11 @@
               <span><strong>Autor(a):</strong> ${escapeHtml(book.author)}</span>
               ${book.publisher ? `<span><strong>Editora:</strong> ${escapeHtml(book.publisher)}</span>` : ""}
               ${book.pages ? `<span><strong>Páginas:</strong> ${escapeHtml(book.pages)}</span>` : ""}
+              ${
+                recCreator
+                  ? `<span><strong>Recomendado por:</strong> <button type="button" class="rec-author-link" data-open-profile="${escapeHtml(recCreator.id)}">${escapeHtml(recCreator.display_name)}</button></span>`
+                  : ""
+              }
               <span><strong>Publicado em:</strong> ${formatDate(book.created_at)}</span>
             </div>
             <p>${escapeHtml(book.synopsis)}</p>
@@ -2443,7 +2815,12 @@
       });
 
       const editBtn = document.getElementById("btnEditBook");
-      if (editBtn) editBtn.addEventListener("click", () => openAddBookModal(book));
+      if (editBtn) {
+        editBtn.addEventListener("click", () => {
+          if (book.section === "recommendations") openRecBookModal(book);
+          else openAddBookModal(book);
+        });
+      }
 
       const delBtn = document.getElementById("btnDeleteBook");
       if (delBtn) {
@@ -2488,13 +2865,22 @@
             return;
           }
           state.replyingToId = btn.dataset.startReply;
+          state.replyingRootId = btn.dataset.rootId || btn.dataset.startReply;
+          state.replyingToName = btn.dataset.replyName || "";
           renderBookDetail();
+          const ta = app.querySelector(".reply-box textarea");
+          if (ta) {
+            ta.focus();
+            ta.setSelectionRange(ta.value.length, ta.value.length);
+          }
         });
       });
 
       app.querySelectorAll("[data-cancel-reply]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.replyingToId = null;
+          state.replyingRootId = null;
+          state.replyingToName = "";
           renderBookDetail();
         });
       });
@@ -2773,7 +3159,18 @@
     /* ================= EVENTOS GLOBAIS ================= */
     document.getElementById("btnHome").addEventListener("click", () => {
       state.view = "catalog";
+      state.activeTab = "club";
       render();
+    });
+
+    document.querySelectorAll("[data-main-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.mainTab;
+        state.view = "catalog";
+        state.search = "";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     });
 
     document.getElementById("btnQuickMod").addEventListener("click", () => {
@@ -2796,8 +3193,9 @@
     document.getElementById("closeBookModal").addEventListener("click", () => closeModal("bookModal"));
     document.getElementById("closeProfileModal").addEventListener("click", () => closeModal("profileModal"));
     document.getElementById("closeUserBookModal").addEventListener("click", () => closeModal("userBookModal"));
+    document.getElementById("closeRecBookModal").addEventListener("click", () => closeModal("recBookModal"));
 
-    ["loginModal", "bookModal", "profileModal", "userBookModal"].forEach((id) => {
+    ["loginModal", "bookModal", "profileModal", "userBookModal", "recBookModal"].forEach((id) => {
       document.getElementById(id).addEventListener("click", (e) => {
         if (e.target.id === id) closeModal(id);
       });
@@ -2810,6 +3208,7 @@
     document.getElementById("bookForm").addEventListener("submit", handleSaveBook);
     document.getElementById("profileForm").addEventListener("submit", handleSaveProfile);
     document.getElementById("userBookForm").addEventListener("submit", handleSaveUserBook);
+    document.getElementById("recBookForm").addEventListener("submit", handleSaveRecBook);
 
     /* ================= INICIALIZAÇÃO ================= */
     async function boot() {
