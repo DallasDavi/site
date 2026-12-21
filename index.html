@@ -291,6 +291,226 @@
       flex: 0 1 210px;
     }
 
+    /* Destaque do Clube (linha inteira) e Cadeado de Bloqueio */
+    .featured-book-banner {
+      background: var(--surface);
+      border: 1.5px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) 1fr;
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .featured-book-banner:hover {
+      transform: translateY(-2px);
+    }
+
+    .featured-book-cover {
+      min-height: 250px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.1rem;
+      color: #fff;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .featured-book-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 17, 14, 0.78) 0%, rgba(20, 17, 14, 0.14) 65%);
+    }
+
+    .featured-book-body {
+      padding: 1.45rem 1.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .featured-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .featured-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .locked-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(31, 28, 24, 0.1);
+      color: var(--ink-soft);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .featured-book-title {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .featured-book-synopsis {
+      font-size: 0.96rem;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      margin-top: 0.15rem;
+    }
+
+    .featured-book-footer {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: rgba(24, 20, 16, 0.34);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      pointer-events: none;
+    }
+
+    .lock-overlay-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .lock-overlay-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(20, 17, 14, 0.48);
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+    }
+
+    .book-card.is-locked .book-cover-banner {
+      filter: saturate(0.75);
+    }
+
+    .mod-card-bar {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      padding-top: 0.65rem;
+      margin-top: 0.55rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .locked-notice {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+
+    .locked-notice-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: rgba(31, 28, 24, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+    }
+
+    .checkbox-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      color: var(--ink);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .checkbox-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    @media (max-width: 760px) {
+      .featured-book-banner {
+        grid-template-columns: 1fr;
+      }
+      .featured-book-cover {
+        min-height: 185px;
+      }
+      .featured-book-body {
+        padding: 1.15rem;
+      }
+      .featured-book-title {
+        font-size: 1.38rem;
+      }
+    }
+
     /* Books Grid */
     .books-grid {
       display: grid;
@@ -1119,7 +1339,7 @@
         <span class="brand-icon">CR</span>
         <span>
           <span class="brand-title">Clube de Resenhas</span>
-          <span class="brand-sub">Gente lendo gera gente lendo</span>
+          <span class="brand-sub">Avaliações de 0 a 11 e debates literários</span>
         </span>
       </button>
 
@@ -1225,6 +1445,16 @@
         <div class="form-group">
           <label for="bookSynopsis">Sinopse / texto de abertura do moderador</label>
           <textarea class="textarea" id="bookSynopsis" rows="4" required placeholder="Apresente o livro e convide os leitores para a discussão..."></textarea>
+        </div>
+        <div class="checkbox-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="bookIsLocked" checked />
+            <span>Manter livro bloqueado (impede avaliações e comentários até você desbloquear)</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="bookIsFeatured" />
+            <span>Colocar este livro em destaque no topo do Clube</span>
+          </label>
         </div>
         <button type="submit" class="btn btn-mod" style="width:100%" id="bookSubmitBtn">Publicar livro</button>
       </form>
@@ -1671,6 +1901,25 @@
       return parts.join(" · ");
     }
 
+    function isBookLocked(book) {
+      if (!book) return false;
+      if (book.section === "recommendations") return false;
+      return Boolean(book.is_locked);
+    }
+
+    function lockIconSvg(size = 20) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>`;
+    }
+
+    function lockOverlayHtml() {
+      return `
+        <div class="lock-overlay" title="Livro bloqueado pela moderação">
+          <span class="lock-overlay-badge">${lockIconSvg(20)}</span>
+          <span class="lock-overlay-label">Bloqueado</span>
+        </div>
+      `;
+    }
+
     function getCurrentUser() {
       if (!state.data.currentUserId) return null;
       const found = state.data.profiles.find((p) => p.id === state.data.currentUserId);
@@ -1889,7 +2138,9 @@
         pages: Number(document.getElementById("bookPages").value) || null,
         genre: document.getElementById("bookGenre").value.trim(),
         cover_url: document.getElementById("bookCoverUrl").value.trim(),
-        synopsis: document.getElementById("bookSynopsis").value.trim()
+        synopsis: document.getElementById("bookSynopsis").value.trim(),
+        is_locked: document.getElementById("bookIsLocked").checked,
+        is_featured: document.getElementById("bookIsFeatured").checked
       };
 
       if (!payload.title || !payload.author || !payload.synopsis) return;
@@ -1904,6 +2155,13 @@
         submitBtn.disabled = true;
         submitBtn.textContent = "Publicando...";
         try {
+          if (payload.is_featured) {
+            await state.supabase
+              .from("books")
+              .update({ is_featured: false })
+              .eq("section", "club")
+              .eq("is_featured", true);
+          }
           const query = editId
             ? state.supabase.from("books").update(payload).eq("id", editId)
             : state.supabase.from("books").insert([{ ...payload, section: "club", created_by: user.id }]);
@@ -1922,6 +2180,11 @@
           submitBtn.textContent = prevText;
         }
       } else {
+        if (payload.is_featured) {
+          state.data.books.forEach((b) => {
+            if ((b.section || "club") === "club") b.is_featured = false;
+          });
+        }
         if (editId) {
           const idx = state.data.books.findIndex((b) => b.id === editId);
           if (idx !== -1) state.data.books[idx] = { ...state.data.books[idx], ...payload };
@@ -2090,7 +2353,80 @@
       render();
     }
 
+    async function handleToggleLock(bookId) {
+      const user = getCurrentUser();
+      if (!isModerator(user)) return;
+      const book = state.data.books.find((b) => b.id === bookId);
+      if (!book) return;
+      const nextLocked = !Boolean(book.is_locked);
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase
+          .from("books")
+          .update({ is_locked: nextLocked })
+          .eq("id", bookId);
+        if (error) {
+          showToast("Erro ao alterar bloqueio: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        book.is_locked = nextLocked;
+        saveDemoState();
+      }
+
+      showToast(nextLocked ? "Livro bloqueado para avaliações e comentários." : "Livro desbloqueado! Discussão liberada.");
+      render();
+    }
+
+    async function handleToggleFeatured(bookId) {
+      const user = getCurrentUser();
+      if (!isModerator(user)) return;
+      const book = state.data.books.find((b) => b.id === bookId);
+      if (!book) return;
+      const nextFeatured = !Boolean(book.is_featured);
+
+      if (USE_SUPABASE) {
+        if (nextFeatured) {
+          const { error: clearErr } = await state.supabase
+            .from("books")
+            .update({ is_featured: false })
+            .eq("section", "club")
+            .eq("is_featured", true);
+          if (clearErr) {
+            showToast("Erro ao atualizar destaque: " + clearErr.message);
+            return;
+          }
+        }
+        const { error } = await state.supabase
+          .from("books")
+          .update({ is_featured: nextFeatured })
+          .eq("id", bookId);
+        if (error) {
+          showToast("Erro ao atualizar destaque: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        if (nextFeatured) {
+          state.data.books.forEach((b) => {
+            if ((b.section || "club") === "club") b.is_featured = false;
+          });
+        }
+        book.is_featured = nextFeatured;
+        saveDemoState();
+      }
+
+      showToast(nextFeatured ? "Livro colocado em destaque no topo do Clube!" : "Destaque removido.");
+      render();
+    }
+
     async function handleRateBook(bookId, score) {
+      const book = state.data.books.find((b) => b.id === bookId);
+      if (isBookLocked(book)) {
+        showToast("Este livro está bloqueado pela moderação.");
+        return;
+      }
       const user = getCurrentUser();
       if (!user) {
         openModal("loginModal");
@@ -2122,6 +2458,11 @@
     }
 
     async function handlePostComment(bookId, body, parentId = null) {
+      const book = state.data.books.find((b) => b.id === bookId);
+      if (isBookLocked(book)) {
+        showToast("Este livro está bloqueado pela moderação.");
+        return;
+      }
       const user = getCurrentUser();
       if (!user) {
         openModal("loginModal");
@@ -2426,6 +2767,8 @@
       document.getElementById("bookGenre").value = book ? book.genre : "";
       document.getElementById("bookCoverUrl").value = book ? book.cover_url || "" : "";
       document.getElementById("bookSynopsis").value = book ? book.synopsis : "";
+      document.getElementById("bookIsLocked").checked = book ? Boolean(book.is_locked) : true;
+      document.getElementById("bookIsFeatured").checked = book ? Boolean(book.is_featured) : false;
       openModal("bookModal");
     }
 
@@ -2583,15 +2926,65 @@
         return new Date(b.created_at) - new Date(a.created_at);
       });
 
-      const cardsHtml = books.length
-        ? books
+      const featuredBook = !isRecsTab ? books.find((b) => Boolean(b.is_featured)) : null;
+      const gridBooks = featuredBook ? books.filter((b) => b.id !== featuredBook.id) : books;
+
+      let featuredHtml = "";
+      if (featuredBook) {
+        const fStats = getBookStats(featuredBook.id);
+        const fAvgLabel = fStats.avg !== null ? `${fStats.avg.toFixed(1)} / 11` : "Sem notas";
+        const fPerfect = fStats.avg !== null && fStats.avg >= 10.5;
+        const fLocked = isBookLocked(featuredBook);
+        featuredHtml = `
+          <article class="featured-book-banner ${fLocked ? "is-locked" : ""}" data-open-book="${escapeHtml(featuredBook.id)}">
+            <div class="featured-book-cover" style="${coverStyle(featuredBook)}">
+              ${fLocked ? lockOverlayHtml() : ""}
+              <div class="book-cover-meta">
+                <span class="genre-tag">${escapeHtml(featuredBook.genre || "Literatura")}</span>
+                <span class="score-badge ${fPerfect ? "perfect" : ""}">${fAvgLabel}</span>
+              </div>
+            </div>
+            <div class="featured-book-body">
+              <div class="featured-badge-row">
+                <span class="featured-pill">★ Livro em destaque</span>
+                ${fLocked ? `<span class="locked-pill">🔒 Bloqueado</span>` : ""}
+              </div>
+              <h2 class="featured-book-title">${escapeHtml(featuredBook.title)}</h2>
+              <div class="book-card-author">${formatBookMeta(featuredBook)}</div>
+              <p class="featured-book-synopsis">${escapeHtml(featuredBook.synopsis)}</p>
+              <div class="featured-book-footer">
+                <div style="display:flex; gap:1rem; font-size:0.85rem; color:var(--ink-muted);">
+                  <span>${fStats.count} ${fStats.count === 1 ? "avaliação" : "avaliações"}</span>
+                  <span>${fStats.commentsCount} ${fStats.commentsCount === 1 ? "comentário" : "comentários"}</span>
+                </div>
+                <div style="display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center;">
+                  ${
+                    mod
+                      ? `
+                        <button type="button" class="btn btn-outline btn-sm" data-toggle-lock="${escapeHtml(featuredBook.id)}">${fLocked ? "🔓 Desbloquear" : "🔒 Bloquear"}</button>
+                        <button type="button" class="btn btn-ghost btn-sm" data-toggle-featured="${escapeHtml(featuredBook.id)}">Remover destaque</button>
+                      `
+                      : ""
+                  }
+                  <button type="button" class="btn btn-primary btn-sm" data-open-book="${escapeHtml(featuredBook.id)}">${fLocked ? "Ver detalhes" : "Abrir discussão"}</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      const cardsHtml = gridBooks.length
+        ? gridBooks
             .map((book) => {
               const stats = getBookStats(book.id);
               const avgLabel = stats.avg !== null ? `${stats.avg.toFixed(1)} / 11` : "Sem notas";
               const isPerfect = stats.avg !== null && stats.avg >= 10.5;
+              const locked = isBookLocked(book);
               return `
-                <article class="book-card" data-open-book="${escapeHtml(book.id)}">
+                <article class="book-card ${locked ? "is-locked" : ""}" data-open-book="${escapeHtml(book.id)}">
                   <div class="book-cover-banner" style="${coverStyle(book)}">
+                    ${locked ? lockOverlayHtml() : ""}
                     <div class="book-cover-meta">
                       <span class="genre-tag">${escapeHtml(book.genre || "Literatura")}</span>
                       <span class="score-badge ${isPerfect ? "perfect" : ""}">${avgLabel}</span>
@@ -2610,18 +3003,30 @@
                       <span>${stats.count} ${stats.count === 1 ? "avaliação" : "avaliações"}</span>
                       <span>${stats.commentsCount} ${stats.commentsCount === 1 ? "comentário" : "comentários"}</span>
                     </div>
+                    ${
+                      !isRecsTab && mod
+                        ? `
+                          <div class="mod-card-bar">
+                            <button type="button" class="btn btn-outline btn-sm" data-toggle-lock="${escapeHtml(book.id)}">${locked ? "🔓 Desbloquear" : "🔒 Bloquear"}</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-toggle-featured="${escapeHtml(book.id)}">★ Destacar</button>
+                          </div>
+                        `
+                        : ""
+                    }
                   </div>
                 </article>
               `;
             })
             .join("")
-        : `<div class="empty-state">${
-            query
-              ? "Nenhum livro encontrado com esse filtro."
-              : isRecsTab
-                ? "Ainda não há recomendações publicadas. Seja o primeiro a recomendar um livro!"
-                : "Nenhum livro publicado no Clube ainda."
-          }</div>`;
+        : featuredBook
+          ? ""
+          : `<div class="empty-state">${
+              query
+                ? "Nenhum livro encontrado com esse filtro."
+                : isRecsTab
+                  ? "Ainda não há recomendações publicadas. Seja o primeiro a recomendar um livro!"
+                  : "Nenhum livro publicado no Clube ainda."
+            }</div>`;
 
       app.innerHTML = `
         <section class="catalog-header">
@@ -2651,7 +3056,8 @@
           </select>
         </section>
 
-        <section class="books-grid">${cardsHtml}</section>
+        ${featuredHtml}
+        ${cardsHtml ? `<section class="books-grid">${cardsHtml}</section>` : ""}
       `;
 
       const addHero = document.getElementById("btnAddBookHero");
@@ -2672,6 +3078,20 @@
       document.getElementById("sortSelect").addEventListener("change", (e) => {
         state.sort = e.target.value;
         renderCatalog();
+      });
+
+      app.querySelectorAll("[data-toggle-lock]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          handleToggleLock(btn.dataset.toggleLock);
+        });
+      });
+
+      app.querySelectorAll("[data-toggle-featured]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          handleToggleFeatured(btn.dataset.toggleFeatured);
+        });
       });
 
       app.querySelectorAll("[data-open-book]").forEach((card) => {
@@ -2697,6 +3117,7 @@
 
       const user = getCurrentUser();
       const mod = isModerator(user);
+      const locked = isBookLocked(book);
       const stats = getBookStats(book.id);
       const myScore = user ? getUserRating(book.id, user.id) : null;
 
@@ -2746,7 +3167,7 @@
                             </div>
                             <div class="comment-body" style="margin-bottom:0">${escapeHtml(rep.body)}</div>
                             <div class="reply-actions">
-                              <button type="button" class="btn btn-ghost btn-sm" data-start-reply="${escapeHtml(rep.id)}" data-root-id="${escapeHtml(c.id)}" data-reply-name="${escapeHtml(repAuthor.display_name)}">Responder</button>
+                              ${!locked ? `<button type="button" class="btn btn-ghost btn-sm" data-start-reply="${escapeHtml(rep.id)}" data-root-id="${escapeHtml(c.id)}" data-reply-name="${escapeHtml(repAuthor.display_name)}">Responder</button>` : ""}
                               <button type="button" class="btn btn-ghost btn-sm" data-open-profile="${escapeHtml(rep.user_id)}">Ver perfil</button>
                             </div>
                             ${isReplyingToThis ? renderReplyForm(c.id, repAuthor.display_name, true) : ""}
@@ -2782,7 +3203,7 @@
                   </div>
                   <div class="comment-body">${escapeHtml(c.body)}</div>
                   <div class="comment-actions">
-                    <button type="button" class="btn btn-ghost btn-sm" data-start-reply="${escapeHtml(c.id)}" data-root-id="${escapeHtml(c.id)}" data-reply-name="${escapeHtml(author.display_name)}">Responder</button>
+                    ${!locked ? `<button type="button" class="btn btn-ghost btn-sm" data-start-reply="${escapeHtml(c.id)}" data-root-id="${escapeHtml(c.id)}" data-reply-name="${escapeHtml(author.display_name)}">Responder</button>` : ""}
                     <button type="button" class="btn btn-ghost btn-sm" data-open-profile="${escapeHtml(c.user_id)}">Ver perfil</button>
                   </div>
                   ${replyBoxHtml}
@@ -2806,7 +3227,15 @@
             </div>
           `
           : `
-            <div style="display:flex; gap:0.45rem;">
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              ${
+                !isRecBook && mod
+                  ? `
+                    <button type="button" class="btn btn-outline btn-sm" id="btnToggleLockDetail">${locked ? "🔓 Desbloquear" : "🔒 Bloquear"}</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnToggleFeaturedDetail">${book.is_featured ? "★ Remover destaque" : "★ Destacar"}</button>
+                  `
+                  : ""
+              }
               <button type="button" class="btn btn-outline btn-sm" id="btnEditBook">Editar livro</button>
               <button type="button" class="btn btn-danger btn-sm" id="btnDeleteBook">Excluir</button>
             </div>
@@ -2820,7 +3249,7 @@
         </div>
 
         <section class="detail-hero">
-          <div class="detail-cover" style="${coverStyle(book)}">
+          <div class="detail-cover" style="${coverStyle(book)}">${locked ? lockOverlayHtml() : ""}
             <span class="detail-cover-label">${escapeHtml(book.genre || "Literatura")}</span>
           </div>
           <div class="detail-info">
@@ -2860,44 +3289,71 @@
         <!-- Avaliação 0 a 11 -->
         <section class="panel">
           <h2 class="panel-title">Avalie este livro (0 a 11)</h2>
-          <p class="panel-sub">Clique em uma nota de 0 a 10 — ou reserve o raro <strong>11</strong> para leituras inesquecíveis.</p>
-          <div class="rating-scale">${ratingButtonsHtml}</div>
-          <div class="rating-hint">
-            <span>${
-              myScore !== null
-                ? `Sua nota atual: <strong>${myScore} / 11</strong> (você pode alterar quando quiser).`
-                : user
-                ? "Você ainda não avaliou este livro."
-                : "Faça login com seu e-mail para registrar sua nota."
-            }</span>
-            <span>0 = não recomendo · 11 = obra-prima</span>
-          </div>
+          ${
+            locked
+              ? `
+                <div class="locked-notice" style="margin-top:0.65rem;">
+                  <span class="locked-notice-icon">${lockIconSvg(18)}</span>
+                  <div>
+                    <strong>Avaliações bloqueadas pela moderação.</strong><br />
+                    Assim que o moderador desbloquear este livro, você poderá dar sua nota de 0 a 11.
+                  </div>
+                </div>
+              `
+              : `
+                <p class="panel-sub">Clique em uma nota de 0 a 10 — ou reserve o raro <strong>11</strong> para leituras inesquecíveis.</p>
+                <div class="rating-scale">${ratingButtonsHtml}</div>
+                <div class="rating-hint">
+                  <span>${
+                    myScore !== null
+                      ? `Sua nota atual: <strong>${myScore} / 11</strong> (você pode alterar quando quiser).`
+                      : user
+                      ? "Você ainda não avaliou este livro."
+                      : "Faça login com seu e-mail para registrar sua nota."
+                  }</span>
+                  <span>0 = não recomendo · 11 = obra-prima</span>
+                </div>
+              `
+          }
         </section>
 
         <!-- Comentários e Resenhas -->
         <section class="panel">
           <h2 class="panel-title">Resenhas e comentários (${allComments.length})</h2>
-          <p class="panel-sub">Sua resenha também ficará visível no seu perfil público junto com a nota que você deu. Clique no nome de qualquer leitor para visitar o perfil dele.</p>
-
           ${
-            user
+            locked
               ? `
-                <form class="comment-form" id="newCommentForm">
-                  <textarea class="textarea" id="newCommentBody" rows="3" required placeholder="Escreva sua resenha ou opinião sobre ${escapeHtml(book.title)}..."></textarea>
-                  <div style="display:flex; justify-content:flex-end;">
-                    <button type="submit" class="btn btn-primary">Publicar resenha</button>
+                <div class="locked-notice" style="margin-top:0.65rem; margin-bottom:${allComments.length ? "1rem" : "0"};">
+                  <span class="locked-notice-icon">${lockIconSvg(18)}</span>
+                  <div>
+                    <strong>Comentários bloqueados pela moderação.</strong><br />
+                    As resenhas e respostas serão liberadas quando o moderador desbloquear este livro.
                   </div>
-                </form>
+                </div>
               `
               : `
-                <div class="comment-form" style="align-items:flex-start;">
-                  <p class="panel-sub" style="margin-bottom:0.2rem;">Entre com seu e-mail para publicar sua resenha e interagir nos comentários.</p>
-                  <button type="button" class="btn btn-primary btn-sm" id="btnLoginToComment">Entrar com e-mail</button>
-                </div>
+                <p class="panel-sub">Sua resenha também ficará visível no seu perfil público junto com a nota que você deu. Clique no nome de qualquer leitor para visitar o perfil dele.</p>
+                ${
+                  user
+                    ? `
+                      <form class="comment-form" id="newCommentForm">
+                        <textarea class="textarea" id="newCommentBody" rows="3" required placeholder="Escreva sua resenha ou opinião sobre ${escapeHtml(book.title)}..."></textarea>
+                        <div style="display:flex; justify-content:flex-end;">
+                          <button type="submit" class="btn btn-primary">Publicar resenha</button>
+                        </div>
+                      </form>
+                    `
+                    : `
+                      <div class="comment-form" style="align-items:flex-start;">
+                        <p class="panel-sub" style="margin-bottom:0.2rem;">Entre com seu e-mail para publicar sua resenha e interagir nos comentários.</p>
+                        <button type="button" class="btn btn-primary btn-sm" id="btnLoginToComment">Entrar com e-mail</button>
+                      </div>
+                    `
+                }
               `
           }
 
-          <div class="comment-list">${commentsHtml}</div>
+          ${allComments.length || !locked ? `<div class="comment-list">${commentsHtml}</div>` : ""}
         </section>
       `;
 
@@ -2905,6 +3361,12 @@
         state.view = "catalog";
         render();
       });
+
+      const lockDetailBtn = document.getElementById("btnToggleLockDetail");
+      if (lockDetailBtn) lockDetailBtn.addEventListener("click", () => handleToggleLock(book.id));
+
+      const featDetailBtn = document.getElementById("btnToggleFeaturedDetail");
+      if (featDetailBtn) featDetailBtn.addEventListener("click", () => handleToggleFeatured(book.id));
 
       const editBtn = document.getElementById("btnEditBook");
       if (editBtn) {
