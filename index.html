@@ -1564,6 +1564,340 @@
         padding-left: 0.7rem;
       }
     }
+    /* ================= MOEDAS E PARTICIPAÇÃO ================= */
+    .participate-banner {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(180, 83, 42, 0.28);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .participate-banner-info {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+
+    .participate-banner-text {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+
+    .participate-banner-text strong {
+      color: var(--ink);
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .btn-participate {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-participate:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-participate.active {
+      background: var(--mod);
+      color: #fff;
+      border-color: var(--mod);
+    }
+
+    .btn-participate.active:hover {
+      background: #173a32;
+    }
+
+    .inline-primary-coin {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      vertical-align: middle;
+      margin-left: 0.32rem;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .inline-primary-coin.lg {
+      width: 30px;
+      height: 30px;
+      margin-left: 0.45rem;
+    }
+
+    .coin-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 999px;
+    }
+
+    .coin-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .profile-coins-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.85rem;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    }
+
+    .profile-coins-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-1px);
+    }
+
+    .profile-coins-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .profile-coins-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-coins-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .profile-coins-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .profile-coins-cta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .coins-showcase-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .coin-showcase-item {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border-strong);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .coin-showcase-item.is-primary {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(217, 155, 38, 0.22);
+    }
+
+    .coin-showcase-item:hover {
+      transform: translateY(-2px) scale(1.06);
+      border-color: var(--accent);
+      z-index: 4;
+    }
+
+    .coin-tooltip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: rgba(24, 21, 18, 0.94);
+      color: #fff;
+      padding: 0.4rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      line-height: 1.35;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.14s, transform 0.14s;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      z-index: 20;
+      text-align: center;
+    }
+
+    .coin-tooltip strong {
+      display: block;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .coin-showcase-item:hover .coin-tooltip,
+    .inline-primary-coin:hover .coin-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .coins-modal-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .coins-modal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 0.85rem;
+      max-height: 58vh;
+      overflow-y: auto;
+      padding: 0.2rem 0.1rem;
+    }
+
+    .coin-collection-card {
+      position: relative;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.45rem;
+      transition: border-color 0.15s, transform 0.15s, background 0.15s;
+    }
+
+    .coin-collection-card.selectable {
+      cursor: pointer;
+    }
+
+    .coin-collection-card.selectable:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .coin-collection-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .coin-order-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.12rem 0.42rem;
+      border-radius: 999px;
+    }
+
+    .coin-order-badge.primary {
+      background: var(--gold);
+      color: #1f1c18;
+    }
+
+    .coin-collection-art {
+      width: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .coin-collection-name {
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .coin-collection-book {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      line-height: 1.3;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .coin-collection-book:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .coin-collection-month {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    .coin-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 1rem;
+    }
+
+    .coin-preview-thumb {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
   </style>
 </head>
 <body>
@@ -1679,6 +2013,16 @@
         <div class="form-group">
           <label for="bookCoverUrl">URL da capa (opcional)</label>
           <input class="input" type="text" id="bookCoverUrl" placeholder="https://..." />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bookCoinName">Nome da moeda (opcional)</label>
+            <input class="input" type="text" id="bookCoinName" placeholder="Ex.: Moeda do Sertão" />
+          </div>
+          <div class="form-group">
+            <label for="bookCoinImageUrl">Imagem da moeda (.png no GitHub)</label>
+            <input class="input" type="text" id="bookCoinImageUrl" placeholder="moedas/livro.png" />
+          </div>
         </div>
         <div class="form-group">
           <label for="bookSynopsis">Sinopse / texto de abertura do moderador</label>
@@ -1963,6 +2307,51 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Modal: Configurar Moeda do Livro (Moderador) -->
+  <div class="modal-backdrop" id="coinConfigModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="coinConfigModalTitle">
+      <div class="modal-header">
+        <h2 id="coinConfigModalTitle">Moeda do livro</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeCoinConfigModal">Fechar</button>
+      </div>
+      <form id="coinConfigForm">
+        <input type="hidden" id="coinConfigBookId" />
+        <div class="coin-preview-box">
+          <div class="coin-preview-thumb" id="coinConfigPreview"></div>
+          <div style="font-size:0.84rem; color:var(--ink-soft); line-height:1.4;">
+            <strong id="coinConfigBookTitle" style="color:var(--ink); display:block;"></strong>
+            A moeda será entregue automaticamente a quem clicou em <strong>Participar</strong> quando este livro for marcado como <strong>Lido</strong>.
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="coinConfigName">Nome da moeda</label>
+          <input class="input" type="text" id="coinConfigName" placeholder="Ex.: Moeda do Sertão" />
+        </div>
+        <div class="form-group">
+          <label for="coinConfigImageUrl">Caminho ou URL da imagem (.png)</label>
+          <input class="input" type="text" id="coinConfigImageUrl" placeholder="moedas/auto-da-compadecida.png" />
+          <div style="font-size:0.78rem; color:var(--ink-muted); margin-top:0.35rem;">
+            Apenas arquivos <code>.png</code>. Você pode subir na pasta <code>moedas/</code> do GitHub e digitar <code>moedas/arquivo.png</code>.
+          </div>
+        </div>
+        <div style="display:flex; gap:0.5rem; justify-content:flex-end;">
+          <button type="submit" class="btn btn-mod">Salvar moeda</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Coleção de Moedas do Perfil -->
+  <div class="modal-backdrop" id="coinsModal">
+    <div class="modal" style="max-width:640px;" role="dialog" aria-modal="true" aria-labelledby="coinsModalTitle">
+      <div class="modal-header">
+        <h2 id="coinsModalTitle">Moedas conquistadas</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeCoinsModal">Fechar</button>
+      </div>
+      <div id="coinsModalContent"></div>
+    </div>
+  </div>
+
   <script>
     /* =========================================================================
        CONFIGURAÇÃO PARA PUBLICAÇÃO NO GITHUB PAGES + SUPABASE
@@ -2115,10 +2504,13 @@
       confirmDeleteUserBookId: null,
       confirmDeleteScheduleId: null,
       authMode: "login",
+      coinsModalProfileId: null,
+      coinsEditMode: false,
+      coinsDraftIds: [],
       supabase: null,
       authUser: null,
       data: USE_SUPABASE
-        ? { currentUserId: null, profiles: [], books: [], ratings: [], comments: [], userBooks: [], schedule: [] }
+        ? { currentUserId: null, profiles: [], books: [], ratings: [], comments: [], userBooks: [], schedule: [], participations: [] }
         : defaultDemoData()
     };
 
@@ -2188,13 +2580,14 @@
 
     async function fetchSupabaseData() {
       if (!state.supabase) return;
-      const [booksRes, profilesRes, ratingsRes, commentsRes, userBooksRes, scheduleRes] = await Promise.all([
+      const [booksRes, profilesRes, ratingsRes, commentsRes, userBooksRes, scheduleRes, partRes] = await Promise.all([
         state.supabase.from("books").select("*").order("created_at", { ascending: false }),
         state.supabase.from("profiles").select("*"),
         state.supabase.from("ratings").select("*"),
         state.supabase.from("comments").select("*").order("created_at", { ascending: true }),
         state.supabase.from("user_books").select("*").order("created_at", { ascending: false }),
-        state.supabase.from("reading_schedule").select("*").order("start_date", { ascending: true })
+        state.supabase.from("reading_schedule").select("*").order("start_date", { ascending: true }),
+        state.supabase.from("book_participations").select("*").order("created_at", { ascending: true })
       ]);
 
       state.data.books = (booksRes.data || []).map((b, idx) => ({
@@ -2209,6 +2602,7 @@
         gradient: COVER_GRADIENTS[(idx + 2) % COVER_GRADIENTS.length]
       }));
       state.data.schedule = scheduleRes.data || [];
+      state.data.participations = partRes.data || [];
     }
 
     /* ================= HELPERS ================= */
@@ -2246,6 +2640,117 @@
           <span class="lock-overlay-label">Bloqueado</span>
         </div>
       `;
+    }
+
+    const SHORT_MONTHS_PT = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+
+    function isValidCoinPng(url) {
+      const clean = String(url || "").trim();
+      if (!clean) return true;
+      return /\.png(\?.*)?$/i.test(clean);
+    }
+
+    function defaultCoinSvg() {
+      return `<svg class="coin-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" fill="#E8B949" stroke="#B7811A" stroke-width="4"/>
+        <circle cx="32" cy="32" r="22" fill="#F6D478" stroke="#C58E22" stroke-width="2" stroke-dasharray="3 2"/>
+        <path d="M22 24C22 22.9 22.9 22 24 22H30C31.1 22 32 22.9 32 24V42C32 40.9 31.1 40 30 40H24C22.9 40 22 39.1 22 38V24Z" fill="#9A6612"/>
+        <path d="M42 24C42 22.9 41.1 22 40 22H34C32.9 22 32 22.9 32 24V42C32 40.9 32.9 40 34 40H40C41.1 40 42 39.1 42 38V24Z" fill="#B77E1A"/>
+      </svg>`;
+    }
+
+    function getCoinTitle(book) {
+      if (!book) return "Moeda do Clube";
+      const custom = (book.coin_name || "").trim();
+      return custom || `Moeda — ${book.title}`;
+    }
+
+    function getBookScheduleMonthLabel(bookId) {
+      const entries = (state.data.schedule || []).filter((s) => s.book_id === bookId && s.start_date);
+      if (!entries.length) return "";
+      const sorted = [...entries].sort((a, b) => String(a.start_date).localeCompare(String(b.start_date)));
+      const parts = String(sorted[0].start_date).slice(0, 10).split("-");
+      if (parts.length !== 3) return "";
+      const year = Number(parts[0]);
+      const monthIdx = Number(parts[1]) - 1;
+      if (monthIdx < 0 || monthIdx > 11 || !year) return "";
+      return `${SHORT_MONTHS_PT[monthIdx]}/${year}`;
+    }
+
+    function renderCoinVisual(book) {
+      const url = book && book.coin_image_url ? String(book.coin_image_url).trim() : "";
+      if (url) {
+        return `<img class="coin-img" src="${escapeHtml(url)}" alt="${escapeHtml(getCoinTitle(book))}" loading="lazy" />`;
+      }
+      return defaultCoinSvg();
+    }
+
+    function getCoinTooltipHtml(book) {
+      const coinTitle = getCoinTitle(book);
+      const monthLabel = getBookScheduleMonthLabel(book.id);
+      const subLine = monthLabel ? `${book.title} · ${monthLabel}` : book.title;
+      return `<span class="coin-tooltip"><strong>${escapeHtml(coinTitle)}</strong>${escapeHtml(subLine)}</span>`;
+    }
+
+    function getCoinTooltipPlain(book) {
+      const coinTitle = getCoinTitle(book);
+      const monthLabel = getBookScheduleMonthLabel(book.id);
+      return monthLabel ? `${coinTitle} — ${book.title} (${monthLabel})` : `${coinTitle} — ${book.title}`;
+    }
+
+    function isUserParticipating(bookId, userId) {
+      if (!bookId || !userId) return false;
+      return (state.data.participations || []).some((p) => p.book_id === bookId && p.user_id === userId);
+    }
+
+    function getBookParticipantsCount(bookId) {
+      return (state.data.participations || []).filter((p) => p.book_id === bookId).length;
+    }
+
+    function getUserEarnedCoins(userId) {
+      if (!userId) return [];
+      const userParts = (state.data.participations || []).filter((p) => p.user_id === userId);
+      const seen = new Set();
+      const earned = [];
+      for (const p of userParts) {
+        if (seen.has(p.book_id)) continue;
+        const book = (state.data.books || []).find(
+          (b) => b.id === p.book_id && (b.section || "club") === "club" && Boolean(b.is_read)
+        );
+        if (book) {
+          seen.add(p.book_id);
+          earned.push(book);
+        }
+      }
+      return earned;
+    }
+
+    function getUserFeaturedCoins(userId) {
+      const earned = getUserEarnedCoins(userId);
+      if (!earned.length) return [];
+      const profile = getProfile(userId);
+      const savedIds = Array.isArray(profile.featured_coin_ids) ? profile.featured_coin_ids : [];
+      const earnedMap = new Map(earned.map((b) => [b.id, b]));
+      const chosen = [];
+      for (const id of savedIds) {
+        if (earnedMap.has(id) && chosen.length < 10) {
+          chosen.push(earnedMap.get(id));
+          earnedMap.delete(id);
+        }
+      }
+      if (chosen.length > 0) return chosen;
+      return earned.slice(0, 10);
+    }
+
+    function getUserPrimaryCoin(userId) {
+      const featured = getUserFeaturedCoins(userId);
+      return featured.length ? featured[0] : null;
+    }
+
+    function renderInlinePrimaryCoin(userId, large = false) {
+      const coinBook = getUserPrimaryCoin(userId);
+      if (!coinBook) return "";
+      return `<span class="inline-primary-coin ${large ? "lg" : ""}" title="${escapeHtml(getCoinTooltipPlain(coinBook))}">${renderCoinVisual(coinBook)}${getCoinTooltipHtml(coinBook)}</span>`;
     }
 
     function formatDateBR(isoDateStr) {
@@ -2494,6 +2999,8 @@
         pages: Number(document.getElementById("bookPages").value) || null,
         genre: document.getElementById("bookGenre").value.trim(),
         cover_url: document.getElementById("bookCoverUrl").value.trim(),
+        coin_name: document.getElementById("bookCoinName").value.trim(),
+        coin_image_url: document.getElementById("bookCoinImageUrl").value.trim(),
         synopsis: document.getElementById("bookSynopsis").value.trim(),
         is_locked: document.getElementById("bookIsLocked").checked,
         is_featured: document.getElementById("bookIsFeatured").checked,
@@ -2501,6 +3008,10 @@
       };
 
       if (!payload.title || !payload.author || !payload.synopsis) return;
+      if (!isValidCoinPng(payload.coin_image_url)) {
+        showToast("A imagem da moeda precisa ser um arquivo .png (ex.: moedas/livro.png).");
+        return;
+      }
 
       if (USE_SUPABASE) {
         if (!state.supabase) {
@@ -2806,6 +3317,290 @@
 
       showToast(nextRead ? "Livro movido para a seção Lidos!" : "Livro movido para a seção Próximos.");
       render();
+    }
+
+    async function handleToggleParticipation(bookId) {
+      const user = getCurrentUser();
+      if (!user) {
+        showToast("Entre na sua conta para participar desta leitura.");
+        openModal("loginModal");
+        return;
+      }
+      const book = state.data.books.find((b) => b.id === bookId);
+      if (!book || (book.section || "club") !== "club" || !book.is_featured) {
+        showToast("As participações só ficam abertas enquanto o livro está em Destaque.");
+        return;
+      }
+
+      const participating = isUserParticipating(bookId, user.id);
+      if (USE_SUPABASE) {
+        if (participating) {
+          const { error } = await state.supabase
+            .from("book_participations")
+            .delete()
+            .eq("book_id", bookId)
+            .eq("user_id", user.id);
+          if (error) {
+            showToast("Erro ao sair da leitura: " + error.message);
+            return;
+          }
+        } else {
+          const { error } = await state.supabase
+            .from("book_participations")
+            .insert([{ book_id: bookId, user_id: user.id }]);
+          if (error) {
+            showToast("Erro ao confirmar participação: " + error.message);
+            return;
+          }
+        }
+        await fetchSupabaseData();
+      } else {
+        if (!Array.isArray(state.data.participations)) state.data.participations = [];
+        if (participating) {
+          state.data.participations = state.data.participations.filter(
+            (p) => !(p.book_id === bookId && p.user_id === user.id)
+          );
+        } else {
+          state.data.participations.push({
+            book_id: bookId,
+            user_id: user.id,
+            created_at: new Date().toISOString()
+          });
+        }
+        saveDemoState();
+      }
+
+      showToast(
+        participating
+          ? "Participação removida desta leitura."
+          : "Participação confirmada! Você receberá a moeda quando o livro for marcado como Lido."
+      );
+      render();
+    }
+
+    function openCoinConfigModal(book) {
+      if (!book) return;
+      document.getElementById("coinConfigBookId").value = book.id;
+      document.getElementById("coinConfigBookTitle").textContent = book.title;
+      document.getElementById("coinConfigName").value = book.coin_name || "";
+      document.getElementById("coinConfigImageUrl").value = book.coin_image_url || "";
+      updateCoinConfigPreview();
+      openModal("coinConfigModal");
+    }
+
+    function updateCoinConfigPreview() {
+      const box = document.getElementById("coinConfigPreview");
+      if (!box) return;
+      const url = document.getElementById("coinConfigImageUrl").value.trim();
+      const name = document.getElementById("coinConfigName").value.trim();
+      box.innerHTML = renderCoinVisual({ coin_image_url: url, coin_name: name, title: "Moeda" });
+    }
+
+    async function handleSaveCoinConfig(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!isModerator(user)) return;
+      const bookId = document.getElementById("coinConfigBookId").value;
+      const coinName = document.getElementById("coinConfigName").value.trim();
+      const coinImageUrl = document.getElementById("coinConfigImageUrl").value.trim();
+
+      if (!isValidCoinPng(coinImageUrl)) {
+        showToast("A imagem da moeda precisa ser um arquivo .png (ex.: moedas/livro.png).");
+        return;
+      }
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase
+          .from("books")
+          .update({ coin_name: coinName, coin_image_url: coinImageUrl })
+          .eq("id", bookId);
+        if (error) {
+          showToast("Erro ao salvar moeda: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        const book = state.data.books.find((b) => b.id === bookId);
+        if (book) {
+          book.coin_name = coinName;
+          book.coin_image_url = coinImageUrl;
+        }
+        saveDemoState();
+      }
+
+      closeModal("coinConfigModal");
+      showToast("Moeda do livro atualizada!");
+      render();
+    }
+
+    function openCoinsModal(profileId, startInEditMode = false) {
+      state.coinsModalProfileId = profileId;
+      const currentUser = getCurrentUser();
+      const isOwn = Boolean(currentUser && currentUser.id === profileId);
+      state.coinsEditMode = isOwn && startInEditMode;
+      if (state.coinsEditMode) {
+        state.coinsDraftIds = getUserFeaturedCoins(profileId).map((b) => b.id);
+      }
+      renderCoinsModal();
+      openModal("coinsModal");
+    }
+
+    async function handleSaveFeaturedCoins() {
+      const currentUser = getCurrentUser();
+      if (!currentUser || currentUser.id !== state.coinsModalProfileId) return;
+      const cleanIds = state.coinsDraftIds.slice(0, 10);
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase
+          .from("profiles")
+          .update({ featured_coin_ids: cleanIds })
+          .eq("id", currentUser.id);
+        if (error) {
+          showToast("Erro ao salvar moedas em destaque: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        const prof = state.data.profiles.find((p) => p.id === currentUser.id);
+        if (prof) prof.featured_coin_ids = cleanIds;
+        saveDemoState();
+      }
+
+      state.coinsEditMode = false;
+      showToast("Destaques de moedas atualizados no seu perfil!");
+      renderCoinsModal();
+      render();
+    }
+
+    function renderCoinsModal() {
+      const container = document.getElementById("coinsModalContent");
+      const titleEl = document.getElementById("coinsModalTitle");
+      if (!container || !state.coinsModalProfileId) return;
+
+      const profile = getProfile(state.coinsModalProfileId);
+      const currentUser = getCurrentUser();
+      const isOwn = Boolean(currentUser && currentUser.id === profile.id);
+      const earned = getUserEarnedCoins(profile.id);
+
+      titleEl.textContent = `Moedas de ${profile.display_name}`;
+
+      if (!earned.length) {
+        container.innerHTML = `<div class="empty-state">${
+          isOwn
+            ? "Você ainda não conquistou nenhuma moeda. Clique em <strong>Participar</strong> no livro em destaque do Clube 2027!"
+            : `${escapeHtml(profile.display_name)} ainda não conquistou moedas no clube.`
+        }</div>`;
+        return;
+      }
+
+      const toolbarHtml = isOwn
+        ? state.coinsEditMode
+          ? `
+            <div class="coins-modal-toolbar">
+              <div style="font-size:0.84rem; color:var(--ink-soft);">
+                Clique nas moedas na ordem desejada (<strong>${state.coinsDraftIds.length}/10</strong>). A <strong>1ª moeda</strong> aparece ao lado do seu nome.
+              </div>
+              <div style="display:flex; gap:0.45rem;">
+                <button type="button" class="btn btn-outline btn-sm" id="btnCancelEditCoins">Cancelar</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnSaveFeaturedCoins">Salvar destaques</button>
+              </div>
+            </div>
+          `
+          : `
+            <div class="coins-modal-toolbar">
+              <div style="font-size:0.84rem; color:var(--ink-soft);">
+                Total: <strong>${earned.length} ${earned.length === 1 ? "moeda" : "moedas"}</strong> conquistadas.
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btnStartEditCoins">Escolher destaques (até 10)</button>
+            </div>
+          `
+        : `
+          <div class="coins-modal-toolbar">
+            <div style="font-size:0.84rem; color:var(--ink-soft);">
+              Total: <strong>${earned.length} ${earned.length === 1 ? "moeda" : "moedas"}</strong> conquistadas no Clube 2027.
+            </div>
+          </div>
+        `;
+
+      const cardsHtml = earned
+        .map((book) => {
+          const monthLabel = getBookScheduleMonthLabel(book.id);
+          const draftIdx = state.coinsEditMode ? state.coinsDraftIds.indexOf(book.id) : -1;
+          const isSelected = draftIdx !== -1;
+          return `
+            <div class="coin-collection-card ${state.coinsEditMode ? "selectable" : ""} ${isSelected ? "selected" : ""}" ${
+              state.coinsEditMode ? `data-toggle-draft-coin="${escapeHtml(book.id)}"` : ""
+            } title="${escapeHtml(getCoinTooltipPlain(book))}">
+              ${
+                state.coinsEditMode && isSelected
+                  ? `<span class="coin-order-badge ${draftIdx === 0 ? "primary" : ""}">${draftIdx === 0 ? "1ª · Nome" : `${draftIdx + 1}ª`}</span>`
+                  : ""
+              }
+              <div class="coin-collection-art">${renderCoinVisual(book)}</div>
+              <div class="coin-collection-name">${escapeHtml(getCoinTitle(book))}</div>
+              ${
+                state.coinsEditMode
+                  ? `<span style="font-size:0.78rem; color:var(--ink-soft);">${escapeHtml(book.title)}</span>`
+                  : `<button type="button" class="coin-collection-book" data-coin-go-book="${escapeHtml(book.id)}">${escapeHtml(book.title)}</button>`
+              }
+              ${monthLabel ? `<span class="coin-collection-month">${escapeHtml(monthLabel)}</span>` : ""}
+            </div>
+          `;
+        })
+        .join("");
+
+      container.innerHTML = `${toolbarHtml}<div class="coins-modal-grid">${cardsHtml}</div>`;
+
+      const startEdit = document.getElementById("btnStartEditCoins");
+      if (startEdit) {
+        startEdit.addEventListener("click", () => {
+          state.coinsEditMode = true;
+          state.coinsDraftIds = getUserFeaturedCoins(profile.id).map((b) => b.id);
+          renderCoinsModal();
+        });
+      }
+
+      const cancelEdit = document.getElementById("btnCancelEditCoins");
+      if (cancelEdit) {
+        cancelEdit.addEventListener("click", () => {
+          state.coinsEditMode = false;
+          renderCoinsModal();
+        });
+      }
+
+      const saveBtn = document.getElementById("btnSaveFeaturedCoins");
+      if (saveBtn) {
+        saveBtn.addEventListener("click", handleSaveFeaturedCoins);
+      }
+
+      container.querySelectorAll("[data-toggle-draft-coin]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const id = card.dataset.toggleDraftCoin;
+          const idx = state.coinsDraftIds.indexOf(id);
+          if (idx !== -1) {
+            state.coinsDraftIds.splice(idx, 1);
+          } else {
+            if (state.coinsDraftIds.length >= 10) {
+              showToast("Você pode destacar no máximo 10 moedas no perfil.");
+              return;
+            }
+            state.coinsDraftIds.push(id);
+          }
+          renderCoinsModal();
+        });
+      });
+
+      container.querySelectorAll("[data-coin-go-book]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          closeModal("coinsModal");
+          state.view = "book";
+          state.activeBookId = btn.dataset.coinGoBook;
+          state.replyingToId = null;
+          state.confirmDeleteBookId = null;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
     }
 
     function openStartDateModal(book) {
@@ -3326,6 +4121,8 @@
       document.getElementById("bookPages").value = book && book.pages ? book.pages : "";
       document.getElementById("bookGenre").value = book ? book.genre : "";
       document.getElementById("bookCoverUrl").value = book ? book.cover_url || "" : "";
+      document.getElementById("bookCoinName").value = book ? book.coin_name || "" : "";
+      document.getElementById("bookCoinImageUrl").value = book ? book.coin_image_url || "" : "";
       document.getElementById("bookSynopsis").value = book ? book.synopsis : "";
       document.getElementById("bookIsLocked").checked = book ? Boolean(book.is_locked) : true;
       document.getElementById("bookIsFeatured").checked = book ? Boolean(book.is_featured) : false;
@@ -3742,7 +4539,8 @@
                         `
                         : ""
                     }
-                    <button type="button" class="btn btn-primary btn-sm" data-open-book="${escapeHtml(featuredBook.id)}">${fLocked ? "Ver detalhes" : "Abrir discussão"}</button>
+                    <button type="button" class="btn btn-participate btn-sm ${user && isUserParticipating(featuredBook.id, user.id) ? "active" : ""}" data-participate-book="${escapeHtml(featuredBook.id)}">${user && isUserParticipating(featuredBook.id, user.id) ? "✓ Participando" : "Participar"}</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-open-book="${escapeHtml(featuredBook.id)}">${fLocked ? "Ver detalhes" : "Abrir discussão"}</button>
                   </div>
                 </div>
               </div>
@@ -3857,6 +4655,13 @@
         });
       });
 
+      app.querySelectorAll("[data-participate-book]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          handleToggleParticipation(btn.dataset.participateBook);
+        });
+      });
+
       app.querySelectorAll("[data-open-book]").forEach((card) => {
         card.addEventListener("click", () => {
           state.view = "book";
@@ -3924,7 +4729,7 @@
                             <div class="comment-header">
                               <button type="button" class="user-chip" data-open-profile="${escapeHtml(rep.user_id)}">
                                 <span class="avatar">${escapeHtml(getInitials(repAuthor.display_name))}</span>
-                                <span class="user-name">${escapeHtml(repAuthor.display_name)}</span>
+                                <span class="user-name">${escapeHtml(repAuthor.display_name)}</span>${renderInlinePrimaryCoin(rep.user_id)}
                               </button>
                               <span class="comment-date">${formatDate(rep.created_at)}</span>
                             </div>
@@ -3951,7 +4756,7 @@
                     <button type="button" class="user-chip" data-open-profile="${escapeHtml(c.user_id)}" title="Ver perfil e resenhas de ${escapeHtml(author.display_name)}">
                       <span class="avatar">${escapeHtml(getInitials(author.display_name))}</span>
                       <span>
-                        <span class="user-name">${escapeHtml(author.display_name)}</span>
+                        <span class="user-name">${escapeHtml(author.display_name)}</span>${renderInlinePrimaryCoin(c.user_id)}
                         ${isModerator(author) ? `<span class="mod-tag" style="margin-left:0.35rem">Mod</span>` : ""}
                       </span>
                     </button>
@@ -3999,6 +4804,7 @@
                     <button type="button" class="btn btn-outline btn-sm" id="btnToggleLockDetail">${locked ? "🔓 Desbloquear" : "🔒 Bloquear"}</button>
                     <button type="button" class="btn btn-outline btn-sm" id="btnToggleFeaturedDetail">${book.is_featured ? "★ Remover destaque" : "★ Destacar"}</button>
                     <button type="button" class="btn btn-outline btn-sm" id="btnToggleReadDetail">${book.is_read ? "↩ Mover para Próximos" : "✓ Marcar como lido"}</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnCoinConfigDetail">🪙 Moeda</button>
                   `
                   : ""
               }
@@ -4059,6 +4865,33 @@
                 <div class="stat-value">${stats.commentsCount}</div>
               </div>
             </div>
+            ${
+              !isRecBook && book.is_featured
+                ? (() => {
+                    const participating = user && isUserParticipating(book.id, user.id);
+                    const pCount = getBookParticipantsCount(book.id);
+                    const monthLbl = getBookScheduleMonthLabel(book.id);
+                    return `
+                      <div class="participate-banner">
+                        <div class="participate-banner-info">
+                          <div style="width:36px; height:36px; flex-shrink:0;">${renderCoinVisual(book)}</div>
+                          <div class="participate-banner-text">
+                            <strong>${escapeHtml(getCoinTitle(book))}${monthLbl ? ` · ${escapeHtml(monthLbl)}` : ""}</strong>
+                            ${
+                              participating
+                                ? "Você está participando! A moeda aparecerá no seu perfil quando este livro for para Lidos."
+                                : "Clique em Participar enquanto este livro está em Destaque para garantir a moeda ao final da leitura."
+                            }${pCount ? ` (${pCount} ${pCount === 1 ? "participante" : "participantes"})` : ""}
+                          </div>
+                        </div>
+                        <button type="button" class="btn btn-participate btn-sm ${participating ? "active" : ""}" id="btnParticipateDetail">
+                          ${participating ? "✓ Participando" : "Participar"}
+                        </button>
+                      </div>
+                    `;
+                  })()
+                : ""
+            }
           </div>
         </section>
 
@@ -4152,6 +4985,12 @@
 
       const readDetailBtn = document.getElementById("btnToggleReadDetail");
       if (readDetailBtn) readDetailBtn.addEventListener("click", () => handleToggleRead(book.id));
+
+      const coinConfigBtn = document.getElementById("btnCoinConfigDetail");
+      if (coinConfigBtn) coinConfigBtn.addEventListener("click", () => openCoinConfigModal(book));
+
+      const participateDetailBtn = document.getElementById("btnParticipateDetail");
+      if (participateDetailBtn) participateDetailBtn.addEventListener("click", () => handleToggleParticipation(book.id));
 
       const editBtn = document.getElementById("btnEditBook");
       if (editBtn) {
@@ -4403,7 +5242,7 @@
           <div class="profile-id">
             <div class="avatar lg">${escapeHtml(getInitials(profile.display_name))}</div>
             <div>
-              <h1>${escapeHtml(profile.display_name)} ${isModerator(profile) ? `<span class="mod-tag">Moderador</span>` : ""}</h1>
+              <h1 style="display:flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${escapeHtml(profile.display_name)}${renderInlinePrimaryCoin(profile.id, true)} ${isModerator(profile) ? `<span class="mod-tag">Moderador</span>` : ""}</h1>
               <p style="color:var(--ink-muted); margin-top:0.25rem; max-width:520px;">
                 ${profile.bio ? escapeHtml(profile.bio) : "Leitor(a) participante do Clube de Resenhas."}
               </p>
@@ -4430,6 +5269,51 @@
           </div>
         </section>
 
+        ${(() => {
+          const earnedCoins = getUserEarnedCoins(profile.id);
+          const featuredCoins = getUserFeaturedCoins(profile.id);
+          return `
+            <section class="profile-coins-card" id="btnOpenCoinsModal" role="button" tabindex="0" aria-label="Abrir todas as moedas conquistadas">
+              <div class="profile-coins-header">
+                <div class="profile-coins-title-wrap">
+                  <h2 class="profile-coins-title">Moedas conquistadas</h2>
+                  <span class="profile-coins-count">${earnedCoins.length} ${earnedCoins.length === 1 ? "moeda" : "moedas"}</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.55rem;">
+                  ${
+                    isOwnProfile && earnedCoins.length
+                      ? `<button type="button" class="btn btn-outline btn-sm" id="btnEditCoinsShowcase">Editar destaques</button>`
+                      : ""
+                  }
+                  <span class="profile-coins-cta">Ver todas →</span>
+                </div>
+              </div>
+              ${
+                featuredCoins.length
+                  ? `
+                    <div class="coins-showcase-row">
+                      ${featuredCoins
+                        .map(
+                          (cb, idx) => `
+                            <div class="coin-showcase-item ${idx === 0 ? "is-primary" : ""}" title="${escapeHtml(getCoinTooltipPlain(cb))}">
+                              ${renderCoinVisual(cb)}
+                              ${getCoinTooltipHtml(cb)}
+                            </div>
+                          `
+                        )
+                        .join("")}
+                    </div>
+                  `
+                  : `<p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">${
+                      isOwnProfile
+                        ? "Nenhuma moeda conquistada ainda. Clique em Participar no livro em destaque do Clube 2027!"
+                        : `${escapeHtml(profile.display_name)} ainda não conquistou moedas no clube.`
+                    }</p>`
+              }
+            </section>
+          `;
+        })()}
+
         <section style="margin-bottom:2rem;">
           <div class="section-header-row">
             <div>
@@ -4454,6 +5338,25 @@
 
       const editProfBtn = document.getElementById("btnEditProfile");
       if (editProfBtn) editProfBtn.addEventListener("click", openEditProfileModal);
+
+      const coinsCardBtn = document.getElementById("btnOpenCoinsModal");
+      if (coinsCardBtn) {
+        coinsCardBtn.addEventListener("click", () => openCoinsModal(profile.id, false));
+        coinsCardBtn.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openCoinsModal(profile.id, false);
+          }
+        });
+      }
+
+      const editCoinsBtn = document.getElementById("btnEditCoinsShowcase");
+      if (editCoinsBtn) {
+        editCoinsBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openCoinsModal(profile.id, true);
+        });
+      }
 
       const addUbBtn = document.getElementById("btnAddUserBook");
       if (addUbBtn) addUbBtn.addEventListener("click", () => openUserBookModal(null));
@@ -4555,8 +5458,10 @@
     document.getElementById("closeStartDateModal").addEventListener("click", () => closeModal("startDateModal"));
     document.getElementById("closeReadingStatusModal").addEventListener("click", () => closeModal("readingStatusModal"));
     document.getElementById("closeScheduleModal").addEventListener("click", () => closeModal("scheduleModal"));
+    document.getElementById("closeCoinConfigModal").addEventListener("click", () => closeModal("coinConfigModal"));
+    document.getElementById("closeCoinsModal").addEventListener("click", () => closeModal("coinsModal"));
 
-    ["loginModal", "bookModal", "profileModal", "userBookModal", "recBookModal", "startDateModal", "readingStatusModal", "scheduleModal"].forEach((id) => {
+    ["loginModal", "bookModal", "profileModal", "userBookModal", "recBookModal", "startDateModal", "readingStatusModal", "scheduleModal", "coinConfigModal", "coinsModal"].forEach((id) => {
       document.getElementById(id).addEventListener("click", (e) => {
         if (e.target.id === id) closeModal(id);
       });
@@ -4603,6 +5508,9 @@
     });
 
     document.getElementById("scheduleForm").addEventListener("submit", handleSaveSchedule);
+    document.getElementById("coinConfigForm").addEventListener("submit", handleSaveCoinConfig);
+    document.getElementById("coinConfigImageUrl").addEventListener("input", updateCoinConfigPreview);
+    document.getElementById("coinConfigName").addEventListener("input", updateCoinConfigPreview);
 
     /* ================= INICIALIZAÇÃO ================= */
     async function boot() {
