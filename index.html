@@ -291,6 +291,197 @@
       flex: 0 1 210px;
     }
 
+    /* Badges superiores de Início da Leitura e Status */
+    .book-cover-top-meta {
+      position: absolute;
+      top: 0.7rem;
+      left: 0.85rem;
+      right: 0.85rem;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.45rem;
+      pointer-events: none;
+    }
+
+    .cover-top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: rgba(20, 17, 14, 0.72);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      max-width: 48%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cover-top-pill.status-pill {
+      background: rgba(139, 58, 43, 0.88);
+      margin-left: auto;
+    }
+
+    .detail-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.35rem;
+    }
+
+    .detail-status-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .detail-info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.26rem 0.68rem;
+      border-radius: 999px;
+    }
+
+    .detail-info-pill.status {
+      background: var(--accent-soft);
+      border-color: rgba(139, 58, 43, 0.28);
+      color: var(--accent);
+    }
+
+    /* Aba Cronograma — Calendário Anual Simplificado */
+    .schedule-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .year-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.4rem;
+    }
+
+    .year-label {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      min-width: 56px;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    .calendar-months-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 1rem;
+    }
+
+    .month-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      min-height: 150px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .month-card.has-items {
+      border-color: rgba(139, 58, 43, 0.35);
+    }
+
+    .month-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .month-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .month-count {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .schedule-entry {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.55rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .schedule-book-btn {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .schedule-book-btn:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .schedule-dates {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .schedule-mod-actions {
+      display: flex;
+      gap: 0.35rem;
+      margin-top: 0.25rem;
+    }
+
+    .month-empty {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-style: italic;
+      margin: auto 0;
+    }
+
     /* Destaque do Clube (linha inteira) e Cadeado de Bloqueio */
     .featured-book-banner {
       background: var(--surface);
@@ -1339,7 +1530,7 @@
         <span class="brand-icon">CR</span>
         <span>
           <span class="brand-title">Clube de Resenhas</span>
-          <span class="brand-sub">Avaliações de 0 a 11 e debates literários</span>
+          <span class="brand-sub">Gente Lendo Gera Gente Lendo</span>
         </span>
       </button>
 
@@ -1347,11 +1538,14 @@
     </div>
   </header>
 
-  <!-- Abas principais: Clube e Recomendações -->
+  <!-- Abas principais: Clube 2027, Cronograma e Recomendações -->
   <nav class="main-tabs-bar" aria-label="Seções principais">
     <div class="main-tabs-inner" id="mainTabsInner">
       <button type="button" class="main-tab-btn active" id="tabClub" data-main-tab="club">
-        Clube <span class="tab-count" id="tabClubCount">0</span>
+        Clube 2027 <span class="tab-count" id="tabClubCount">0</span>
+      </button>
+      <button type="button" class="main-tab-btn" id="tabSchedule" data-main-tab="schedule">
+        Cronograma <span class="tab-count" id="tabScheduleCount">0</span>
       </button>
       <button type="button" class="main-tab-btn" id="tabRecs" data-main-tab="recommendations">
         Recomendações <span class="tab-count" id="tabRecsCount">0</span>
@@ -1638,6 +1832,87 @@
     </div>
   </div>
 
+  <!-- Modal: Início da Leitura (Moderador) -->
+  <div class="modal-backdrop" id="startDateModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="startDateModalTitle">
+      <div class="modal-header">
+        <h2 id="startDateModalTitle">Início da leitura</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeStartDateModal">Fechar</button>
+      </div>
+      <p class="panel-sub" style="margin-bottom:0.9rem;">
+        Escolha a data de início para este livro do Clube 2027 (exibida no formato brasileiro DD/MM/AAAA).
+      </p>
+      <form id="startDateForm">
+        <input type="hidden" id="startDateBookId" />
+        <div class="form-group">
+          <button type="button" class="btn btn-outline" style="width:100%" id="btnUseTodayDate">
+            1. Usar data atual (hoje)
+          </button>
+        </div>
+        <div class="form-group">
+          <label for="startDateInput">2. Ou escolher outra data</label>
+          <input class="input" type="date" id="startDateInput" />
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="submit" class="btn btn-mod" style="flex:1" id="startDateSubmitBtn">Salvar data</button>
+          <button type="button" class="btn btn-ghost" id="btnClearStartDate">Limpar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Status da Leitura (Moderador) -->
+  <div class="modal-backdrop" id="readingStatusModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="readingStatusModalTitle">
+      <div class="modal-header">
+        <h2 id="readingStatusModalTitle">Status da leitura</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeReadingStatusModal">Fechar</button>
+      </div>
+      <p class="panel-sub" style="margin-bottom:0.9rem;">
+        Digite o status que deseja exibir no canto superior do livro (ex.: Em andamento, Leitura atual, Finalizado, Próxima leitura...).
+      </p>
+      <form id="readingStatusForm">
+        <input type="hidden" id="readingStatusBookId" />
+        <div class="form-group">
+          <label for="readingStatusInput">Status da leitura</label>
+          <input class="input" type="text" id="readingStatusInput" maxlength="45" placeholder="Digite o status..." />
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="submit" class="btn btn-mod" style="flex:1" id="readingStatusSubmitBtn">Salvar status</button>
+          <button type="button" class="btn btn-ghost" id="btnClearReadingStatus">Limpar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Adicionar / Editar Leitura no Cronograma (Moderador) -->
+  <div class="modal-backdrop" id="scheduleModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="scheduleModalTitle">
+      <div class="modal-header">
+        <h2 id="scheduleModalTitle">Adicionar leitura ao cronograma</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeScheduleModal">Fechar</button>
+      </div>
+      <form id="scheduleForm">
+        <input type="hidden" id="scheduleEditId" />
+        <div class="form-group">
+          <label for="scheduleBookSelect">Livro (base do Clube 2027)</label>
+          <select class="select" id="scheduleBookSelect" required style="width:100%"></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="scheduleStartDate">Data de início</label>
+            <input class="input" type="date" id="scheduleStartDate" required />
+          </div>
+          <div class="form-group">
+            <label for="scheduleEndDate">Data fim</label>
+            <input class="input" type="date" id="scheduleEndDate" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-mod" style="width:100%" id="scheduleSubmitBtn">Salvar no cronograma</button>
+      </form>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1739,6 +2014,7 @@
           { book_id: "b_3", user_id: "u_clara", score: 10 }
         ],
         userBooks: [],
+        schedule: [],
         comments: [
           {
             id: "c_1",
@@ -1782,17 +2058,19 @@
       activeProfileId: null,
       search: "",
       sort: "recent",
-      activeTab: "club", // 'club' | 'recommendations'
+      activeTab: "club", // 'club' | 'schedule' | 'recommendations'
+      scheduleYear: 2027,
       replyingToId: null,
       replyingRootId: null,
       replyingToName: "",
       confirmDeleteBookId: null,
       confirmDeleteUserBookId: null,
+      confirmDeleteScheduleId: null,
       authMode: "login",
       supabase: null,
       authUser: null,
       data: USE_SUPABASE
-        ? { currentUserId: null, profiles: [], books: [], ratings: [], comments: [], userBooks: [] }
+        ? { currentUserId: null, profiles: [], books: [], ratings: [], comments: [], userBooks: [], schedule: [] }
         : defaultDemoData()
     };
 
@@ -1862,12 +2140,13 @@
 
     async function fetchSupabaseData() {
       if (!state.supabase) return;
-      const [booksRes, profilesRes, ratingsRes, commentsRes, userBooksRes] = await Promise.all([
+      const [booksRes, profilesRes, ratingsRes, commentsRes, userBooksRes, scheduleRes] = await Promise.all([
         state.supabase.from("books").select("*").order("created_at", { ascending: false }),
         state.supabase.from("profiles").select("*"),
         state.supabase.from("ratings").select("*"),
         state.supabase.from("comments").select("*").order("created_at", { ascending: true }),
-        state.supabase.from("user_books").select("*").order("created_at", { ascending: false })
+        state.supabase.from("user_books").select("*").order("created_at", { ascending: false }),
+        state.supabase.from("reading_schedule").select("*").order("start_date", { ascending: true })
       ]);
 
       state.data.books = (booksRes.data || []).map((b, idx) => ({
@@ -1881,6 +2160,7 @@
         ...b,
         gradient: COVER_GRADIENTS[(idx + 2) % COVER_GRADIENTS.length]
       }));
+      state.data.schedule = scheduleRes.data || [];
     }
 
     /* ================= HELPERS ================= */
@@ -1916,6 +2196,34 @@
         <div class="lock-overlay" title="Livro bloqueado pela moderação">
           <span class="lock-overlay-badge">${lockIconSvg(20)}</span>
           <span class="lock-overlay-label">Bloqueado</span>
+        </div>
+      `;
+    }
+
+    function formatDateBR(isoDateStr) {
+      if (!isoDateStr) return "";
+      const m = String(isoDateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return escapeHtml(isoDateStr);
+      return `${m[3]}/${m[2]}/${m[1]}`;
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function renderCoverTopMeta(book) {
+      if (!book || book.section === "recommendations") return "";
+      const hasStart = Boolean(book.reading_start_date);
+      const hasStatus = Boolean((book.reading_status || "").trim());
+      if (!hasStart && !hasStatus) return "";
+      return `
+        <div class="book-cover-top-meta">
+          ${hasStart ? `<span class="cover-top-pill" title="Início da leitura">Início: ${formatDateBR(book.reading_start_date)}</span>` : "<span></span>"}
+          ${hasStatus ? `<span class="cover-top-pill status-pill" title="Status da leitura">${escapeHtml(book.reading_status)}</span>` : ""}
         </div>
       `;
     }
@@ -2421,6 +2729,179 @@
       render();
     }
 
+    function openStartDateModal(book) {
+      if (!book) return;
+      document.getElementById("startDateBookId").value = book.id;
+      document.getElementById("startDateInput").value = book.reading_start_date ? String(book.reading_start_date).slice(0, 10) : "";
+      openModal("startDateModal");
+    }
+
+    async function saveBookStartDate(bookId, isoDateOrNull) {
+      const user = getCurrentUser();
+      if (!isModerator(user) || !bookId) return;
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase
+          .from("books")
+          .update({ reading_start_date: isoDateOrNull })
+          .eq("id", bookId);
+        if (error) {
+          showToast("Erro ao salvar data de início: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        const book = state.data.books.find((b) => b.id === bookId);
+        if (book) book.reading_start_date = isoDateOrNull;
+        saveDemoState();
+      }
+
+      closeModal("startDateModal");
+      showToast(isoDateOrNull ? `Início da leitura definido para ${formatDateBR(isoDateOrNull)}.` : "Data de início removida.");
+      render();
+    }
+
+    function openReadingStatusModal(book) {
+      if (!book) return;
+      document.getElementById("readingStatusBookId").value = book.id;
+      document.getElementById("readingStatusInput").value = book.reading_status || "";
+      openModal("readingStatusModal");
+    }
+
+    async function saveBookReadingStatus(bookId, statusText) {
+      const user = getCurrentUser();
+      if (!isModerator(user) || !bookId) return;
+      const clean = (statusText || "").trim();
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase
+          .from("books")
+          .update({ reading_status: clean })
+          .eq("id", bookId);
+        if (error) {
+          showToast("Erro ao salvar status: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        const book = state.data.books.find((b) => b.id === bookId);
+        if (book) book.reading_status = clean;
+        saveDemoState();
+      }
+
+      closeModal("readingStatusModal");
+      showToast(clean ? "Status da leitura atualizado!" : "Status da leitura removido.");
+      render();
+    }
+
+    function openScheduleModal(entry = null) {
+      const user = getCurrentUser();
+      if (!isModerator(user)) return;
+      const clubBooks = state.data.books.filter((b) => (b.section || "club") === "club");
+      if (!clubBooks.length) {
+        showToast("Adicione primeiro pelo menos um livro na aba Clube 2027.");
+        return;
+      }
+
+      const select = document.getElementById("scheduleBookSelect");
+      select.innerHTML = clubBooks
+        .map((b) => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.title)} — ${escapeHtml(b.author)}</option>`)
+        .join("");
+
+      document.getElementById("scheduleModalTitle").textContent = entry
+        ? "Editar leitura no cronograma"
+        : "Adicionar leitura ao cronograma";
+      document.getElementById("scheduleSubmitBtn").textContent = entry
+        ? "Salvar alterações"
+        : "Salvar no cronograma";
+      document.getElementById("scheduleEditId").value = entry ? entry.id : "";
+      if (entry && entry.book_id) select.value = entry.book_id;
+      document.getElementById("scheduleStartDate").value = entry && entry.start_date ? String(entry.start_date).slice(0, 10) : `${state.scheduleYear}-01-01`;
+      document.getElementById("scheduleEndDate").value = entry && entry.end_date ? String(entry.end_date).slice(0, 10) : `${state.scheduleYear}-01-31`;
+      openModal("scheduleModal");
+    }
+
+    async function handleSaveSchedule(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!isModerator(user)) return;
+
+      const editId = document.getElementById("scheduleEditId").value;
+      const book_id = document.getElementById("scheduleBookSelect").value;
+      const start_date = document.getElementById("scheduleStartDate").value;
+      const end_date = document.getElementById("scheduleEndDate").value;
+      if (!book_id || !start_date || !end_date) return;
+
+      if (end_date < start_date) {
+        showToast("A data fim precisa ser igual ou posterior à data de início.");
+        return;
+      }
+
+      const payload = { book_id, start_date, end_date };
+
+      if (USE_SUPABASE) {
+        const btn = document.getElementById("scheduleSubmitBtn");
+        const prevText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Salvando...";
+        try {
+          const query = editId
+            ? state.supabase.from("reading_schedule").update(payload).eq("id", editId)
+            : state.supabase.from("reading_schedule").insert([payload]);
+          const { error } = await query;
+          if (error) {
+            showToast("Erro ao salvar no cronograma: " + error.message);
+            return;
+          }
+          await fetchSupabaseData();
+        } catch (err) {
+          showToast("Erro ao salvar no cronograma: " + (err && err.message ? err.message : err));
+          return;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = prevText;
+        }
+      } else {
+        if (!Array.isArray(state.data.schedule)) state.data.schedule = [];
+        if (editId) {
+          const idx = state.data.schedule.findIndex((s) => s.id === editId);
+          if (idx !== -1) state.data.schedule[idx] = { ...state.data.schedule[idx], ...payload };
+        } else {
+          state.data.schedule.push({ id: "sc_" + Date.now(), ...payload, created_at: new Date().toISOString() });
+        }
+        saveDemoState();
+      }
+
+      const startYear = Number(start_date.slice(0, 4));
+      if (startYear) state.scheduleYear = startYear;
+      closeModal("scheduleModal");
+      document.getElementById("scheduleForm").reset();
+      document.getElementById("scheduleEditId").value = "";
+      showToast(editId ? "Cronograma atualizado!" : "Leitura adicionada ao cronograma!");
+      render();
+    }
+
+    async function handleDeleteSchedule(scheduleId) {
+      const user = getCurrentUser();
+      if (!isModerator(user)) return;
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase.from("reading_schedule").delete().eq("id", scheduleId);
+        if (error) {
+          showToast("Erro ao remover do cronograma: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        state.data.schedule = (state.data.schedule || []).filter((s) => s.id !== scheduleId);
+        saveDemoState();
+      }
+
+      state.confirmDeleteScheduleId = null;
+      showToast("Leitura removida do cronograma.");
+      render();
+    }
+
     async function handleRateBook(bookId, score) {
       const book = state.data.books.find((b) => b.id === bookId);
       if (isBookLocked(book)) {
@@ -2882,20 +3363,176 @@
         document.getElementById("btnQuickReader").classList.toggle("active", Boolean(user && user.id === "u_clara"));
       }
 
-      // Atualizar abas principais (Clube / Recomendações)
+      // Atualizar abas principais (Clube 2027 / Cronograma / Recomendações)
       const clubCount = state.data.books.filter((b) => (b.section || "club") === "club").length;
+      const scheduleCount = (state.data.schedule || []).length;
       const recsCount = state.data.books.filter((b) => b.section === "recommendations").length;
       const tabClub = document.getElementById("tabClub");
+      const tabSchedule = document.getElementById("tabSchedule");
       const tabRecs = document.getElementById("tabRecs");
-      if (tabClub && tabRecs) {
+      if (tabClub && tabSchedule && tabRecs) {
         tabClub.classList.toggle("active", state.view === "catalog" && state.activeTab === "club");
+        tabSchedule.classList.toggle("active", state.view === "catalog" && state.activeTab === "schedule");
         tabRecs.classList.toggle("active", state.view === "catalog" && state.activeTab === "recommendations");
         document.getElementById("tabClubCount").textContent = clubCount;
+        document.getElementById("tabScheduleCount").textContent = scheduleCount;
         document.getElementById("tabRecsCount").textContent = recsCount;
       }
     }
 
+    function renderSchedule() {
+      const app = document.getElementById("app");
+      const user = getCurrentUser();
+      const mod = isModerator(user);
+      const year = state.scheduleYear || 2027;
+
+      const MONTH_NAMES = [
+        "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+        "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+      ];
+
+      const scheduleItems = (state.data.schedule || []).slice().sort((a, b) =>
+        String(a.start_date || "").localeCompare(String(b.start_date || ""))
+      );
+
+      const monthsHtml = MONTH_NAMES.map((monthName, monthIdx) => {
+        const monthStart = new Date(year, monthIdx, 1);
+        const monthEnd = new Date(year, monthIdx + 1, 0);
+
+        const itemsInMonth = scheduleItems.filter((item) => {
+          if (!item.start_date || !item.end_date) return false;
+          const [sy, sm, sd] = String(item.start_date).slice(0, 10).split("-").map(Number);
+          const [ey, em, ed] = String(item.end_date).slice(0, 10).split("-").map(Number);
+          const sDate = new Date(sy, sm - 1, sd);
+          const eDate = new Date(ey, em - 1, ed);
+          return sDate <= monthEnd && eDate >= monthStart;
+        });
+
+        const entriesHtml = itemsInMonth.length
+          ? itemsInMonth
+              .map((item) => {
+                const book = state.data.books.find((b) => b.id === item.book_id);
+                const bookTitle = book ? book.title : "Livro removido";
+                const bookAuthor = book ? book.author : "";
+                const isConfirming = state.confirmDeleteScheduleId === item.id;
+                return `
+                  <div class="schedule-entry">
+                    ${
+                      book
+                        ? `<button type="button" class="schedule-book-btn" data-open-book="${escapeHtml(book.id)}">${escapeHtml(bookTitle)}</button>`
+                        : `<div style="font-weight:700; font-size:0.9rem;">${escapeHtml(bookTitle)}</div>`
+                    }
+                    ${bookAuthor ? `<div style="font-size:0.78rem; color:var(--ink-soft);">${escapeHtml(bookAuthor)}</div>` : ""}
+                    <div class="schedule-dates">${formatDateBR(item.start_date)} até ${formatDateBR(item.end_date)}</div>
+                    ${
+                      mod
+                        ? `
+                          <div class="schedule-mod-actions">
+                            ${
+                              isConfirming
+                                ? `
+                                  <button type="button" class="btn btn-danger btn-sm" data-confirm-del-sc="${escapeHtml(item.id)}">Confirmar</button>
+                                  <button type="button" class="btn btn-outline btn-sm" data-cancel-del-sc>Cancelar</button>
+                                `
+                                : `
+                                  <button type="button" class="btn btn-outline btn-sm" data-edit-sc="${escapeHtml(item.id)}">Editar</button>
+                                  <button type="button" class="btn btn-ghost btn-sm" data-ask-del-sc="${escapeHtml(item.id)}">Remover</button>
+                                `
+                            }
+                          </div>
+                        `
+                        : ""
+                    }
+                  </div>
+                `;
+              })
+              .join("")
+          : `<div class="month-empty">Sem leitura programada</div>`;
+
+        return `
+          <article class="month-card ${itemsInMonth.length ? "has-items" : ""}">
+            <div class="month-header">
+              <span class="month-title">${monthName}</span>
+              <span class="month-count">${itemsInMonth.length ? `${itemsInMonth.length} ${itemsInMonth.length === 1 ? "leitura" : "leituras"}` : "—"}</span>
+            </div>
+            ${entriesHtml}
+          </article>
+        `;
+      }).join("");
+
+      app.innerHTML = `
+        <section class="catalog-header">
+          <div>
+            <h1>Cronograma ${year}</h1>
+            <p>Calendário anual das leituras programadas no Clube 2027.</p>
+          </div>
+          ${mod ? `<button type="button" class="btn btn-mod" id="btnAddSchedule">+ Adicionar leitura</button>` : ""}
+        </section>
+
+        <div class="schedule-toolbar">
+          <div class="year-switcher">
+            <button type="button" class="btn btn-ghost btn-sm" id="btnPrevYear" aria-label="Ano anterior">←</button>
+            <span class="year-label">${year}</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnNextYear" aria-label="Próximo ano">→</button>
+          </div>
+          <span style="font-size:0.84rem; color:var(--ink-muted);">Clique em qualquer livro do cronograma para abrir a discussão.</span>
+        </div>
+
+        <section class="calendar-months-grid">${monthsHtml}</section>
+      `;
+
+      const addScBtn = document.getElementById("btnAddSchedule");
+      if (addScBtn) addScBtn.addEventListener("click", () => openScheduleModal(null));
+
+      document.getElementById("btnPrevYear").addEventListener("click", () => {
+        state.scheduleYear = year - 1;
+        renderSchedule();
+      });
+      document.getElementById("btnNextYear").addEventListener("click", () => {
+        state.scheduleYear = year + 1;
+        renderSchedule();
+      });
+
+      app.querySelectorAll("[data-open-book]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.view = "book";
+          state.activeBookId = btn.dataset.openBook;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      app.querySelectorAll("[data-edit-sc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const entry = scheduleItems.find((s) => s.id === btn.dataset.editSc);
+          if (entry) openScheduleModal(entry);
+        });
+      });
+
+      app.querySelectorAll("[data-ask-del-sc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.confirmDeleteScheduleId = btn.dataset.askDelSc;
+          renderSchedule();
+        });
+      });
+
+      app.querySelectorAll("[data-cancel-del-sc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.confirmDeleteScheduleId = null;
+          renderSchedule();
+        });
+      });
+
+      app.querySelectorAll("[data-confirm-del-sc]").forEach((btn) => {
+        btn.addEventListener("click", () => handleDeleteSchedule(btn.dataset.confirmDelSc));
+      });
+    }
+
     function renderCatalog() {
+      if (state.activeTab === "schedule") {
+        renderSchedule();
+        return;
+      }
       const app = document.getElementById("app");
       const user = getCurrentUser();
       const mod = isModerator(user);
@@ -2938,6 +3575,7 @@
         featuredHtml = `
           <article class="featured-book-banner ${fLocked ? "is-locked" : ""}" data-open-book="${escapeHtml(featuredBook.id)}">
             <div class="featured-book-cover" style="${coverStyle(featuredBook)}">
+              ${renderCoverTopMeta(featuredBook)}
               ${fLocked ? lockOverlayHtml() : ""}
               <div class="book-cover-meta">
                 <span class="genre-tag">${escapeHtml(featuredBook.genre || "Literatura")}</span>
@@ -2984,6 +3622,7 @@
               return `
                 <article class="book-card ${locked ? "is-locked" : ""}" data-open-book="${escapeHtml(book.id)}">
                   <div class="book-cover-banner" style="${coverStyle(book)}">
+                    ${renderCoverTopMeta(book)}
                     ${locked ? lockOverlayHtml() : ""}
                     <div class="book-cover-meta">
                       <span class="genre-tag">${escapeHtml(book.genre || "Literatura")}</span>
@@ -3031,12 +3670,12 @@
       app.innerHTML = `
         <section class="catalog-header">
           <div>
-            <h1>${isRecsTab ? "Recomendações dos leitores" : "Clube — Estante em discussão"}</h1>
-            <p>${
+            <h1>${isRecsTab ? "Recomendações dos leitores" : "Clube 2027"}</h1>
+            ${
               isRecsTab
-                ? "Sugestões de leitura enviadas pela comunidade. Recomende um livro, dê sua nota de 0 a 11 e converse nos comentários."
-                : "Escolha um livro publicado pela moderação, dê sua nota de 0 a 11 e compartilhe sua resenha com outros leitores."
-            }</p>
+                ? `<p>Sugestões de leitura enviadas pela comunidade. Recomende um livro, dê sua nota de 0 a 11 e converse nos comentários.</p>`
+                : ""
+            }
           </div>
           ${
             isRecsTab
@@ -3231,6 +3870,8 @@
               ${
                 !isRecBook && mod
                   ? `
+                    <button type="button" class="btn btn-outline btn-sm" id="btnStartDateDetail">📅 Início da leitura</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnReadingStatusDetail">🏷️ Status da leitura</button>
                     <button type="button" class="btn btn-outline btn-sm" id="btnToggleLockDetail">${locked ? "🔓 Desbloquear" : "🔒 Bloquear"}</button>
                     <button type="button" class="btn btn-outline btn-sm" id="btnToggleFeaturedDetail">${book.is_featured ? "★ Remover destaque" : "★ Destacar"}</button>
                   `
@@ -3244,7 +3885,7 @@
 
       app.innerHTML = `
         <div class="back-row">
-          <button type="button" class="btn btn-outline btn-sm" id="btnBackCatalog">← Voltar para ${isRecBook ? "Recomendações" : "o Clube"}</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnBackCatalog">← Voltar para ${isRecBook ? "Recomendações" : "o Clube 2027"}</button>
           ${modControlsHtml}
         </div>
 
@@ -3253,8 +3894,18 @@
             <span class="detail-cover-label">${escapeHtml(book.genre || "Literatura")}</span>
           </div>
           <div class="detail-info">
-            <div>
-              <span class="mod-tag">Publicado pela moderação</span>
+            <div class="detail-top-row">
+              <span class="mod-tag">${isRecBook ? "Recomendação da comunidade" : "Clube 2027"}</span>
+              ${
+                !isRecBook && (book.reading_start_date || (book.reading_status || "").trim())
+                  ? `
+                    <div class="detail-status-group">
+                      ${book.reading_start_date ? `<span class="detail-info-pill">Início: ${formatDateBR(book.reading_start_date)}</span>` : ""}
+                      ${(book.reading_status || "").trim() ? `<span class="detail-info-pill status">${escapeHtml(book.reading_status)}</span>` : ""}
+                    </div>
+                  `
+                  : ""
+              }
             </div>
             <h1>${escapeHtml(book.title)}</h1>
             <div class="detail-meta">
@@ -3361,6 +4012,12 @@
         state.view = "catalog";
         render();
       });
+
+      const startDateBtn = document.getElementById("btnStartDateDetail");
+      if (startDateBtn) startDateBtn.addEventListener("click", () => openStartDateModal(book));
+
+      const statusDetailBtn = document.getElementById("btnReadingStatusDetail");
+      if (statusDetailBtn) statusDetailBtn.addEventListener("click", () => openReadingStatusModal(book));
 
       const lockDetailBtn = document.getElementById("btnToggleLockDetail");
       if (lockDetailBtn) lockDetailBtn.addEventListener("click", () => handleToggleLock(book.id));
@@ -3767,8 +4424,11 @@
     document.getElementById("closeProfileModal").addEventListener("click", () => closeModal("profileModal"));
     document.getElementById("closeUserBookModal").addEventListener("click", () => closeModal("userBookModal"));
     document.getElementById("closeRecBookModal").addEventListener("click", () => closeModal("recBookModal"));
+    document.getElementById("closeStartDateModal").addEventListener("click", () => closeModal("startDateModal"));
+    document.getElementById("closeReadingStatusModal").addEventListener("click", () => closeModal("readingStatusModal"));
+    document.getElementById("closeScheduleModal").addEventListener("click", () => closeModal("scheduleModal"));
 
-    ["loginModal", "bookModal", "profileModal", "userBookModal", "recBookModal"].forEach((id) => {
+    ["loginModal", "bookModal", "profileModal", "userBookModal", "recBookModal", "startDateModal", "readingStatusModal", "scheduleModal"].forEach((id) => {
       document.getElementById(id).addEventListener("click", (e) => {
         if (e.target.id === id) closeModal(id);
       });
@@ -3782,6 +4442,39 @@
     document.getElementById("profileForm").addEventListener("submit", handleSaveProfile);
     document.getElementById("userBookForm").addEventListener("submit", handleSaveUserBook);
     document.getElementById("recBookForm").addEventListener("submit", handleSaveRecBook);
+
+    document.getElementById("btnUseTodayDate").addEventListener("click", () => {
+      const bookId = document.getElementById("startDateBookId").value;
+      const today = getTodayISO();
+      document.getElementById("startDateInput").value = today;
+      saveBookStartDate(bookId, today);
+    });
+
+    document.getElementById("btnClearStartDate").addEventListener("click", () => {
+      const bookId = document.getElementById("startDateBookId").value;
+      saveBookStartDate(bookId, null);
+    });
+
+    document.getElementById("startDateForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const bookId = document.getElementById("startDateBookId").value;
+      const val = document.getElementById("startDateInput").value || null;
+      saveBookStartDate(bookId, val);
+    });
+
+    document.getElementById("btnClearReadingStatus").addEventListener("click", () => {
+      const bookId = document.getElementById("readingStatusBookId").value;
+      saveBookReadingStatus(bookId, "");
+    });
+
+    document.getElementById("readingStatusForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const bookId = document.getElementById("readingStatusBookId").value;
+      const val = document.getElementById("readingStatusInput").value;
+      saveBookReadingStatus(bookId, val);
+    });
+
+    document.getElementById("scheduleForm").addEventListener("submit", handleSaveSchedule);
 
     /* ================= INICIALIZAÇÃO ================= */
     async function boot() {
