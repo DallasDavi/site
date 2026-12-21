@@ -291,7 +291,238 @@
       flex: 0 1 210px;
     }
 
-    /* Destaque do Clube (linha inteira) e Cadeado de Bloqueio */
+    /* Badges superiores de Início da Leitura e Status */
+    .book-cover-top-meta {
+      position: absolute;
+      top: 0.7rem;
+      left: 0.85rem;
+      right: 0.85rem;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.45rem;
+      pointer-events: none;
+    }
+
+    .cover-top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: rgba(20, 17, 14, 0.72);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      max-width: 48%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cover-top-pill.status-pill {
+      background: rgba(139, 58, 43, 0.88);
+      margin-left: auto;
+    }
+
+    .detail-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.35rem;
+    }
+
+    .detail-status-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .detail-info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.26rem 0.68rem;
+      border-radius: 999px;
+    }
+
+    .detail-info-pill.status {
+      background: var(--accent-soft);
+      border-color: rgba(139, 58, 43, 0.28);
+      color: var(--accent);
+    }
+
+    /* Aba Cronograma — Calendário Anual Simplificado */
+    .schedule-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .year-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.4rem;
+    }
+
+    .year-label {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      min-width: 56px;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    .calendar-months-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 1rem;
+    }
+
+    .month-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      min-height: 150px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .month-card.has-items {
+      border-color: rgba(139, 58, 43, 0.35);
+    }
+
+    .month-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .month-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .month-count {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .schedule-entry {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.55rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .schedule-book-btn {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .schedule-book-btn:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .schedule-dates {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .schedule-mod-actions {
+      display: flex;
+      gap: 0.35rem;
+      margin-top: 0.25rem;
+    }
+
+    .month-empty {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-style: italic;
+      margin: auto 0;
+    }
+
+    /* Seções do Clube 2027 (Destaque / Próximos / Lidos) */
+    .club-section {
+      margin-top: 1.75rem;
+    }
+
+    .club-section.first-section {
+      margin-top: 0.35rem;
+    }
+
+    .club-section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .club-section-title {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      margin: 0;
+    }
+
+    .club-section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border-strong);
+    }
+
+    .club-section-empty {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      padding: 0.85rem 1rem;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Destaque do Clube (largura de 3 livros, altura compacta) e Cadeado de Bloqueio */
     .featured-book-banner {
       background: var(--surface);
       border: 1.5px solid var(--accent);
@@ -299,8 +530,7 @@
       box-shadow: var(--shadow-lg);
       overflow: hidden;
       display: grid;
-      grid-template-columns: minmax(260px, 340px) 1fr;
-      margin-bottom: 1.5rem;
+      grid-template-columns: minmax(200px, 240px) 1fr;
       cursor: pointer;
       transition: transform 0.15s, box-shadow 0.15s;
     }
@@ -310,11 +540,11 @@
     }
 
     .featured-book-cover {
-      min-height: 250px;
+      min-height: 195px;
       position: relative;
       display: flex;
       align-items: flex-end;
-      padding: 1.1rem;
+      padding: 0.95rem;
       color: #fff;
       background-size: cover;
       background-position: center;
@@ -328,30 +558,31 @@
     }
 
     .featured-book-body {
-      padding: 1.45rem 1.65rem;
+      padding: 1rem 1.25rem;
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.4rem;
+      min-width: 0;
     }
 
     .featured-badge-row {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
     }
 
     .featured-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
       background: var(--accent);
       color: #fff;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.03em;
       text-transform: uppercase;
-      padding: 0.25rem 0.65rem;
+      padding: 0.2rem 0.58rem;
       border-radius: 999px;
     }
 
@@ -361,34 +592,38 @@
       gap: 0.3rem;
       background: rgba(31, 28, 24, 0.1);
       color: var(--ink-soft);
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 0.24rem 0.6rem;
+      padding: 0.2rem 0.55rem;
       border-radius: 999px;
     }
 
     .featured-book-title {
       font-family: var(--font-serif);
-      font-size: 1.7rem;
-      line-height: 1.2;
+      font-size: 1.32rem;
+      line-height: 1.25;
       color: var(--ink);
     }
 
     .featured-book-synopsis {
-      font-size: 0.96rem;
+      font-size: 0.89rem;
       color: var(--ink-soft);
-      line-height: 1.6;
-      margin-top: 0.15rem;
+      line-height: 1.5;
+      margin-top: 0.05rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .featured-book-footer {
       margin-top: auto;
-      padding-top: 0.85rem;
+      padding-top: 0.65rem;
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
 
@@ -1004,7 +1239,52 @@
       margin: 0 auto;
       padding: 0 1.25rem;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .main-tabs-group {
+      display: flex;
+      align-items: center;
       gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .tabs-filters {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-left: auto;
+      padding: 0.4rem 0;
+      flex: 1 1 320px;
+      max-width: 470px;
+      justify-content: flex-end;
+    }
+
+    .tabs-search-input {
+      flex: 1 1 190px;
+      min-width: 150px;
+      padding: 0.44rem 0.78rem !important;
+      font-size: 0.88rem !important;
+    }
+
+    .tabs-sort-select {
+      width: auto !important;
+      flex: 0 0 auto;
+      padding: 0.44rem 0.72rem !important;
+      font-size: 0.86rem !important;
+    }
+
+    @media (max-width: 820px) {
+      .tabs-filters {
+        max-width: 100%;
+        width: 100%;
+        margin-left: 0;
+        padding-top: 0.1rem;
+        padding-bottom: 0.65rem;
+      }
     }
 
     .main-tab-btn {
@@ -1329,6 +1609,504 @@
         padding-left: 0.7rem;
       }
     }
+    /* ================= MOEDAS E PARTICIPAÇÃO ================= */
+    .participate-banner {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(180, 83, 42, 0.28);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .participate-banner-info {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+
+    .participate-banner-text {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+
+    .participate-banner-text strong {
+      color: var(--ink);
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .btn-participate {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-participate:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-participate.active {
+      background: var(--mod);
+      color: #fff;
+      border-color: var(--mod);
+    }
+
+    .btn-participate.active:hover {
+      background: #173a32;
+    }
+
+    .inline-primary-coin {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      vertical-align: middle;
+      margin-left: 0.32rem;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .inline-primary-coin.lg {
+      width: 30px;
+      height: 30px;
+      margin-left: 0.45rem;
+    }
+
+    .coin-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 999px;
+    }
+
+    .coin-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .profile-coins-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.85rem;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    }
+
+    .profile-coins-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-1px);
+    }
+
+    .profile-coins-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .profile-coins-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-coins-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .profile-coins-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .profile-coins-cta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .coins-showcase-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .coin-showcase-item {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border-strong);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .coin-showcase-item.is-primary {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(217, 155, 38, 0.22);
+    }
+
+    .coin-showcase-item:hover {
+      transform: translateY(-2px) scale(1.06);
+      border-color: var(--accent);
+      z-index: 4;
+    }
+
+    .coin-tooltip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: rgba(24, 21, 18, 0.94);
+      color: #fff;
+      padding: 0.4rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      line-height: 1.35;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.14s, transform 0.14s;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      z-index: 20;
+      text-align: center;
+    }
+
+    .coin-tooltip strong {
+      display: block;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .coin-showcase-item:hover .coin-tooltip,
+    .inline-primary-coin:hover .coin-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .coins-modal-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .coins-modal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 0.85rem;
+      max-height: 58vh;
+      overflow-y: auto;
+      padding: 0.2rem 0.1rem;
+    }
+
+    .coin-collection-card {
+      position: relative;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.45rem;
+      transition: border-color 0.15s, transform 0.15s, background 0.15s;
+    }
+
+    .coin-collection-card.selectable {
+      cursor: pointer;
+    }
+
+    .coin-collection-card.selectable:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .coin-collection-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .coin-order-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.12rem 0.42rem;
+      border-radius: 999px;
+    }
+
+    .coin-order-badge.primary {
+      background: var(--gold);
+      color: #1f1c18;
+    }
+
+    .coin-collection-art {
+      width: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .coin-collection-name {
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .coin-collection-book {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      line-height: 1.3;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .coin-collection-book:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .coin-collection-month {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    .coin-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 1rem;
+    }
+
+    .coin-preview-thumb {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= COMUNICADOS DO MODERADOR ================= */
+    .announcement-section {
+      margin-bottom: 1.35rem;
+    }
+
+    .announcement-card {
+      background: linear-gradient(135deg, #fffdf9 0%, #f8efe6 100%);
+      border: 1.5px solid rgba(180, 83, 42, 0.32);
+      border-radius: var(--radius);
+      padding: 1.05rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .announcement-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    .announcement-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .announcement-timer {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .announcement-title {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 0.3rem 0;
+      line-height: 1.28;
+    }
+
+    .announcement-body {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    .announcement-coin-bar {
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.85rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .announcement-coin-info {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .announcement-coin-art {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .announcement-mod-bar {
+      margin-top: 0.8rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .mod-announcement-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 0.8rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .duration-presets {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.55rem;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-height: 60vh;
+      overflow-y: auto;
+      padding-right: 0.15rem;
+    }
+
+    .history-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+    }
+
+    .history-status {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .history-status.active {
+      background: rgba(31, 78, 67, 0.14);
+      color: var(--mod);
+    }
+
+    .history-status.expired {
+      background: rgba(31, 28, 24, 0.09);
+      color: var(--ink-muted);
+    }
+
+    .history-status.ended {
+      background: rgba(180, 83, 42, 0.14);
+      color: var(--accent);
+    }
+
   </style>
 </head>
 <body>
@@ -1339,7 +2117,7 @@
         <span class="brand-icon">CR</span>
         <span>
           <span class="brand-title">Clube de Resenhas</span>
-          <span class="brand-sub">Avaliações de 0 a 11 e debates literários</span>
+          <span class="brand-sub">Gente Lendo Gera Gente Lendo</span>
         </span>
       </button>
 
@@ -1347,15 +2125,28 @@
     </div>
   </header>
 
-  <!-- Abas principais: Clube e Recomendações -->
+  <!-- Abas principais: Clube 2027, Cronograma e Recomendações -->
   <nav class="main-tabs-bar" aria-label="Seções principais">
     <div class="main-tabs-inner" id="mainTabsInner">
-      <button type="button" class="main-tab-btn active" id="tabClub" data-main-tab="club">
-        Clube <span class="tab-count" id="tabClubCount">0</span>
-      </button>
-      <button type="button" class="main-tab-btn" id="tabRecs" data-main-tab="recommendations">
-        Recomendações <span class="tab-count" id="tabRecsCount">0</span>
-      </button>
+      <div class="main-tabs-group">
+        <button type="button" class="main-tab-btn active" id="tabClub" data-main-tab="club">
+          Clube 2027 <span class="tab-count" id="tabClubCount">0</span>
+        </button>
+        <button type="button" class="main-tab-btn" id="tabSchedule" data-main-tab="schedule">
+          Cronograma <span class="tab-count" id="tabScheduleCount">0</span>
+        </button>
+        <button type="button" class="main-tab-btn" id="tabRecs" data-main-tab="recommendations">
+          Recomendações <span class="tab-count" id="tabRecsCount">0</span>
+        </button>
+      </div>
+      <div class="tabs-filters" id="tabsFilters">
+        <input class="input tabs-search-input" type="search" id="searchInput" placeholder="Buscar por título, autor ou gênero..." />
+        <select class="select tabs-sort-select" id="sortSelect" aria-label="Ordenar livros">
+          <option value="recent">Mais recentes</option>
+          <option value="rating">Melhor avaliados (0–11)</option>
+          <option value="comments">Mais debatidos</option>
+        </select>
+      </div>
     </div>
   </nav>
 
@@ -1442,6 +2233,16 @@
           <label for="bookCoverUrl">URL da capa (opcional)</label>
           <input class="input" type="text" id="bookCoverUrl" placeholder="https://..." />
         </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bookCoinName">Nome da moeda (opcional)</label>
+            <input class="input" type="text" id="bookCoinName" placeholder="Ex.: Moeda do Sertão" />
+          </div>
+          <div class="form-group">
+            <label for="bookCoinImageUrl">Imagem da moeda (.png no GitHub)</label>
+            <input class="input" type="text" id="bookCoinImageUrl" placeholder="moedas/livro.png" />
+          </div>
+        </div>
         <div class="form-group">
           <label for="bookSynopsis">Sinopse / texto de abertura do moderador</label>
           <textarea class="textarea" id="bookSynopsis" rows="4" required placeholder="Apresente o livro e convide os leitores para a discussão..."></textarea>
@@ -1453,7 +2254,11 @@
           </label>
           <label class="checkbox-label">
             <input type="checkbox" id="bookIsFeatured" />
-            <span>Colocar este livro em destaque no topo do Clube</span>
+            <span>Colocar este livro em destaque no topo do Clube 2027</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="bookIsRead" />
+            <span>Marcar livro como já lido (exibir na seção "Lidos")</span>
           </label>
         </div>
         <button type="submit" class="btn btn-mod" style="width:100%" id="bookSubmitBtn">Publicar livro</button>
@@ -1638,7 +2443,204 @@
     </div>
   </div>
 
+  <!-- Modal: Início da Leitura (Moderador) -->
+  <div class="modal-backdrop" id="startDateModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="startDateModalTitle">
+      <div class="modal-header">
+        <h2 id="startDateModalTitle">Início da leitura</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeStartDateModal">Fechar</button>
+      </div>
+      <p class="panel-sub" style="margin-bottom:0.9rem;">
+        Escolha a data de início para este livro do Clube 2027 (exibida no formato brasileiro DD/MM/AAAA).
+      </p>
+      <form id="startDateForm">
+        <input type="hidden" id="startDateBookId" />
+        <div class="form-group">
+          <button type="button" class="btn btn-outline" style="width:100%" id="btnUseTodayDate">
+            1. Usar data atual (hoje)
+          </button>
+        </div>
+        <div class="form-group">
+          <label for="startDateInput">2. Ou escolher outra data</label>
+          <input class="input" type="date" id="startDateInput" />
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="submit" class="btn btn-mod" style="flex:1" id="startDateSubmitBtn">Salvar data</button>
+          <button type="button" class="btn btn-ghost" id="btnClearStartDate">Limpar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Status da Leitura (Moderador) -->
+  <div class="modal-backdrop" id="readingStatusModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="readingStatusModalTitle">
+      <div class="modal-header">
+        <h2 id="readingStatusModalTitle">Status da leitura</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeReadingStatusModal">Fechar</button>
+      </div>
+      <p class="panel-sub" style="margin-bottom:0.9rem;">
+        Digite o status que deseja exibir no canto superior do livro (ex.: Em andamento, Leitura atual, Finalizado, Próxima leitura...).
+      </p>
+      <form id="readingStatusForm">
+        <input type="hidden" id="readingStatusBookId" />
+        <div class="form-group">
+          <label for="readingStatusInput">Status da leitura</label>
+          <input class="input" type="text" id="readingStatusInput" maxlength="45" placeholder="Digite o status..." />
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="submit" class="btn btn-mod" style="flex:1" id="readingStatusSubmitBtn">Salvar status</button>
+          <button type="button" class="btn btn-ghost" id="btnClearReadingStatus">Limpar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Adicionar / Editar Leitura no Cronograma (Moderador) -->
+  <div class="modal-backdrop" id="scheduleModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="scheduleModalTitle">
+      <div class="modal-header">
+        <h2 id="scheduleModalTitle">Adicionar leitura ao cronograma</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeScheduleModal">Fechar</button>
+      </div>
+      <form id="scheduleForm">
+        <input type="hidden" id="scheduleEditId" />
+        <div class="form-group">
+          <label for="scheduleBookSelect">Livro (base do Clube 2027)</label>
+          <select class="select" id="scheduleBookSelect" required style="width:100%"></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="scheduleStartDate">Data de início</label>
+            <input class="input" type="date" id="scheduleStartDate" required />
+          </div>
+          <div class="form-group">
+            <label for="scheduleEndDate">Data fim</label>
+            <input class="input" type="date" id="scheduleEndDate" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-mod" style="width:100%" id="scheduleSubmitBtn">Salvar no cronograma</button>
+      </form>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modal: Configurar Moeda do Livro (Moderador) -->
+  <div class="modal-backdrop" id="coinConfigModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="coinConfigModalTitle">
+      <div class="modal-header">
+        <h2 id="coinConfigModalTitle">Moeda do livro</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeCoinConfigModal">Fechar</button>
+      </div>
+      <form id="coinConfigForm">
+        <input type="hidden" id="coinConfigBookId" />
+        <div class="coin-preview-box">
+          <div class="coin-preview-thumb" id="coinConfigPreview"></div>
+          <div style="font-size:0.84rem; color:var(--ink-soft); line-height:1.4;">
+            <strong id="coinConfigBookTitle" style="color:var(--ink); display:block;"></strong>
+            A moeda será entregue automaticamente a quem clicou em <strong>Participar</strong> quando este livro for marcado como <strong>Lido</strong>.
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="coinConfigName">Nome da moeda</label>
+          <input class="input" type="text" id="coinConfigName" placeholder="Ex.: Moeda do Sertão" />
+        </div>
+        <div class="form-group">
+          <label for="coinConfigImageUrl">Caminho ou URL da imagem (.png)</label>
+          <input class="input" type="text" id="coinConfigImageUrl" placeholder="moedas/auto-da-compadecida.png" />
+          <div style="font-size:0.78rem; color:var(--ink-muted); margin-top:0.35rem;">
+            Apenas arquivos <code>.png</code>. Você pode subir na pasta <code>moedas/</code> do GitHub e digitar <code>moedas/arquivo.png</code>.
+          </div>
+        </div>
+        <div style="display:flex; gap:0.5rem; justify-content:flex-end;">
+          <button type="submit" class="btn btn-mod">Salvar moeda</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Coleção de Moedas do Perfil -->
+  <div class="modal-backdrop" id="coinsModal">
+    <div class="modal" style="max-width:640px;" role="dialog" aria-modal="true" aria-labelledby="coinsModalTitle">
+      <div class="modal-header">
+        <h2 id="coinsModalTitle">Moedas conquistadas</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeCoinsModal">Fechar</button>
+      </div>
+      <div id="coinsModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Criar / Editar Comunicado (Moderador) -->
+  <div class="modal-backdrop" id="announcementModal">
+    <div class="modal" style="max-width:560px;" role="dialog" aria-modal="true" aria-labelledby="announcementModalTitle">
+      <div class="modal-header">
+        <h2 id="announcementModalTitle">Novo comunicado</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeAnnouncementModal">Fechar</button>
+      </div>
+      <form id="announcementForm">
+        <input type="hidden" id="announcementEditId" />
+        <div class="form-group">
+          <label for="announcementTitleInput">Título do comunicado</label>
+          <input class="input" type="text" id="announcementTitleInput" required placeholder="Ex.: Encontro de abertura do Clube 2027!" />
+        </div>
+        <div class="form-group">
+          <label for="announcementBodyInput">Texto do comunicado</label>
+          <textarea class="textarea" id="announcementBodyInput" rows="4" required placeholder="Escreva seu aviso para os leitores..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="announcementExpiresInput">Ficar visível até (data e hora)</label>
+          <div class="duration-presets">
+            <button type="button" class="btn btn-outline btn-sm" data-ann-preset="24">+24 horas</button>
+            <button type="button" class="btn btn-outline btn-sm" data-ann-preset="72">+3 dias</button>
+            <button type="button" class="btn btn-outline btn-sm" data-ann-preset="168">+7 dias</button>
+            <button type="button" class="btn btn-outline btn-sm" data-ann-preset="360">+15 dias</button>
+            <button type="button" class="btn btn-outline btn-sm" data-ann-preset="720">+30 dias</button>
+          </div>
+          <input class="input" type="datetime-local" id="announcementExpiresInput" required />
+        </div>
+        <div class="checkbox-row" style="margin-bottom:0.85rem;">
+          <label class="checkbox-label">
+            <input type="checkbox" id="announcementHasCoin" />
+            <span>Adicionar moeda resgatável neste comunicado (só pode ser resgatada enquanto estiver visível)</span>
+          </label>
+        </div>
+        <div id="announcementCoinFields" style="display:none;">
+          <div class="coin-preview-box">
+            <div class="coin-preview-thumb" id="announcementCoinPreview"></div>
+            <div style="font-size:0.82rem; color:var(--ink-soft); line-height:1.4;">
+              <strong style="color:var(--ink); display:block;">Moeda do comunicado</strong>
+              Quem resgatar enquanto o comunicado estiver no ar mantém a moeda permanentemente no perfil.
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="announcementCoinName">Nome da moeda</label>
+              <input class="input" type="text" id="announcementCoinName" placeholder="Ex.: Moeda de Abertura 2027" />
+            </div>
+            <div class="form-group">
+              <label for="announcementCoinImage">Imagem da moeda (.png)</label>
+              <input class="input" type="text" id="announcementCoinImage" placeholder="moedas/abertura.png" />
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; gap:0.5rem; justify-content:flex-end; margin-top:0.5rem;">
+          <button type="submit" class="btn btn-mod" id="announcementSubmitBtn">Publicar comunicado</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Histórico de Comunicados (Apenas Moderador) -->
+  <div class="modal-backdrop" id="announcementHistoryModal">
+    <div class="modal" style="max-width:640px;" role="dialog" aria-modal="true" aria-labelledby="announcementHistoryTitle">
+      <div class="modal-header">
+        <h2 id="announcementHistoryTitle">Histórico de comunicados</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeAnnouncementHistoryModal">Fechar</button>
+      </div>
+      <div id="announcementHistoryContent"></div>
+    </div>
+  </div>
 
   <script>
     /* =========================================================================
@@ -1739,6 +2741,7 @@
           { book_id: "b_3", user_id: "u_clara", score: 10 }
         ],
         userBooks: [],
+        schedule: [],
         comments: [
           {
             id: "c_1",
@@ -1782,17 +2785,22 @@
       activeProfileId: null,
       search: "",
       sort: "recent",
-      activeTab: "club", // 'club' | 'recommendations'
+      activeTab: "club", // 'club' | 'schedule' | 'recommendations'
+      scheduleYear: 2027,
       replyingToId: null,
       replyingRootId: null,
       replyingToName: "",
       confirmDeleteBookId: null,
       confirmDeleteUserBookId: null,
+      confirmDeleteScheduleId: null,
       authMode: "login",
+      coinsModalProfileId: null,
+      coinsEditMode: false,
+      coinsDraftIds: [],
       supabase: null,
       authUser: null,
       data: USE_SUPABASE
-        ? { currentUserId: null, profiles: [], books: [], ratings: [], comments: [], userBooks: [] }
+        ? { currentUserId: null, profiles: [], books: [], ratings: [], comments: [], userBooks: [], schedule: [], participations: [], announcements: [], announcementClaims: [] }
         : defaultDemoData()
     };
 
@@ -1862,12 +2870,16 @@
 
     async function fetchSupabaseData() {
       if (!state.supabase) return;
-      const [booksRes, profilesRes, ratingsRes, commentsRes, userBooksRes] = await Promise.all([
+      const [booksRes, profilesRes, ratingsRes, commentsRes, userBooksRes, scheduleRes, partRes, annRes, annClaimsRes] = await Promise.all([
         state.supabase.from("books").select("*").order("created_at", { ascending: false }),
         state.supabase.from("profiles").select("*"),
         state.supabase.from("ratings").select("*"),
         state.supabase.from("comments").select("*").order("created_at", { ascending: true }),
-        state.supabase.from("user_books").select("*").order("created_at", { ascending: false })
+        state.supabase.from("user_books").select("*").order("created_at", { ascending: false }),
+        state.supabase.from("reading_schedule").select("*").order("start_date", { ascending: true }),
+        state.supabase.from("book_participations").select("*").order("created_at", { ascending: true }),
+        state.supabase.from("announcements").select("*").order("created_at", { ascending: false }),
+        state.supabase.from("announcement_claims").select("*").order("claimed_at", { ascending: true })
       ]);
 
       state.data.books = (booksRes.data || []).map((b, idx) => ({
@@ -1881,6 +2893,10 @@
         ...b,
         gradient: COVER_GRADIENTS[(idx + 2) % COVER_GRADIENTS.length]
       }));
+      state.data.schedule = scheduleRes.data || [];
+      state.data.participations = partRes.data || [];
+      state.data.announcements = annRes.data || [];
+      state.data.announcementClaims = annClaimsRes.data || [];
     }
 
     /* ================= HELPERS ================= */
@@ -1916,6 +2932,228 @@
         <div class="lock-overlay" title="Livro bloqueado pela moderação">
           <span class="lock-overlay-badge">${lockIconSvg(20)}</span>
           <span class="lock-overlay-label">Bloqueado</span>
+        </div>
+      `;
+    }
+
+    const SHORT_MONTHS_PT = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+
+    function isValidCoinPng(url) {
+      const clean = String(url || "").trim();
+      if (!clean) return true;
+      return /\.png(\?.*)?$/i.test(clean);
+    }
+
+    function defaultCoinSvg() {
+      return `<svg class="coin-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" fill="#E8B949" stroke="#B7811A" stroke-width="4"/>
+        <circle cx="32" cy="32" r="22" fill="#F6D478" stroke="#C58E22" stroke-width="2" stroke-dasharray="3 2"/>
+        <path d="M22 24C22 22.9 22.9 22 24 22H30C31.1 22 32 22.9 32 24V42C32 40.9 31.1 40 30 40H24C22.9 40 22 39.1 22 38V24Z" fill="#9A6612"/>
+        <path d="M42 24C42 22.9 41.1 22 40 22H34C32.9 22 32 22.9 32 24V42C32 40.9 32.9 40 34 40H40C41.1 40 42 39.1 42 38V24Z" fill="#B77E1A"/>
+      </svg>`;
+    }
+
+    function getCoinTitle(book) {
+      if (!book) return "Moeda do Clube";
+      const custom = (book.coin_name || "").trim();
+      return custom || `Moeda — ${book.title}`;
+    }
+
+    function getBookScheduleMonthLabel(bookId) {
+      const entries = (state.data.schedule || []).filter((s) => s.book_id === bookId && s.start_date);
+      if (!entries.length) return "";
+      const sorted = [...entries].sort((a, b) => String(a.start_date).localeCompare(String(b.start_date)));
+      const parts = String(sorted[0].start_date).slice(0, 10).split("-");
+      if (parts.length !== 3) return "";
+      const year = Number(parts[0]);
+      const monthIdx = Number(parts[1]) - 1;
+      if (monthIdx < 0 || monthIdx > 11 || !year) return "";
+      return `${SHORT_MONTHS_PT[monthIdx]}/${year}`;
+    }
+
+    function renderCoinVisual(book) {
+      const url = book && book.coin_image_url ? String(book.coin_image_url).trim() : "";
+      if (url) {
+        return `<img class="coin-img" src="${escapeHtml(url)}" alt="${escapeHtml(getCoinTitle(book))}" loading="lazy" />`;
+      }
+      return defaultCoinSvg();
+    }
+
+    function formatDateTimeBR(isoStr) {
+      if (!isoStr) return "";
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return "";
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mi = String(d.getMinutes()).padStart(2, "0");
+      return `${dd}/${mm}/${yyyy} às ${hh}:${mi}`;
+    }
+
+    function toLocalDatetimeInputValue(dateObj) {
+      const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
+      if (Number.isNaN(d.getTime())) return "";
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mi = String(d.getMinutes()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}T${hh}:${mi}`;
+    }
+
+    function getMonthLabelFromIso(isoStr) {
+      if (!isoStr) return "";
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return "";
+      return `${SHORT_MONTHS_PT[d.getMonth()]}/${d.getFullYear()}`;
+    }
+
+    function isAnnouncementActive(ann) {
+      if (!ann || ann.is_active === false || !ann.expires_at) return false;
+      return new Date(ann.expires_at).getTime() > Date.now();
+    }
+
+    function getActiveAnnouncements() {
+      return (state.data.announcements || []).filter(isAnnouncementActive);
+    }
+
+    function hasUserClaimedAnnouncement(annId, userId) {
+      if (!annId || !userId) return false;
+      return (state.data.announcementClaims || []).some(
+        (c) => c.announcement_id === annId && c.user_id === userId
+      );
+    }
+
+    function getAnnouncementClaimsCount(annId) {
+      return (state.data.announcementClaims || []).filter((c) => c.announcement_id === annId).length;
+    }
+
+    function getCoinTooltipHtml(item) {
+      const coinTitle = getCoinTitle(item);
+      const monthLabel = item.monthLabel !== undefined ? item.monthLabel : getBookScheduleMonthLabel(item.id);
+      const subBase = item.kind === "announcement" ? `Comunicado: ${item.title}` : item.title;
+      const subLine = monthLabel ? `${subBase} · ${monthLabel}` : subBase;
+      return `<span class="coin-tooltip"><strong>${escapeHtml(coinTitle)}</strong>${escapeHtml(subLine)}</span>`;
+    }
+
+    function getCoinTooltipPlain(item) {
+      const coinTitle = getCoinTitle(item);
+      const monthLabel = item.monthLabel !== undefined ? item.monthLabel : getBookScheduleMonthLabel(item.id);
+      const subBase = item.kind === "announcement" ? `Comunicado: ${item.title}` : item.title;
+      return monthLabel ? `${coinTitle} — ${subBase} (${monthLabel})` : `${coinTitle} — ${subBase}`;
+    }
+
+    function isUserParticipating(bookId, userId) {
+      if (!bookId || !userId) return false;
+      return (state.data.participations || []).some((p) => p.book_id === bookId && p.user_id === userId);
+    }
+
+    function getBookParticipantsCount(bookId) {
+      return (state.data.participations || []).filter((p) => p.book_id === bookId).length;
+    }
+
+    function getUserEarnedCoins(userId) {
+      if (!userId) return [];
+      const earned = [];
+      const seen = new Set();
+
+      // 1. Moedas de livros lidos do Clube 2027
+      const userParts = (state.data.participations || []).filter((p) => p.user_id === userId);
+      for (const p of userParts) {
+        if (seen.has(p.book_id)) continue;
+        const book = (state.data.books || []).find(
+          (b) => b.id === p.book_id && (b.section || "club") === "club" && Boolean(b.is_read)
+        );
+        if (book) {
+          seen.add(p.book_id);
+          earned.push({
+            coinKey: book.id,
+            kind: "book",
+            id: book.id,
+            title: book.title,
+            coin_name: book.coin_name || "",
+            coin_image_url: book.coin_image_url || "",
+            monthLabel: getBookScheduleMonthLabel(book.id)
+          });
+        }
+      }
+
+      // 2. Moedas resgatadas em comunicados
+      const userClaims = (state.data.announcementClaims || []).filter((c) => c.user_id === userId);
+      for (const c of userClaims) {
+        const key = `ann:${c.announcement_id}`;
+        if (seen.has(key)) continue;
+        const ann = (state.data.announcements || []).find((a) => a.id === c.announcement_id && Boolean(a.has_coin));
+        if (ann) {
+          seen.add(key);
+          earned.push({
+            coinKey: key,
+            kind: "announcement",
+            id: ann.id,
+            title: ann.title,
+            coin_name: ann.coin_name || `Moeda — ${ann.title}`,
+            coin_image_url: ann.coin_image_url || "",
+            monthLabel: getMonthLabelFromIso(ann.created_at || ann.expires_at)
+          });
+        }
+      }
+
+      return earned;
+    }
+
+    function getUserFeaturedCoins(userId) {
+      const earned = getUserEarnedCoins(userId);
+      if (!earned.length) return [];
+      const profile = getProfile(userId);
+      const savedIds = Array.isArray(profile.featured_coin_ids) ? profile.featured_coin_ids : [];
+      const earnedMap = new Map(earned.map((c) => [c.coinKey, c]));
+      const chosen = [];
+      for (const id of savedIds) {
+        if (earnedMap.has(id) && chosen.length < 10) {
+          chosen.push(earnedMap.get(id));
+          earnedMap.delete(id);
+        }
+      }
+      if (chosen.length > 0) return chosen;
+      return earned.slice(0, 10);
+    }
+
+    function getUserPrimaryCoin(userId) {
+      const featured = getUserFeaturedCoins(userId);
+      return featured.length ? featured[0] : null;
+    }
+
+    function renderInlinePrimaryCoin(userId, large = false) {
+      const coinBook = getUserPrimaryCoin(userId);
+      if (!coinBook) return "";
+      return `<span class="inline-primary-coin ${large ? "lg" : ""}" title="${escapeHtml(getCoinTooltipPlain(coinBook))}">${renderCoinVisual(coinBook)}${getCoinTooltipHtml(coinBook)}</span>`;
+    }
+
+    function formatDateBR(isoDateStr) {
+      if (!isoDateStr) return "";
+      const m = String(isoDateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return escapeHtml(isoDateStr);
+      return `${m[3]}/${m[2]}/${m[1]}`;
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function renderCoverTopMeta(book) {
+      if (!book || book.section === "recommendations") return "";
+      const hasStart = Boolean(book.reading_start_date);
+      const hasStatus = Boolean((book.reading_status || "").trim());
+      if (!hasStart && !hasStatus) return "";
+      return `
+        <div class="book-cover-top-meta">
+          ${hasStart ? `<span class="cover-top-pill" title="Início da leitura">Início: ${formatDateBR(book.reading_start_date)}</span>` : "<span></span>"}
+          ${hasStatus ? `<span class="cover-top-pill status-pill" title="Status da leitura">${escapeHtml(book.reading_status)}</span>` : ""}
         </div>
       `;
     }
@@ -2138,12 +3376,19 @@
         pages: Number(document.getElementById("bookPages").value) || null,
         genre: document.getElementById("bookGenre").value.trim(),
         cover_url: document.getElementById("bookCoverUrl").value.trim(),
+        coin_name: document.getElementById("bookCoinName").value.trim(),
+        coin_image_url: document.getElementById("bookCoinImageUrl").value.trim(),
         synopsis: document.getElementById("bookSynopsis").value.trim(),
         is_locked: document.getElementById("bookIsLocked").checked,
-        is_featured: document.getElementById("bookIsFeatured").checked
+        is_featured: document.getElementById("bookIsFeatured").checked,
+        is_read: document.getElementById("bookIsFeatured").checked ? false : document.getElementById("bookIsRead").checked
       };
 
       if (!payload.title || !payload.author || !payload.synopsis) return;
+      if (!isValidCoinPng(payload.coin_image_url)) {
+        showToast("A imagem da moeda precisa ser um arquivo .png (ex.: moedas/livro.png).");
+        return;
+      }
 
       if (USE_SUPABASE) {
         if (!state.supabase) {
@@ -2398,9 +3643,10 @@
             return;
           }
         }
+        const updateFields = nextFeatured ? { is_featured: true, is_read: false } : { is_featured: false };
         const { error } = await state.supabase
           .from("books")
-          .update({ is_featured: nextFeatured })
+          .update(updateFields)
           .eq("id", bookId);
         if (error) {
           showToast("Erro ao atualizar destaque: " + error.message);
@@ -2412,12 +3658,764 @@
           state.data.books.forEach((b) => {
             if ((b.section || "club") === "club") b.is_featured = false;
           });
+          book.is_read = false;
         }
         book.is_featured = nextFeatured;
         saveDemoState();
       }
 
-      showToast(nextFeatured ? "Livro colocado em destaque no topo do Clube!" : "Destaque removido.");
+      showToast(nextFeatured ? "Livro colocado em destaque no topo do Clube 2027!" : "Destaque removido.");
+      render();
+    }
+
+    async function handleToggleRead(bookId) {
+      const user = getCurrentUser();
+      if (!isModerator(user)) return;
+      const book = state.data.books.find((b) => b.id === bookId);
+      if (!book) return;
+      const nextRead = !Boolean(book.is_read);
+      const updateFields = nextRead ? { is_read: true, is_featured: false } : { is_read: false };
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase
+          .from("books")
+          .update(updateFields)
+          .eq("id", bookId);
+        if (error) {
+          showToast("Erro ao atualizar status de leitura: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        book.is_read = nextRead;
+        if (nextRead) book.is_featured = false;
+        saveDemoState();
+      }
+
+      showToast(nextRead ? "Livro movido para a seção Lidos!" : "Livro movido para a seção Próximos.");
+      render();
+    }
+
+    async function handleToggleParticipation(bookId) {
+      const user = getCurrentUser();
+      if (!user) {
+        showToast("Entre na sua conta para participar desta leitura.");
+        openModal("loginModal");
+        return;
+      }
+      const book = state.data.books.find((b) => b.id === bookId);
+      if (!book || (book.section || "club") !== "club" || !book.is_featured) {
+        showToast("As participações só ficam abertas enquanto o livro está em Destaque.");
+        return;
+      }
+
+      const participating = isUserParticipating(bookId, user.id);
+      if (USE_SUPABASE) {
+        if (participating) {
+          const { error } = await state.supabase
+            .from("book_participations")
+            .delete()
+            .eq("book_id", bookId)
+            .eq("user_id", user.id);
+          if (error) {
+            showToast("Erro ao sair da leitura: " + error.message);
+            return;
+          }
+        } else {
+          const { error } = await state.supabase
+            .from("book_participations")
+            .insert([{ book_id: bookId, user_id: user.id }]);
+          if (error) {
+            showToast("Erro ao confirmar participação: " + error.message);
+            return;
+          }
+        }
+        await fetchSupabaseData();
+      } else {
+        if (!Array.isArray(state.data.participations)) state.data.participations = [];
+        if (participating) {
+          state.data.participations = state.data.participations.filter(
+            (p) => !(p.book_id === bookId && p.user_id === user.id)
+          );
+        } else {
+          state.data.participations.push({
+            book_id: bookId,
+            user_id: user.id,
+            created_at: new Date().toISOString()
+          });
+        }
+        saveDemoState();
+      }
+
+      showToast(
+        participating
+          ? "Participação removida desta leitura."
+          : "Participação confirmada! Você receberá a moeda quando o livro for marcado como Lido."
+      );
+      render();
+    }
+
+    function openCoinConfigModal(book) {
+      if (!book) return;
+      document.getElementById("coinConfigBookId").value = book.id;
+      document.getElementById("coinConfigBookTitle").textContent = book.title;
+      document.getElementById("coinConfigName").value = book.coin_name || "";
+      document.getElementById("coinConfigImageUrl").value = book.coin_image_url || "";
+      updateCoinConfigPreview();
+      openModal("coinConfigModal");
+    }
+
+    function updateCoinConfigPreview() {
+      const box = document.getElementById("coinConfigPreview");
+      if (!box) return;
+      const url = document.getElementById("coinConfigImageUrl").value.trim();
+      const name = document.getElementById("coinConfigName").value.trim();
+      box.innerHTML = renderCoinVisual({ coin_image_url: url, coin_name: name, title: "Moeda" });
+    }
+
+    async function handleSaveCoinConfig(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!isModerator(user)) return;
+      const bookId = document.getElementById("coinConfigBookId").value;
+      const coinName = document.getElementById("coinConfigName").value.trim();
+      const coinImageUrl = document.getElementById("coinConfigImageUrl").value.trim();
+
+      if (!isValidCoinPng(coinImageUrl)) {
+        showToast("A imagem da moeda precisa ser um arquivo .png (ex.: moedas/livro.png).");
+        return;
+      }
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase
+          .from("books")
+          .update({ coin_name: coinName, coin_image_url: coinImageUrl })
+          .eq("id", bookId);
+        if (error) {
+          showToast("Erro ao salvar moeda: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        const book = state.data.books.find((b) => b.id === bookId);
+        if (book) {
+          book.coin_name = coinName;
+          book.coin_image_url = coinImageUrl;
+        }
+        saveDemoState();
+      }
+
+      closeModal("coinConfigModal");
+      showToast("Moeda do livro atualizada!");
+      render();
+    }
+
+    function openCoinsModal(profileId, startInEditMode = false) {
+      state.coinsModalProfileId = profileId;
+      const currentUser = getCurrentUser();
+      const isOwn = Boolean(currentUser && currentUser.id === profileId);
+      state.coinsEditMode = isOwn && startInEditMode;
+      if (state.coinsEditMode) {
+        state.coinsDraftIds = getUserFeaturedCoins(profileId).map((c) => c.coinKey);
+      }
+      renderCoinsModal();
+      openModal("coinsModal");
+    }
+
+    async function handleSaveFeaturedCoins() {
+      const currentUser = getCurrentUser();
+      if (!currentUser || currentUser.id !== state.coinsModalProfileId) return;
+      const cleanIds = state.coinsDraftIds.slice(0, 10);
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase
+          .from("profiles")
+          .update({ featured_coin_ids: cleanIds })
+          .eq("id", currentUser.id);
+        if (error) {
+          showToast("Erro ao salvar moedas em destaque: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        const prof = state.data.profiles.find((p) => p.id === currentUser.id);
+        if (prof) prof.featured_coin_ids = cleanIds;
+        saveDemoState();
+      }
+
+      state.coinsEditMode = false;
+      showToast("Destaques de moedas atualizados no seu perfil!");
+      renderCoinsModal();
+      render();
+    }
+
+    function renderCoinsModal() {
+      const container = document.getElementById("coinsModalContent");
+      const titleEl = document.getElementById("coinsModalTitle");
+      if (!container || !state.coinsModalProfileId) return;
+
+      const profile = getProfile(state.coinsModalProfileId);
+      const currentUser = getCurrentUser();
+      const isOwn = Boolean(currentUser && currentUser.id === profile.id);
+      const earned = getUserEarnedCoins(profile.id);
+
+      titleEl.textContent = `Moedas de ${profile.display_name}`;
+
+      if (!earned.length) {
+        container.innerHTML = `<div class="empty-state">${
+          isOwn
+            ? "Você ainda não conquistou nenhuma moeda. Clique em <strong>Participar</strong> no livro em destaque do Clube 2027!"
+            : `${escapeHtml(profile.display_name)} ainda não conquistou moedas no clube.`
+        }</div>`;
+        return;
+      }
+
+      const toolbarHtml = isOwn
+        ? state.coinsEditMode
+          ? `
+            <div class="coins-modal-toolbar">
+              <div style="font-size:0.84rem; color:var(--ink-soft);">
+                Clique nas moedas na ordem desejada (<strong>${state.coinsDraftIds.length}/10</strong>). A <strong>1ª moeda</strong> aparece ao lado do seu nome.
+              </div>
+              <div style="display:flex; gap:0.45rem;">
+                <button type="button" class="btn btn-outline btn-sm" id="btnCancelEditCoins">Cancelar</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnSaveFeaturedCoins">Salvar destaques</button>
+              </div>
+            </div>
+          `
+          : `
+            <div class="coins-modal-toolbar">
+              <div style="font-size:0.84rem; color:var(--ink-soft);">
+                Total: <strong>${earned.length} ${earned.length === 1 ? "moeda" : "moedas"}</strong> conquistadas.
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btnStartEditCoins">Escolher destaques (até 10)</button>
+            </div>
+          `
+        : `
+          <div class="coins-modal-toolbar">
+            <div style="font-size:0.84rem; color:var(--ink-soft);">
+              Total: <strong>${earned.length} ${earned.length === 1 ? "moeda" : "moedas"}</strong> conquistadas no Clube 2027.
+            </div>
+          </div>
+        `;
+
+      const cardsHtml = earned
+        .map((coin) => {
+          const monthLabel = coin.monthLabel || "";
+          const draftIdx = state.coinsEditMode ? state.coinsDraftIds.indexOf(coin.coinKey) : -1;
+          const isSelected = draftIdx !== -1;
+          const subLabel = coin.kind === "announcement" ? `Comunicado: ${coin.title}` : coin.title;
+          return `
+            <div class="coin-collection-card ${state.coinsEditMode ? "selectable" : ""} ${isSelected ? "selected" : ""}" ${
+              state.coinsEditMode ? `data-toggle-draft-coin="${escapeHtml(coin.coinKey)}"` : ""
+            } title="${escapeHtml(getCoinTooltipPlain(coin))}">
+              ${
+                state.coinsEditMode && isSelected
+                  ? `<span class="coin-order-badge ${draftIdx === 0 ? "primary" : ""}">${draftIdx === 0 ? "1ª · Nome" : `${draftIdx + 1}ª`}</span>`
+                  : ""
+              }
+              <div class="coin-collection-art">${renderCoinVisual(coin)}</div>
+              <div class="coin-collection-name">${escapeHtml(getCoinTitle(coin))}</div>
+              ${
+                state.coinsEditMode || coin.kind === "announcement"
+                  ? `<span style="font-size:0.78rem; color:var(--ink-soft);">${escapeHtml(subLabel)}</span>`
+                  : `<button type="button" class="coin-collection-book" data-coin-go-book="${escapeHtml(coin.id)}">${escapeHtml(coin.title)}</button>`
+              }
+              ${monthLabel ? `<span class="coin-collection-month">${escapeHtml(monthLabel)}</span>` : ""}
+            </div>
+          `;
+        })
+        .join("");
+
+      container.innerHTML = `${toolbarHtml}<div class="coins-modal-grid">${cardsHtml}</div>`;
+
+      const startEdit = document.getElementById("btnStartEditCoins");
+      if (startEdit) {
+        startEdit.addEventListener("click", () => {
+          state.coinsEditMode = true;
+          state.coinsDraftIds = getUserFeaturedCoins(profile.id).map((c) => c.coinKey);
+          renderCoinsModal();
+        });
+      }
+
+      const cancelEdit = document.getElementById("btnCancelEditCoins");
+      if (cancelEdit) {
+        cancelEdit.addEventListener("click", () => {
+          state.coinsEditMode = false;
+          renderCoinsModal();
+        });
+      }
+
+      const saveBtn = document.getElementById("btnSaveFeaturedCoins");
+      if (saveBtn) {
+        saveBtn.addEventListener("click", handleSaveFeaturedCoins);
+      }
+
+      container.querySelectorAll("[data-toggle-draft-coin]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const id = card.dataset.toggleDraftCoin;
+          const idx = state.coinsDraftIds.indexOf(id);
+          if (idx !== -1) {
+            state.coinsDraftIds.splice(idx, 1);
+          } else {
+            if (state.coinsDraftIds.length >= 10) {
+              showToast("Você pode destacar no máximo 10 moedas no perfil.");
+              return;
+            }
+            state.coinsDraftIds.push(id);
+          }
+          renderCoinsModal();
+        });
+      });
+
+      container.querySelectorAll("[data-coin-go-book]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          closeModal("coinsModal");
+          state.view = "book";
+          state.activeBookId = btn.dataset.coinGoBook;
+          state.replyingToId = null;
+          state.confirmDeleteBookId = null;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    /* ================= COMUNICADOS DO MODERADOR ================= */
+    function updateAnnouncementCoinPreview() {
+      const box = document.getElementById("announcementCoinPreview");
+      if (!box) return;
+      const url = document.getElementById("announcementCoinImage").value.trim();
+      const name = document.getElementById("announcementCoinName").value.trim();
+      box.innerHTML = renderCoinVisual({ coin_image_url: url, coin_name: name, title: "Moeda" });
+    }
+
+    function openAnnouncementModal(ann = null) {
+      const user = getCurrentUser();
+      if (!isModerator(user)) return;
+      document.getElementById("announcementEditId").value = ann ? ann.id : "";
+      document.getElementById("announcementModalTitle").textContent = ann ? "Editar comunicado" : "Novo comunicado";
+      document.getElementById("announcementSubmitBtn").textContent = ann ? "Salvar alterações" : "Publicar comunicado";
+      document.getElementById("announcementTitleInput").value = ann ? ann.title || "" : "";
+      document.getElementById("announcementBodyInput").value = ann ? ann.body || "" : "";
+
+      const defaultEnd = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+      const expDate = ann && ann.expires_at ? new Date(ann.expires_at) : defaultEnd;
+      document.getElementById("announcementExpiresInput").value = toLocalDatetimeInputValue(expDate);
+
+      const hasCoin = ann ? Boolean(ann.has_coin) : false;
+      document.getElementById("announcementHasCoin").checked = hasCoin;
+      document.getElementById("announcementCoinFields").style.display = hasCoin ? "block" : "none";
+      document.getElementById("announcementCoinName").value = ann ? ann.coin_name || "" : "";
+      document.getElementById("announcementCoinImage").value = ann ? ann.coin_image_url || "" : "";
+      updateAnnouncementCoinPreview();
+      openModal("announcementModal");
+    }
+
+    async function handleSaveAnnouncement(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!isModerator(user)) return;
+
+      const editId = document.getElementById("announcementEditId").value;
+      const title = document.getElementById("announcementTitleInput").value.trim();
+      const body = document.getElementById("announcementBodyInput").value.trim();
+      const expRaw = document.getElementById("announcementExpiresInput").value;
+      const hasCoin = document.getElementById("announcementHasCoin").checked;
+      const coinName = hasCoin ? document.getElementById("announcementCoinName").value.trim() : "";
+      const coinImage = hasCoin ? document.getElementById("announcementCoinImage").value.trim() : "";
+
+      if (!title || !body || !expRaw) {
+        showToast("Preencha título, texto e prazo do comunicado.");
+        return;
+      }
+      const expDate = new Date(expRaw);
+      if (Number.isNaN(expDate.getTime())) {
+        showToast("Data de validade inválida.");
+        return;
+      }
+      if (hasCoin && !isValidCoinPng(coinImage)) {
+        showToast("A imagem da moeda precisa ser um arquivo .png (ex.: moedas/evento.png).");
+        return;
+      }
+
+      const payload = {
+        title,
+        body,
+        has_coin: hasCoin,
+        coin_name: coinName,
+        coin_image_url: coinImage,
+        expires_at: expDate.toISOString(),
+        is_active: true
+      };
+
+      if (USE_SUPABASE) {
+        const query = editId
+          ? state.supabase.from("announcements").update(payload).eq("id", editId)
+          : state.supabase.from("announcements").insert([{ ...payload, created_by: user.id }]);
+        const { error } = await query;
+        if (error) {
+          showToast("Erro ao salvar comunicado: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        if (!Array.isArray(state.data.announcements)) state.data.announcements = [];
+        if (editId) {
+          const idx = state.data.announcements.findIndex((a) => a.id === editId);
+          if (idx !== -1) state.data.announcements[idx] = { ...state.data.announcements[idx], ...payload };
+        } else {
+          state.data.announcements.unshift({
+            id: "ann_" + Date.now(),
+            created_by: user.id,
+            created_at: new Date().toISOString(),
+            ...payload
+          });
+        }
+        saveDemoState();
+      }
+
+      closeModal("announcementModal");
+      showToast(editId ? "Comunicado atualizado!" : "Comunicado publicado no Clube 2027!");
+      render();
+    }
+
+    async function handleEndAnnouncement(annId) {
+      const user = getCurrentUser();
+      if (!isModerator(user) || !annId) return;
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase
+          .from("announcements")
+          .update({ is_active: false })
+          .eq("id", annId);
+        if (error) {
+          showToast("Erro ao encerrar comunicado: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        const ann = (state.data.announcements || []).find((a) => a.id === annId);
+        if (ann) ann.is_active = false;
+        saveDemoState();
+      }
+      showToast("Comunicado encerrado e movido para o seu histórico.");
+      render();
+      if (document.getElementById("announcementHistoryModal").classList.contains("open")) {
+        renderAnnouncementHistoryModal();
+      }
+    }
+
+    async function handleDeleteAnnouncement(annId) {
+      const user = getCurrentUser();
+      if (!isModerator(user) || !annId) return;
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase.from("announcements").delete().eq("id", annId);
+        if (error) {
+          showToast("Erro ao excluir comunicado: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        state.data.announcements = (state.data.announcements || []).filter((a) => a.id !== annId);
+        state.data.announcementClaims = (state.data.announcementClaims || []).filter((c) => c.announcement_id !== annId);
+        saveDemoState();
+      }
+      showToast("Comunicado excluído.");
+      render();
+      if (document.getElementById("announcementHistoryModal").classList.contains("open")) {
+        renderAnnouncementHistoryModal();
+      }
+    }
+
+    async function handleClaimAnnouncementCoin(annId) {
+      const user = getCurrentUser();
+      if (!user) {
+        showToast("Entre na sua conta para resgatar esta moeda.");
+        openModal("loginModal");
+        return;
+      }
+      const ann = (state.data.announcements || []).find((a) => a.id === annId);
+      if (!ann || !ann.has_coin || !isAnnouncementActive(ann)) {
+        showToast("O prazo para resgatar a moeda deste comunicado já encerrou.");
+        render();
+        return;
+      }
+      if (hasUserClaimedAnnouncement(annId, user.id)) {
+        showToast("Você já resgatou esta moeda!");
+        return;
+      }
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase
+          .from("announcement_claims")
+          .insert([{ announcement_id: annId, user_id: user.id }]);
+        if (error) {
+          showToast("Não foi possível resgatar a moeda: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        if (!Array.isArray(state.data.announcementClaims)) state.data.announcementClaims = [];
+        state.data.announcementClaims.push({
+          announcement_id: annId,
+          user_id: user.id,
+          claimed_at: new Date().toISOString()
+        });
+        saveDemoState();
+      }
+
+      showToast("Moeda resgatada! Ela já está disponível no seu perfil.");
+      render();
+    }
+
+    function openAnnouncementHistoryModal() {
+      const user = getCurrentUser();
+      if (!isModerator(user)) return;
+      renderAnnouncementHistoryModal();
+      openModal("announcementHistoryModal");
+    }
+
+    function renderAnnouncementHistoryModal() {
+      const box = document.getElementById("announcementHistoryContent");
+      if (!box) return;
+      const all = (state.data.announcements || []).slice().sort((a, b) =>
+        new Date(b.created_at || 0) - new Date(a.created_at || 0)
+      );
+
+      if (!all.length) {
+        box.innerHTML = `<div class="empty-state">Nenhum comunicado criado ainda.</div>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="history-list">
+          ${all
+            .map((ann) => {
+              const active = isAnnouncementActive(ann);
+              const statusClass = active ? "active" : ann.is_active === false ? "ended" : "expired";
+              const statusLabel = active ? "Ativo" : ann.is_active === false ? "Encerrado" : "Expirado";
+              const claimsCount = getAnnouncementClaimsCount(ann.id);
+              return `
+                <div class="history-item">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.4rem;">
+                    <span class="history-status ${statusClass}">${statusLabel}</span>
+                    <span style="font-size:0.78rem; color:var(--ink-muted);">
+                      Criado: ${formatDateTimeBR(ann.created_at)} · Expira: ${formatDateTimeBR(ann.expires_at)}
+                    </span>
+                  </div>
+                  <div style="font-family:var(--font-serif); font-size:1.05rem; font-weight:700; color:var(--ink); margin-bottom:0.25rem;">
+                    ${escapeHtml(ann.title)}
+                  </div>
+                  <p style="font-size:0.86rem; color:var(--ink-soft); white-space:pre-line; margin:0 0 0.6rem 0;">${escapeHtml(ann.body)}</p>
+                  ${
+                    ann.has_coin
+                      ? `
+                        <div style="display:flex; align-items:center; gap:0.5rem; font-size:0.82rem; color:var(--ink-soft); margin-bottom:0.65rem;">
+                          <span style="width:24px; height:24px; display:inline-flex;">${renderCoinVisual(ann)}</span>
+                          <span><strong>${escapeHtml(getCoinTitle(ann))}</strong> · ${claimsCount} ${claimsCount === 1 ? "resgate" : "resgates"}</span>
+                        </div>
+                      `
+                      : ""
+                  }
+                  <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-outline btn-sm" data-hist-edit-ann="${escapeHtml(ann.id)}">Editar / Reativar</button>
+                    ${active ? `<button type="button" class="btn btn-ghost btn-sm" data-hist-end-ann="${escapeHtml(ann.id)}">Encerrar agora</button>` : ""}
+                    <button type="button" class="btn btn-ghost btn-sm" style="color:var(--danger);" data-hist-del-ann="${escapeHtml(ann.id)}">Excluir</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+
+      box.querySelectorAll("[data-hist-edit-ann]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = all.find((a) => a.id === btn.dataset.histEditAnn);
+          closeModal("announcementHistoryModal");
+          if (found) openAnnouncementModal(found);
+        });
+      });
+
+      box.querySelectorAll("[data-hist-end-ann]").forEach((btn) => {
+        btn.addEventListener("click", () => handleEndAnnouncement(btn.dataset.histEndAnn));
+      });
+
+      box.querySelectorAll("[data-hist-del-ann]").forEach((btn) => {
+        btn.addEventListener("click", () => handleDeleteAnnouncement(btn.dataset.histDelAnn));
+      });
+    }
+
+    function openStartDateModal(book) {
+      if (!book) return;
+      document.getElementById("startDateBookId").value = book.id;
+      document.getElementById("startDateInput").value = book.reading_start_date ? String(book.reading_start_date).slice(0, 10) : "";
+      openModal("startDateModal");
+    }
+
+    async function saveBookStartDate(bookId, isoDateOrNull) {
+      const user = getCurrentUser();
+      if (!isModerator(user) || !bookId) return;
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase
+          .from("books")
+          .update({ reading_start_date: isoDateOrNull })
+          .eq("id", bookId);
+        if (error) {
+          showToast("Erro ao salvar data de início: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        const book = state.data.books.find((b) => b.id === bookId);
+        if (book) book.reading_start_date = isoDateOrNull;
+        saveDemoState();
+      }
+
+      closeModal("startDateModal");
+      showToast(isoDateOrNull ? `Início da leitura definido para ${formatDateBR(isoDateOrNull)}.` : "Data de início removida.");
+      render();
+    }
+
+    function openReadingStatusModal(book) {
+      if (!book) return;
+      document.getElementById("readingStatusBookId").value = book.id;
+      document.getElementById("readingStatusInput").value = book.reading_status || "";
+      openModal("readingStatusModal");
+    }
+
+    async function saveBookReadingStatus(bookId, statusText) {
+      const user = getCurrentUser();
+      if (!isModerator(user) || !bookId) return;
+      const clean = (statusText || "").trim();
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase
+          .from("books")
+          .update({ reading_status: clean })
+          .eq("id", bookId);
+        if (error) {
+          showToast("Erro ao salvar status: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        const book = state.data.books.find((b) => b.id === bookId);
+        if (book) book.reading_status = clean;
+        saveDemoState();
+      }
+
+      closeModal("readingStatusModal");
+      showToast(clean ? "Status da leitura atualizado!" : "Status da leitura removido.");
+      render();
+    }
+
+    function openScheduleModal(entry = null) {
+      const user = getCurrentUser();
+      if (!isModerator(user)) return;
+      const clubBooks = state.data.books.filter((b) => (b.section || "club") === "club");
+      if (!clubBooks.length) {
+        showToast("Adicione primeiro pelo menos um livro na aba Clube 2027.");
+        return;
+      }
+
+      const select = document.getElementById("scheduleBookSelect");
+      select.innerHTML = clubBooks
+        .map((b) => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.title)} — ${escapeHtml(b.author)}</option>`)
+        .join("");
+
+      document.getElementById("scheduleModalTitle").textContent = entry
+        ? "Editar leitura no cronograma"
+        : "Adicionar leitura ao cronograma";
+      document.getElementById("scheduleSubmitBtn").textContent = entry
+        ? "Salvar alterações"
+        : "Salvar no cronograma";
+      document.getElementById("scheduleEditId").value = entry ? entry.id : "";
+      if (entry && entry.book_id) select.value = entry.book_id;
+      document.getElementById("scheduleStartDate").value = entry && entry.start_date ? String(entry.start_date).slice(0, 10) : `${state.scheduleYear}-01-01`;
+      document.getElementById("scheduleEndDate").value = entry && entry.end_date ? String(entry.end_date).slice(0, 10) : `${state.scheduleYear}-01-31`;
+      openModal("scheduleModal");
+    }
+
+    async function handleSaveSchedule(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!isModerator(user)) return;
+
+      const editId = document.getElementById("scheduleEditId").value;
+      const book_id = document.getElementById("scheduleBookSelect").value;
+      const start_date = document.getElementById("scheduleStartDate").value;
+      const end_date = document.getElementById("scheduleEndDate").value;
+      if (!book_id || !start_date || !end_date) return;
+
+      if (end_date < start_date) {
+        showToast("A data fim precisa ser igual ou posterior à data de início.");
+        return;
+      }
+
+      const payload = { book_id, start_date, end_date };
+
+      if (USE_SUPABASE) {
+        const btn = document.getElementById("scheduleSubmitBtn");
+        const prevText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Salvando...";
+        try {
+          const query = editId
+            ? state.supabase.from("reading_schedule").update(payload).eq("id", editId)
+            : state.supabase.from("reading_schedule").insert([payload]);
+          const { error } = await query;
+          if (error) {
+            showToast("Erro ao salvar no cronograma: " + error.message);
+            return;
+          }
+          await fetchSupabaseData();
+        } catch (err) {
+          showToast("Erro ao salvar no cronograma: " + (err && err.message ? err.message : err));
+          return;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = prevText;
+        }
+      } else {
+        if (!Array.isArray(state.data.schedule)) state.data.schedule = [];
+        if (editId) {
+          const idx = state.data.schedule.findIndex((s) => s.id === editId);
+          if (idx !== -1) state.data.schedule[idx] = { ...state.data.schedule[idx], ...payload };
+        } else {
+          state.data.schedule.push({ id: "sc_" + Date.now(), ...payload, created_at: new Date().toISOString() });
+        }
+        saveDemoState();
+      }
+
+      const startYear = Number(start_date.slice(0, 4));
+      if (startYear) state.scheduleYear = startYear;
+      closeModal("scheduleModal");
+      document.getElementById("scheduleForm").reset();
+      document.getElementById("scheduleEditId").value = "";
+      showToast(editId ? "Cronograma atualizado!" : "Leitura adicionada ao cronograma!");
+      render();
+    }
+
+    async function handleDeleteSchedule(scheduleId) {
+      const user = getCurrentUser();
+      if (!isModerator(user)) return;
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase.from("reading_schedule").delete().eq("id", scheduleId);
+        if (error) {
+          showToast("Erro ao remover do cronograma: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        state.data.schedule = (state.data.schedule || []).filter((s) => s.id !== scheduleId);
+        saveDemoState();
+      }
+
+      state.confirmDeleteScheduleId = null;
+      showToast("Leitura removida do cronograma.");
       render();
     }
 
@@ -2766,9 +4764,12 @@
       document.getElementById("bookPages").value = book && book.pages ? book.pages : "";
       document.getElementById("bookGenre").value = book ? book.genre : "";
       document.getElementById("bookCoverUrl").value = book ? book.cover_url || "" : "";
+      document.getElementById("bookCoinName").value = book ? book.coin_name || "" : "";
+      document.getElementById("bookCoinImageUrl").value = book ? book.coin_image_url || "" : "";
       document.getElementById("bookSynopsis").value = book ? book.synopsis : "";
       document.getElementById("bookIsLocked").checked = book ? Boolean(book.is_locked) : true;
       document.getElementById("bookIsFeatured").checked = book ? Boolean(book.is_featured) : false;
+      document.getElementById("bookIsRead").checked = book ? Boolean(book.is_read) : false;
       openModal("bookModal");
     }
 
@@ -2882,20 +4883,186 @@
         document.getElementById("btnQuickReader").classList.toggle("active", Boolean(user && user.id === "u_clara"));
       }
 
-      // Atualizar abas principais (Clube / Recomendações)
+      // Atualizar abas principais (Clube 2027 / Cronograma / Recomendações)
       const clubCount = state.data.books.filter((b) => (b.section || "club") === "club").length;
+      const scheduleCount = (state.data.schedule || []).length;
       const recsCount = state.data.books.filter((b) => b.section === "recommendations").length;
       const tabClub = document.getElementById("tabClub");
+      const tabSchedule = document.getElementById("tabSchedule");
       const tabRecs = document.getElementById("tabRecs");
-      if (tabClub && tabRecs) {
+      if (tabClub && tabSchedule && tabRecs) {
         tabClub.classList.toggle("active", state.view === "catalog" && state.activeTab === "club");
+        tabSchedule.classList.toggle("active", state.view === "catalog" && state.activeTab === "schedule");
         tabRecs.classList.toggle("active", state.view === "catalog" && state.activeTab === "recommendations");
         document.getElementById("tabClubCount").textContent = clubCount;
+        document.getElementById("tabScheduleCount").textContent = scheduleCount;
         document.getElementById("tabRecsCount").textContent = recsCount;
+      }
+
+      const tabsFilters = document.getElementById("tabsFilters");
+      if (tabsFilters) {
+        const showFilters = state.view === "catalog" && (state.activeTab === "club" || state.activeTab === "recommendations");
+        tabsFilters.style.display = showFilters ? "flex" : "none";
+        const searchEl = document.getElementById("searchInput");
+        const sortEl = document.getElementById("sortSelect");
+        if (searchEl && searchEl.value !== state.search) searchEl.value = state.search;
+        if (sortEl && sortEl.value !== state.sort) sortEl.value = state.sort;
       }
     }
 
+    function renderSchedule() {
+      const app = document.getElementById("app");
+      const user = getCurrentUser();
+      const mod = isModerator(user);
+      const year = state.scheduleYear || 2027;
+
+      const MONTH_NAMES = [
+        "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+        "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+      ];
+
+      const scheduleItems = (state.data.schedule || []).slice().sort((a, b) =>
+        String(a.start_date || "").localeCompare(String(b.start_date || ""))
+      );
+
+      const monthsHtml = MONTH_NAMES.map((monthName, monthIdx) => {
+        const monthStart = new Date(year, monthIdx, 1);
+        const monthEnd = new Date(year, monthIdx + 1, 0);
+
+        const itemsInMonth = scheduleItems.filter((item) => {
+          if (!item.start_date || !item.end_date) return false;
+          const [sy, sm, sd] = String(item.start_date).slice(0, 10).split("-").map(Number);
+          const [ey, em, ed] = String(item.end_date).slice(0, 10).split("-").map(Number);
+          const sDate = new Date(sy, sm - 1, sd);
+          const eDate = new Date(ey, em - 1, ed);
+          return sDate <= monthEnd && eDate >= monthStart;
+        });
+
+        const entriesHtml = itemsInMonth.length
+          ? itemsInMonth
+              .map((item) => {
+                const book = state.data.books.find((b) => b.id === item.book_id);
+                const bookTitle = book ? book.title : "Livro removido";
+                const bookAuthor = book ? book.author : "";
+                const isConfirming = state.confirmDeleteScheduleId === item.id;
+                return `
+                  <div class="schedule-entry">
+                    ${
+                      book
+                        ? `<button type="button" class="schedule-book-btn" data-open-book="${escapeHtml(book.id)}">${escapeHtml(bookTitle)}</button>`
+                        : `<div style="font-weight:700; font-size:0.9rem;">${escapeHtml(bookTitle)}</div>`
+                    }
+                    ${bookAuthor ? `<div style="font-size:0.78rem; color:var(--ink-soft);">${escapeHtml(bookAuthor)}</div>` : ""}
+                    <div class="schedule-dates">${formatDateBR(item.start_date)} até ${formatDateBR(item.end_date)}</div>
+                    ${
+                      mod
+                        ? `
+                          <div class="schedule-mod-actions">
+                            ${
+                              isConfirming
+                                ? `
+                                  <button type="button" class="btn btn-danger btn-sm" data-confirm-del-sc="${escapeHtml(item.id)}">Confirmar</button>
+                                  <button type="button" class="btn btn-outline btn-sm" data-cancel-del-sc>Cancelar</button>
+                                `
+                                : `
+                                  <button type="button" class="btn btn-outline btn-sm" data-edit-sc="${escapeHtml(item.id)}">Editar</button>
+                                  <button type="button" class="btn btn-ghost btn-sm" data-ask-del-sc="${escapeHtml(item.id)}">Remover</button>
+                                `
+                            }
+                          </div>
+                        `
+                        : ""
+                    }
+                  </div>
+                `;
+              })
+              .join("")
+          : `<div class="month-empty">Sem leitura programada</div>`;
+
+        return `
+          <article class="month-card ${itemsInMonth.length ? "has-items" : ""}">
+            <div class="month-header">
+              <span class="month-title">${monthName}</span>
+              <span class="month-count">${itemsInMonth.length ? `${itemsInMonth.length} ${itemsInMonth.length === 1 ? "leitura" : "leituras"}` : "—"}</span>
+            </div>
+            ${entriesHtml}
+          </article>
+        `;
+      }).join("");
+
+      app.innerHTML = `
+        <section class="catalog-header">
+          <div>
+            <h1>Cronograma ${year}</h1>
+            <p>Calendário anual das leituras programadas no Clube 2027.</p>
+          </div>
+          ${mod ? `<button type="button" class="btn btn-mod" id="btnAddSchedule">+ Adicionar leitura</button>` : ""}
+        </section>
+
+        <div class="schedule-toolbar">
+          <div class="year-switcher">
+            <button type="button" class="btn btn-ghost btn-sm" id="btnPrevYear" aria-label="Ano anterior">←</button>
+            <span class="year-label">${year}</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnNextYear" aria-label="Próximo ano">→</button>
+          </div>
+          <span style="font-size:0.84rem; color:var(--ink-muted);">Clique em qualquer livro do cronograma para abrir a discussão.</span>
+        </div>
+
+        <section class="calendar-months-grid">${monthsHtml}</section>
+      `;
+
+      const addScBtn = document.getElementById("btnAddSchedule");
+      if (addScBtn) addScBtn.addEventListener("click", () => openScheduleModal(null));
+
+      document.getElementById("btnPrevYear").addEventListener("click", () => {
+        state.scheduleYear = year - 1;
+        renderSchedule();
+      });
+      document.getElementById("btnNextYear").addEventListener("click", () => {
+        state.scheduleYear = year + 1;
+        renderSchedule();
+      });
+
+      app.querySelectorAll("[data-open-book]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.view = "book";
+          state.activeBookId = btn.dataset.openBook;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      app.querySelectorAll("[data-edit-sc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const entry = scheduleItems.find((s) => s.id === btn.dataset.editSc);
+          if (entry) openScheduleModal(entry);
+        });
+      });
+
+      app.querySelectorAll("[data-ask-del-sc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.confirmDeleteScheduleId = btn.dataset.askDelSc;
+          renderSchedule();
+        });
+      });
+
+      app.querySelectorAll("[data-cancel-del-sc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.confirmDeleteScheduleId = null;
+          renderSchedule();
+        });
+      });
+
+      app.querySelectorAll("[data-confirm-del-sc]").forEach((btn) => {
+        btn.addEventListener("click", () => handleDeleteSchedule(btn.dataset.confirmDelSc));
+      });
+    }
+
     function renderCatalog() {
+      if (state.activeTab === "schedule") {
+        renderSchedule();
+        return;
+      }
       const app = document.getElementById("app");
       const user = getCurrentUser();
       const mod = isModerator(user);
@@ -2926,117 +5093,158 @@
         return new Date(b.created_at) - new Date(a.created_at);
       });
 
-      const featuredBook = !isRecsTab ? books.find((b) => Boolean(b.is_featured)) : null;
-      const gridBooks = featuredBook ? books.filter((b) => b.id !== featuredBook.id) : books;
-
-      let featuredHtml = "";
-      if (featuredBook) {
-        const fStats = getBookStats(featuredBook.id);
-        const fAvgLabel = fStats.avg !== null ? `${fStats.avg.toFixed(1)} / 11` : "Sem notas";
-        const fPerfect = fStats.avg !== null && fStats.avg >= 10.5;
-        const fLocked = isBookLocked(featuredBook);
-        featuredHtml = `
-          <article class="featured-book-banner ${fLocked ? "is-locked" : ""}" data-open-book="${escapeHtml(featuredBook.id)}">
-            <div class="featured-book-cover" style="${coverStyle(featuredBook)}">
-              ${fLocked ? lockOverlayHtml() : ""}
+      const renderBookCard = (book) => {
+        const stats = getBookStats(book.id);
+        const avgLabel = stats.avg !== null ? `${stats.avg.toFixed(1)} / 11` : "Sem notas";
+        const isPerfect = stats.avg !== null && stats.avg >= 10.5;
+        const locked = isBookLocked(book);
+        const isRead = Boolean(book.is_read);
+        return `
+          <article class="book-card ${locked ? "is-locked" : ""}" data-open-book="${escapeHtml(book.id)}">
+            <div class="book-cover-banner" style="${coverStyle(book)}">
+              ${renderCoverTopMeta(book)}
+              ${locked ? lockOverlayHtml() : ""}
               <div class="book-cover-meta">
-                <span class="genre-tag">${escapeHtml(featuredBook.genre || "Literatura")}</span>
-                <span class="score-badge ${fPerfect ? "perfect" : ""}">${fAvgLabel}</span>
+                <span class="genre-tag">${escapeHtml(book.genre || "Literatura")}</span>
+                <span class="score-badge ${isPerfect ? "perfect" : ""}">${avgLabel}</span>
               </div>
             </div>
-            <div class="featured-book-body">
-              <div class="featured-badge-row">
-                <span class="featured-pill">★ Livro em destaque</span>
-                ${fLocked ? `<span class="locked-pill">🔒 Bloqueado</span>` : ""}
+            <div class="book-card-body">
+              <h2 class="book-card-title">${escapeHtml(book.title)}</h2>
+              <div class="book-card-author">${formatBookMeta(book)}</div>
+              ${
+                isRecsTab && book.created_by
+                  ? `<div class="rec-author-line">Recomendado por <strong>${escapeHtml(getProfile(book.created_by).display_name)}</strong></div>`
+                  : ""
+              }
+              <p class="book-card-synopsis">${escapeHtml(book.synopsis)}</p>
+              <div class="book-card-footer">
+                <span>${stats.count} ${stats.count === 1 ? "avaliação" : "avaliações"}</span>
+                <span>${stats.commentsCount} ${stats.commentsCount === 1 ? "comentário" : "comentários"}</span>
               </div>
-              <h2 class="featured-book-title">${escapeHtml(featuredBook.title)}</h2>
-              <div class="book-card-author">${formatBookMeta(featuredBook)}</div>
-              <p class="featured-book-synopsis">${escapeHtml(featuredBook.synopsis)}</p>
-              <div class="featured-book-footer">
-                <div style="display:flex; gap:1rem; font-size:0.85rem; color:var(--ink-muted);">
-                  <span>${fStats.count} ${fStats.count === 1 ? "avaliação" : "avaliações"}</span>
-                  <span>${fStats.commentsCount} ${fStats.commentsCount === 1 ? "comentário" : "comentários"}</span>
-                </div>
-                <div style="display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center;">
-                  ${
-                    mod
-                      ? `
-                        <button type="button" class="btn btn-outline btn-sm" data-toggle-lock="${escapeHtml(featuredBook.id)}">${fLocked ? "🔓 Desbloquear" : "🔒 Bloquear"}</button>
-                        <button type="button" class="btn btn-ghost btn-sm" data-toggle-featured="${escapeHtml(featuredBook.id)}">Remover destaque</button>
-                      `
-                      : ""
-                  }
-                  <button type="button" class="btn btn-primary btn-sm" data-open-book="${escapeHtml(featuredBook.id)}">${fLocked ? "Ver detalhes" : "Abrir discussão"}</button>
-                </div>
-              </div>
+              ${
+                !isRecsTab && mod
+                  ? `
+                    <div class="mod-card-bar">
+                      <button type="button" class="btn btn-outline btn-sm" data-toggle-lock="${escapeHtml(book.id)}">${locked ? "🔓 Desbloquear" : "🔒 Bloquear"}</button>
+                      <button type="button" class="btn btn-ghost btn-sm" data-toggle-featured="${escapeHtml(book.id)}">★ Destacar</button>
+                      <button type="button" class="btn btn-ghost btn-sm" data-toggle-read="${escapeHtml(book.id)}">${isRead ? "↩ Próximos" : "✓ Lido"}</button>
+                    </div>
+                  `
+                  : ""
+              }
             </div>
           </article>
         `;
-      }
+      };
 
-      const cardsHtml = gridBooks.length
-        ? gridBooks
-            .map((book) => {
-              const stats = getBookStats(book.id);
-              const avgLabel = stats.avg !== null ? `${stats.avg.toFixed(1)} / 11` : "Sem notas";
-              const isPerfect = stats.avg !== null && stats.avg >= 10.5;
-              const locked = isBookLocked(book);
-              return `
-                <article class="book-card ${locked ? "is-locked" : ""}" data-open-book="${escapeHtml(book.id)}">
-                  <div class="book-cover-banner" style="${coverStyle(book)}">
-                    ${locked ? lockOverlayHtml() : ""}
-                    <div class="book-cover-meta">
-                      <span class="genre-tag">${escapeHtml(book.genre || "Literatura")}</span>
-                      <span class="score-badge ${isPerfect ? "perfect" : ""}">${avgLabel}</span>
-                    </div>
-                  </div>
-                  <div class="book-card-body">
-                    <h2 class="book-card-title">${escapeHtml(book.title)}</h2>
-                    <div class="book-card-author">${formatBookMeta(book)}</div>
-                    ${
-                      isRecsTab && book.created_by
-                        ? `<div class="rec-author-line">Recomendado por <strong>${escapeHtml(getProfile(book.created_by).display_name)}</strong></div>`
-                        : ""
-                    }
-                    <p class="book-card-synopsis">${escapeHtml(book.synopsis)}</p>
-                    <div class="book-card-footer">
-                      <span>${stats.count} ${stats.count === 1 ? "avaliação" : "avaliações"}</span>
-                      <span>${stats.commentsCount} ${stats.commentsCount === 1 ? "comentário" : "comentários"}</span>
-                    </div>
-                    ${
-                      !isRecsTab && mod
-                        ? `
-                          <div class="mod-card-bar">
-                            <button type="button" class="btn btn-outline btn-sm" data-toggle-lock="${escapeHtml(book.id)}">${locked ? "🔓 Desbloquear" : "🔒 Bloquear"}</button>
-                            <button type="button" class="btn btn-ghost btn-sm" data-toggle-featured="${escapeHtml(book.id)}">★ Destacar</button>
-                          </div>
-                        `
-                        : ""
-                    }
-                  </div>
-                </article>
-              `;
-            })
-            .join("")
-        : featuredBook
-          ? ""
+      let mainContentHtml = "";
+      if (isRecsTab) {
+        const recsCardsHtml = books.length
+          ? `<section class="books-grid">${books.map(renderBookCard).join("")}</section>`
           : `<div class="empty-state">${
               query
                 ? "Nenhum livro encontrado com esse filtro."
-                : isRecsTab
-                  ? "Ainda não há recomendações publicadas. Seja o primeiro a recomendar um livro!"
-                  : "Nenhum livro publicado no Clube ainda."
+                : "Ainda não há recomendações publicadas. Seja o primeiro a recomendar um livro!"
             }</div>`;
+        mainContentHtml = recsCardsHtml;
+      } else {
+        const featuredBook = books.find((b) => Boolean(b.is_featured)) || null;
+        const upcomingBooks = books.filter((b) => !b.is_featured && !Boolean(b.is_read));
+        const readBooks = books.filter((b) => !b.is_featured && Boolean(b.is_read));
+
+        let featuredInnerHtml = `<div class="club-section-empty">Nenhum livro em destaque no momento.</div>`;
+        if (featuredBook) {
+          const fStats = getBookStats(featuredBook.id);
+          const fAvgLabel = fStats.avg !== null ? `${fStats.avg.toFixed(1)} / 11` : "Sem notas";
+          const fPerfect = fStats.avg !== null && fStats.avg >= 10.5;
+          const fLocked = isBookLocked(featuredBook);
+          featuredInnerHtml = `
+            <article class="featured-book-banner ${fLocked ? "is-locked" : ""}" data-open-book="${escapeHtml(featuredBook.id)}">
+              <div class="featured-book-cover" style="${coverStyle(featuredBook)}">
+                ${renderCoverTopMeta(featuredBook)}
+                ${fLocked ? lockOverlayHtml() : ""}
+                <div class="book-cover-meta">
+                  <span class="genre-tag">${escapeHtml(featuredBook.genre || "Literatura")}</span>
+                  <span class="score-badge ${fPerfect ? "perfect" : ""}">${fAvgLabel}</span>
+                </div>
+              </div>
+              <div class="featured-book-body">
+                <div class="featured-badge-row">
+                  <span class="featured-pill">★ Livro em destaque</span>
+                  ${fLocked ? `<span class="locked-pill">🔒 Bloqueado</span>` : ""}
+                </div>
+                <h2 class="featured-book-title">${escapeHtml(featuredBook.title)}</h2>
+                <div class="book-card-author">${formatBookMeta(featuredBook)}</div>
+                <p class="featured-book-synopsis">${escapeHtml(featuredBook.synopsis)}</p>
+                <div class="featured-book-footer">
+                  <div style="display:flex; gap:1rem; font-size:0.83rem; color:var(--ink-muted);">
+                    <span>${fStats.count} ${fStats.count === 1 ? "avaliação" : "avaliações"}</span>
+                    <span>${fStats.commentsCount} ${fStats.commentsCount === 1 ? "comentário" : "comentários"}</span>
+                  </div>
+                  <div style="display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center;">
+                    ${
+                      mod
+                        ? `
+                          <button type="button" class="btn btn-outline btn-sm" data-toggle-lock="${escapeHtml(featuredBook.id)}">${fLocked ? "🔓 Desbloquear" : "🔒 Bloquear"}</button>
+                          <button type="button" class="btn btn-ghost btn-sm" data-toggle-read="${escapeHtml(featuredBook.id)}">✓ Marcar como lido</button>
+                          <button type="button" class="btn btn-ghost btn-sm" data-toggle-featured="${escapeHtml(featuredBook.id)}">Remover destaque</button>
+                        `
+                        : ""
+                    }
+                    <button type="button" class="btn btn-participate btn-sm ${user && isUserParticipating(featuredBook.id, user.id) ? "active" : ""}" data-participate-book="${escapeHtml(featuredBook.id)}">${user && isUserParticipating(featuredBook.id, user.id) ? "✓ Participando" : "Participar"}</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-open-book="${escapeHtml(featuredBook.id)}">${fLocked ? "Ver detalhes" : "Abrir discussão"}</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        const upcomingInnerHtml = upcomingBooks.length
+          ? `<div class="books-grid">${upcomingBooks.map(renderBookCard).join("")}</div>`
+          : `<div class="club-section-empty">${query ? "Nenhum livro encontrado em Próximos com esse filtro." : "Nenhum livro aguardando leitura em Próximos."}</div>`;
+
+        const readInnerHtml = readBooks.length
+          ? `<div class="books-grid">${readBooks.map(renderBookCard).join("")}</div>`
+          : `<div class="club-section-empty">${query ? "Nenhum livro encontrado em Lidos com esse filtro." : "Nenhum livro concluído ainda."}</div>`;
+
+        mainContentHtml = `
+          <section class="club-section first-section">
+            <div class="club-section-header">
+              <h2 class="club-section-title">Destaque</h2>
+              <span class="club-section-line"></span>
+            </div>
+            ${featuredInnerHtml}
+          </section>
+
+          <section class="club-section">
+            <div class="club-section-header">
+              <h2 class="club-section-title">Próximos</h2>
+              <span class="club-section-line"></span>
+            </div>
+            ${upcomingInnerHtml}
+          </section>
+
+          <section class="club-section">
+            <div class="club-section-header">
+              <h2 class="club-section-title">Lidos</h2>
+              <span class="club-section-line"></span>
+            </div>
+            ${readInnerHtml}
+          </section>
+        `;
+      }
 
       app.innerHTML = `
         <section class="catalog-header">
           <div>
-            <h1>${isRecsTab ? "Recomendações dos leitores" : "Clube — Estante em discussão"}</h1>
-            <p>${
+            <h1>${isRecsTab ? "Recomendações dos leitores" : "Clube 2027"}</h1>
+            ${
               isRecsTab
-                ? "Sugestões de leitura enviadas pela comunidade. Recomende um livro, dê sua nota de 0 a 11 e converse nos comentários."
-                : "Escolha um livro publicado pela moderação, dê sua nota de 0 a 11 e compartilhe sua resenha com outros leitores."
-            }</p>
+                ? `<p>Sugestões de leitura enviadas pela comunidade. Recomende um livro, dê sua nota de 0 a 11 e converse nos comentários.</p>`
+                : ""
+            }
           </div>
           ${
             isRecsTab
@@ -3047,17 +5255,92 @@
           }
         </section>
 
-        <section class="filters-bar">
-          <input class="input search-input" type="search" id="searchInput" placeholder="Buscar por título, autor ou gênero..." value="${escapeHtml(state.search)}" />
-          <select class="select sort-select" id="sortSelect" aria-label="Ordenar livros">
-            <option value="recent" ${state.sort === "recent" ? "selected" : ""}>Mais recentes</option>
-            <option value="rating" ${state.sort === "rating" ? "selected" : ""}>Melhor avaliados (0–11)</option>
-            <option value="comments" ${state.sort === "comments" ? "selected" : ""}>Mais debatidos</option>
-          </select>
-        </section>
+        ${
+          !isRecsTab
+            ? (() => {
+                const activeAnns = getActiveAnnouncements();
+                const totalHistory = (state.data.announcements || []).length;
+                if (activeAnns.length) {
+                  return `
+                    <section class="announcement-section">
+                      ${activeAnns
+                        .map((ann) => {
+                          const claimed = user && hasUserClaimedAnnouncement(ann.id, user.id);
+                          const claimsCount = getAnnouncementClaimsCount(ann.id);
+                          return `
+                            <article class="announcement-card" style="margin-bottom:0.75rem;">
+                              <div class="announcement-top-row">
+                                <span class="announcement-pill">📢 Comunicado</span>
+                                <span class="announcement-timer">Visível até ${formatDateTimeBR(ann.expires_at)}</span>
+                              </div>
+                              <h2 class="announcement-title">${escapeHtml(ann.title)}</h2>
+                              <p class="announcement-body">${escapeHtml(ann.body)}</p>
+                              ${
+                                ann.has_coin
+                                  ? `
+                                    <div class="announcement-coin-bar">
+                                      <div class="announcement-coin-info">
+                                        <div class="announcement-coin-art">${renderCoinVisual(ann)}</div>
+                                        <div style="font-size:0.84rem; color:var(--ink-soft); line-height:1.35;">
+                                          <strong style="color:var(--ink); display:block;">${escapeHtml(getCoinTitle(ann))}</strong>
+                                          ${
+                                            claimed
+                                              ? "Moeda resgatada e salva no seu perfil!"
+                                              : "Disponível para resgate somente enquanto este comunicado estiver visível."
+                                          }${claimsCount ? ` (${claimsCount} ${claimsCount === 1 ? "resgate" : "resgates"})` : ""}
+                                        </div>
+                                      </div>
+                                      <button type="button" class="btn btn-participate btn-sm ${claimed ? "active" : ""}" data-claim-ann-coin="${escapeHtml(ann.id)}" ${claimed ? "disabled" : ""}>
+                                        ${claimed ? "✓ Moeda resgatada" : "Resgatar moeda"}
+                                      </button>
+                                    </div>
+                                  `
+                                  : ""
+                              }
+                              ${
+                                mod
+                                  ? `
+                                    <div class="announcement-mod-bar">
+                                      <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                                        <button type="button" class="btn btn-outline btn-sm" data-edit-ann="${escapeHtml(ann.id)}">Editar comunicado</button>
+                                        <button type="button" class="btn btn-ghost btn-sm" data-end-ann="${escapeHtml(ann.id)}">Encerrar agora</button>
+                                      </div>
+                                      <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                                        <button type="button" class="btn btn-outline btn-sm" data-new-ann>+ Novo comunicado</button>
+                                        <button type="button" class="btn btn-ghost btn-sm" data-open-ann-history>📜 Histórico (${totalHistory})</button>
+                                      </div>
+                                    </div>
+                                  `
+                                  : ""
+                              }
+                            </article>
+                          `;
+                        })
+                        .join("")}
+                    </section>
+                  `;
+                }
+                if (mod) {
+                  return `
+                    <section class="announcement-section">
+                      <div class="mod-announcement-empty">
+                        <span style="font-size:0.88rem; color:var(--ink-soft);">
+                          <strong>📢 Área de comunicados:</strong> nenhum aviso ativo no momento.
+                        </span>
+                        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                          <button type="button" class="btn btn-mod btn-sm" data-new-ann>+ Novo comunicado</button>
+                          <button type="button" class="btn btn-outline btn-sm" data-open-ann-history>📜 Histórico (${totalHistory})</button>
+                        </div>
+                      </div>
+                    </section>
+                  `;
+                }
+                return "";
+              })()
+            : ""
+        }
 
-        ${featuredHtml}
-        ${cardsHtml ? `<section class="books-grid">${cardsHtml}</section>` : ""}
+        ${mainContentHtml}
       `;
 
       const addHero = document.getElementById("btnAddBookHero");
@@ -3066,18 +5349,27 @@
       const addRecHero = document.getElementById("btnAddRecHero");
       if (addRecHero) addRecHero.addEventListener("click", () => openRecBookModal(null));
 
-      const searchInput = document.getElementById("searchInput");
-      searchInput.addEventListener("input", (e) => {
-        state.search = e.target.value;
-        renderCatalog();
-        const fresh = document.getElementById("searchInput");
-        fresh.focus();
-        fresh.setSelectionRange(fresh.value.length, fresh.value.length);
+      app.querySelectorAll("[data-new-ann]").forEach((btn) => {
+        btn.addEventListener("click", () => openAnnouncementModal(null));
       });
 
-      document.getElementById("sortSelect").addEventListener("change", (e) => {
-        state.sort = e.target.value;
-        renderCatalog();
+      app.querySelectorAll("[data-edit-ann]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = (state.data.announcements || []).find((a) => a.id === btn.dataset.editAnn);
+          if (found) openAnnouncementModal(found);
+        });
+      });
+
+      app.querySelectorAll("[data-end-ann]").forEach((btn) => {
+        btn.addEventListener("click", () => handleEndAnnouncement(btn.dataset.endAnn));
+      });
+
+      app.querySelectorAll("[data-open-ann-history]").forEach((btn) => {
+        btn.addEventListener("click", openAnnouncementHistoryModal);
+      });
+
+      app.querySelectorAll("[data-claim-ann-coin]").forEach((btn) => {
+        btn.addEventListener("click", () => handleClaimAnnouncementCoin(btn.dataset.claimAnnCoin));
       });
 
       app.querySelectorAll("[data-toggle-lock]").forEach((btn) => {
@@ -3091,6 +5383,20 @@
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           handleToggleFeatured(btn.dataset.toggleFeatured);
+        });
+      });
+
+      app.querySelectorAll("[data-toggle-read]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          handleToggleRead(btn.dataset.toggleRead);
+        });
+      });
+
+      app.querySelectorAll("[data-participate-book]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          handleToggleParticipation(btn.dataset.participateBook);
         });
       });
 
@@ -3161,7 +5467,7 @@
                             <div class="comment-header">
                               <button type="button" class="user-chip" data-open-profile="${escapeHtml(rep.user_id)}">
                                 <span class="avatar">${escapeHtml(getInitials(repAuthor.display_name))}</span>
-                                <span class="user-name">${escapeHtml(repAuthor.display_name)}</span>
+                                <span class="user-name">${escapeHtml(repAuthor.display_name)}</span>${renderInlinePrimaryCoin(rep.user_id)}
                               </button>
                               <span class="comment-date">${formatDate(rep.created_at)}</span>
                             </div>
@@ -3188,7 +5494,7 @@
                     <button type="button" class="user-chip" data-open-profile="${escapeHtml(c.user_id)}" title="Ver perfil e resenhas de ${escapeHtml(author.display_name)}">
                       <span class="avatar">${escapeHtml(getInitials(author.display_name))}</span>
                       <span>
-                        <span class="user-name">${escapeHtml(author.display_name)}</span>
+                        <span class="user-name">${escapeHtml(author.display_name)}</span>${renderInlinePrimaryCoin(c.user_id)}
                         ${isModerator(author) ? `<span class="mod-tag" style="margin-left:0.35rem">Mod</span>` : ""}
                       </span>
                     </button>
@@ -3231,8 +5537,12 @@
               ${
                 !isRecBook && mod
                   ? `
+                    <button type="button" class="btn btn-outline btn-sm" id="btnStartDateDetail">📅 Início da leitura</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnReadingStatusDetail">🏷️ Status da leitura</button>
                     <button type="button" class="btn btn-outline btn-sm" id="btnToggleLockDetail">${locked ? "🔓 Desbloquear" : "🔒 Bloquear"}</button>
                     <button type="button" class="btn btn-outline btn-sm" id="btnToggleFeaturedDetail">${book.is_featured ? "★ Remover destaque" : "★ Destacar"}</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnToggleReadDetail">${book.is_read ? "↩ Mover para Próximos" : "✓ Marcar como lido"}</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnCoinConfigDetail">🪙 Moeda</button>
                   `
                   : ""
               }
@@ -3244,7 +5554,7 @@
 
       app.innerHTML = `
         <div class="back-row">
-          <button type="button" class="btn btn-outline btn-sm" id="btnBackCatalog">← Voltar para ${isRecBook ? "Recomendações" : "o Clube"}</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnBackCatalog">← Voltar para ${isRecBook ? "Recomendações" : "o Clube 2027"}</button>
           ${modControlsHtml}
         </div>
 
@@ -3253,8 +5563,18 @@
             <span class="detail-cover-label">${escapeHtml(book.genre || "Literatura")}</span>
           </div>
           <div class="detail-info">
-            <div>
-              <span class="mod-tag">Publicado pela moderação</span>
+            <div class="detail-top-row">
+              <span class="mod-tag">${isRecBook ? "Recomendação da comunidade" : "Clube 2027"}</span>
+              ${
+                !isRecBook && (book.reading_start_date || (book.reading_status || "").trim())
+                  ? `
+                    <div class="detail-status-group">
+                      ${book.reading_start_date ? `<span class="detail-info-pill">Início: ${formatDateBR(book.reading_start_date)}</span>` : ""}
+                      ${(book.reading_status || "").trim() ? `<span class="detail-info-pill status">${escapeHtml(book.reading_status)}</span>` : ""}
+                    </div>
+                  `
+                  : ""
+              }
             </div>
             <h1>${escapeHtml(book.title)}</h1>
             <div class="detail-meta">
@@ -3283,6 +5603,33 @@
                 <div class="stat-value">${stats.commentsCount}</div>
               </div>
             </div>
+            ${
+              !isRecBook && book.is_featured
+                ? (() => {
+                    const participating = user && isUserParticipating(book.id, user.id);
+                    const pCount = getBookParticipantsCount(book.id);
+                    const monthLbl = getBookScheduleMonthLabel(book.id);
+                    return `
+                      <div class="participate-banner">
+                        <div class="participate-banner-info">
+                          <div style="width:36px; height:36px; flex-shrink:0;">${renderCoinVisual(book)}</div>
+                          <div class="participate-banner-text">
+                            <strong>${escapeHtml(getCoinTitle(book))}${monthLbl ? ` · ${escapeHtml(monthLbl)}` : ""}</strong>
+                            ${
+                              participating
+                                ? "Você está participando! A moeda aparecerá no seu perfil quando este livro for para Lidos."
+                                : "Clique em Participar enquanto este livro está em Destaque para garantir a moeda ao final da leitura."
+                            }${pCount ? ` (${pCount} ${pCount === 1 ? "participante" : "participantes"})` : ""}
+                          </div>
+                        </div>
+                        <button type="button" class="btn btn-participate btn-sm ${participating ? "active" : ""}" id="btnParticipateDetail">
+                          ${participating ? "✓ Participando" : "Participar"}
+                        </button>
+                      </div>
+                    `;
+                  })()
+                : ""
+            }
           </div>
         </section>
 
@@ -3362,11 +5709,26 @@
         render();
       });
 
+      const startDateBtn = document.getElementById("btnStartDateDetail");
+      if (startDateBtn) startDateBtn.addEventListener("click", () => openStartDateModal(book));
+
+      const statusDetailBtn = document.getElementById("btnReadingStatusDetail");
+      if (statusDetailBtn) statusDetailBtn.addEventListener("click", () => openReadingStatusModal(book));
+
       const lockDetailBtn = document.getElementById("btnToggleLockDetail");
       if (lockDetailBtn) lockDetailBtn.addEventListener("click", () => handleToggleLock(book.id));
 
       const featDetailBtn = document.getElementById("btnToggleFeaturedDetail");
       if (featDetailBtn) featDetailBtn.addEventListener("click", () => handleToggleFeatured(book.id));
+
+      const readDetailBtn = document.getElementById("btnToggleReadDetail");
+      if (readDetailBtn) readDetailBtn.addEventListener("click", () => handleToggleRead(book.id));
+
+      const coinConfigBtn = document.getElementById("btnCoinConfigDetail");
+      if (coinConfigBtn) coinConfigBtn.addEventListener("click", () => openCoinConfigModal(book));
+
+      const participateDetailBtn = document.getElementById("btnParticipateDetail");
+      if (participateDetailBtn) participateDetailBtn.addEventListener("click", () => handleToggleParticipation(book.id));
 
       const editBtn = document.getElementById("btnEditBook");
       if (editBtn) {
@@ -3618,7 +5980,7 @@
           <div class="profile-id">
             <div class="avatar lg">${escapeHtml(getInitials(profile.display_name))}</div>
             <div>
-              <h1>${escapeHtml(profile.display_name)} ${isModerator(profile) ? `<span class="mod-tag">Moderador</span>` : ""}</h1>
+              <h1 style="display:flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${escapeHtml(profile.display_name)}${renderInlinePrimaryCoin(profile.id, true)} ${isModerator(profile) ? `<span class="mod-tag">Moderador</span>` : ""}</h1>
               <p style="color:var(--ink-muted); margin-top:0.25rem; max-width:520px;">
                 ${profile.bio ? escapeHtml(profile.bio) : "Leitor(a) participante do Clube de Resenhas."}
               </p>
@@ -3645,6 +6007,51 @@
           </div>
         </section>
 
+        ${(() => {
+          const earnedCoins = getUserEarnedCoins(profile.id);
+          const featuredCoins = getUserFeaturedCoins(profile.id);
+          return `
+            <section class="profile-coins-card" id="btnOpenCoinsModal" role="button" tabindex="0" aria-label="Abrir todas as moedas conquistadas">
+              <div class="profile-coins-header">
+                <div class="profile-coins-title-wrap">
+                  <h2 class="profile-coins-title">Moedas conquistadas</h2>
+                  <span class="profile-coins-count">${earnedCoins.length} ${earnedCoins.length === 1 ? "moeda" : "moedas"}</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.55rem;">
+                  ${
+                    isOwnProfile && earnedCoins.length
+                      ? `<button type="button" class="btn btn-outline btn-sm" id="btnEditCoinsShowcase">Editar destaques</button>`
+                      : ""
+                  }
+                  <span class="profile-coins-cta">Ver todas →</span>
+                </div>
+              </div>
+              ${
+                featuredCoins.length
+                  ? `
+                    <div class="coins-showcase-row">
+                      ${featuredCoins
+                        .map(
+                          (cb, idx) => `
+                            <div class="coin-showcase-item ${idx === 0 ? "is-primary" : ""}" title="${escapeHtml(getCoinTooltipPlain(cb))}">
+                              ${renderCoinVisual(cb)}
+                              ${getCoinTooltipHtml(cb)}
+                            </div>
+                          `
+                        )
+                        .join("")}
+                    </div>
+                  `
+                  : `<p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">${
+                      isOwnProfile
+                        ? "Nenhuma moeda conquistada ainda. Clique em Participar no livro em destaque do Clube 2027!"
+                        : `${escapeHtml(profile.display_name)} ainda não conquistou moedas no clube.`
+                    }</p>`
+              }
+            </section>
+          `;
+        })()}
+
         <section style="margin-bottom:2rem;">
           <div class="section-header-row">
             <div>
@@ -3669,6 +6076,25 @@
 
       const editProfBtn = document.getElementById("btnEditProfile");
       if (editProfBtn) editProfBtn.addEventListener("click", openEditProfileModal);
+
+      const coinsCardBtn = document.getElementById("btnOpenCoinsModal");
+      if (coinsCardBtn) {
+        coinsCardBtn.addEventListener("click", () => openCoinsModal(profile.id, false));
+        coinsCardBtn.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openCoinsModal(profile.id, false);
+          }
+        });
+      }
+
+      const editCoinsBtn = document.getElementById("btnEditCoinsShowcase");
+      if (editCoinsBtn) {
+        editCoinsBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openCoinsModal(profile.id, true);
+        });
+      }
 
       const addUbBtn = document.getElementById("btnAddUserBook");
       if (addUbBtn) addUbBtn.addEventListener("click", () => openUserBookModal(null));
@@ -3767,8 +6193,15 @@
     document.getElementById("closeProfileModal").addEventListener("click", () => closeModal("profileModal"));
     document.getElementById("closeUserBookModal").addEventListener("click", () => closeModal("userBookModal"));
     document.getElementById("closeRecBookModal").addEventListener("click", () => closeModal("recBookModal"));
+    document.getElementById("closeStartDateModal").addEventListener("click", () => closeModal("startDateModal"));
+    document.getElementById("closeReadingStatusModal").addEventListener("click", () => closeModal("readingStatusModal"));
+    document.getElementById("closeScheduleModal").addEventListener("click", () => closeModal("scheduleModal"));
+    document.getElementById("closeCoinConfigModal").addEventListener("click", () => closeModal("coinConfigModal"));
+    document.getElementById("closeCoinsModal").addEventListener("click", () => closeModal("coinsModal"));
+    document.getElementById("closeAnnouncementModal").addEventListener("click", () => closeModal("announcementModal"));
+    document.getElementById("closeAnnouncementHistoryModal").addEventListener("click", () => closeModal("announcementHistoryModal"));
 
-    ["loginModal", "bookModal", "profileModal", "userBookModal", "recBookModal"].forEach((id) => {
+    ["loginModal", "bookModal", "profileModal", "userBookModal", "recBookModal", "startDateModal", "readingStatusModal", "scheduleModal", "coinConfigModal", "coinsModal", "announcementModal", "announcementHistoryModal"].forEach((id) => {
       document.getElementById(id).addEventListener("click", (e) => {
         if (e.target.id === id) closeModal(id);
       });
@@ -3782,6 +6215,67 @@
     document.getElementById("profileForm").addEventListener("submit", handleSaveProfile);
     document.getElementById("userBookForm").addEventListener("submit", handleSaveUserBook);
     document.getElementById("recBookForm").addEventListener("submit", handleSaveRecBook);
+
+    document.getElementById("btnUseTodayDate").addEventListener("click", () => {
+      const bookId = document.getElementById("startDateBookId").value;
+      const today = getTodayISO();
+      document.getElementById("startDateInput").value = today;
+      saveBookStartDate(bookId, today);
+    });
+
+    document.getElementById("btnClearStartDate").addEventListener("click", () => {
+      const bookId = document.getElementById("startDateBookId").value;
+      saveBookStartDate(bookId, null);
+    });
+
+    document.getElementById("startDateForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const bookId = document.getElementById("startDateBookId").value;
+      const val = document.getElementById("startDateInput").value || null;
+      saveBookStartDate(bookId, val);
+    });
+
+    document.getElementById("btnClearReadingStatus").addEventListener("click", () => {
+      const bookId = document.getElementById("readingStatusBookId").value;
+      saveBookReadingStatus(bookId, "");
+    });
+
+    document.getElementById("readingStatusForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const bookId = document.getElementById("readingStatusBookId").value;
+      const val = document.getElementById("readingStatusInput").value;
+      saveBookReadingStatus(bookId, val);
+    });
+
+    document.getElementById("scheduleForm").addEventListener("submit", handleSaveSchedule);
+    document.getElementById("coinConfigForm").addEventListener("submit", handleSaveCoinConfig);
+    document.getElementById("coinConfigImageUrl").addEventListener("input", updateCoinConfigPreview);
+    document.getElementById("coinConfigName").addEventListener("input", updateCoinConfigPreview);
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      if (state.view === "catalog") renderCatalog();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      if (state.view === "catalog") renderCatalog();
+    });
+
+    document.getElementById("announcementForm").addEventListener("submit", handleSaveAnnouncement);
+    document.getElementById("announcementHasCoin").addEventListener("change", (e) => {
+      document.getElementById("announcementCoinFields").style.display = e.target.checked ? "block" : "none";
+      updateAnnouncementCoinPreview();
+    });
+    document.getElementById("announcementCoinImage").addEventListener("input", updateAnnouncementCoinPreview);
+    document.getElementById("announcementCoinName").addEventListener("input", updateAnnouncementCoinPreview);
+    document.querySelectorAll("[data-ann-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const hours = Number(btn.dataset.annPreset) || 24;
+        const target = new Date(Date.now() + hours * 60 * 60 * 1000);
+        document.getElementById("announcementExpiresInput").value = toLocalDatetimeInputValue(target);
+      });
+    });
 
     /* ================= INICIALIZAÇÃO ================= */
     async function boot() {
