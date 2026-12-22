@@ -1669,7 +1669,6 @@
       justify-content: center;
       width: 22px;
       height: 22px;
-      border-radius: 999px;
       vertical-align: middle;
       margin-left: 0.32rem;
       position: relative;
@@ -1687,7 +1686,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      border-radius: 999px;
+      border-radius: 0;
     }
 
     .coin-svg {
@@ -1761,9 +1760,9 @@
 
     .coin-showcase-item {
       position: relative;
-      width: 48px;
-      height: 48px;
-      border-radius: 999px;
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
       background: var(--surface-alt);
       border: 1.5px solid var(--border-strong);
       padding: 4px;
@@ -1827,13 +1826,58 @@
       border-bottom: 1px solid var(--border);
     }
 
+    .collectibles-modal-scroll {
+      max-height: 60vh;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+
+    .collectible-section {
+      margin-bottom: 1.25rem;
+    }
+
+    .collectible-section:last-child {
+      margin-bottom: 0.2rem;
+    }
+
+    .collectible-section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .collectible-section-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .collectible-section-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.08rem 0.45rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .collectible-section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border-strong);
+    }
+
     .coins-modal-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
       gap: 0.85rem;
-      max-height: 58vh;
-      overflow-y: auto;
-      padding: 0.2rem 0.1rem;
+      padding: 0.15rem 0.05rem;
     }
 
     .coin-collection-card {
@@ -2235,11 +2279,11 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label for="bookCoinName">Nome da moeda (opcional)</label>
-            <input class="input" type="text" id="bookCoinName" placeholder="Ex.: Moeda do Sertão" />
+            <label for="bookCoinName">Nome do colecionável (opcional)</label>
+            <input class="input" type="text" id="bookCoinName" placeholder="Ex.: Moeda do Sertão / Selo 2027" />
           </div>
           <div class="form-group">
-            <label for="bookCoinImageUrl">Imagem da moeda (.png no GitHub)</label>
+            <label for="bookCoinImageUrl">Imagem do colecionável (.png no GitHub)</label>
             <input class="input" type="text" id="bookCoinImageUrl" placeholder="moedas/livro.png" />
           </div>
         </div>
@@ -2530,7 +2574,7 @@
   <div class="modal-backdrop" id="coinConfigModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="coinConfigModalTitle">
       <div class="modal-header">
-        <h2 id="coinConfigModalTitle">Moeda do livro</h2>
+        <h2 id="coinConfigModalTitle">Colecionável do livro</h2>
         <button type="button" class="btn btn-ghost btn-sm" id="closeCoinConfigModal">Fechar</button>
       </div>
       <form id="coinConfigForm">
@@ -2539,22 +2583,22 @@
           <div class="coin-preview-thumb" id="coinConfigPreview"></div>
           <div style="font-size:0.84rem; color:var(--ink-soft); line-height:1.4;">
             <strong id="coinConfigBookTitle" style="color:var(--ink); display:block;"></strong>
-            A moeda será entregue automaticamente a quem clicou em <strong>Participar</strong> quando este livro for marcado como <strong>Lido</strong>.
+            O colecionável será entregue automaticamente a quem clicou em <strong>Participar</strong> quando este livro for marcado como <strong>Lido</strong>.
           </div>
         </div>
         <div class="form-group">
-          <label for="coinConfigName">Nome da moeda</label>
-          <input class="input" type="text" id="coinConfigName" placeholder="Ex.: Moeda do Sertão" />
+          <label for="coinConfigName">Nome do colecionável</label>
+          <input class="input" type="text" id="coinConfigName" placeholder="Ex.: Moeda do Sertão / Selo Paradice" />
         </div>
         <div class="form-group">
           <label for="coinConfigImageUrl">Caminho ou URL da imagem (.png)</label>
           <input class="input" type="text" id="coinConfigImageUrl" placeholder="moedas/auto-da-compadecida.png" />
           <div style="font-size:0.78rem; color:var(--ink-muted); margin-top:0.35rem;">
-            Apenas arquivos <code>.png</code>. Você pode subir na pasta <code>moedas/</code> do GitHub e digitar <code>moedas/arquivo.png</code>.
+            Apenas arquivos <code>.png</code> (sem fundo para manter o formato original). A 1ª palavra do nome define a seção automática (ex.: <strong>Moeda</strong>, <strong>Selo</strong>, <strong>Medalha</strong>, <strong>Adesivo</strong>).
           </div>
         </div>
         <div style="display:flex; gap:0.5rem; justify-content:flex-end;">
-          <button type="submit" class="btn btn-mod">Salvar moeda</button>
+          <button type="submit" class="btn btn-mod">Salvar colecionável</button>
         </div>
       </form>
     </div>
@@ -2564,7 +2608,7 @@
   <div class="modal-backdrop" id="coinsModal">
     <div class="modal" style="max-width:640px;" role="dialog" aria-modal="true" aria-labelledby="coinsModalTitle">
       <div class="modal-header">
-        <h2 id="coinsModalTitle">Moedas conquistadas</h2>
+        <h2 id="coinsModalTitle">Colecionáveis</h2>
         <button type="button" class="btn btn-ghost btn-sm" id="closeCoinsModal">Fechar</button>
       </div>
       <div id="coinsModalContent"></div>
@@ -2602,24 +2646,24 @@
         <div class="checkbox-row" style="margin-bottom:0.85rem;">
           <label class="checkbox-label">
             <input type="checkbox" id="announcementHasCoin" />
-            <span>Adicionar moeda resgatável neste comunicado (só pode ser resgatada enquanto estiver visível)</span>
+            <span>Adicionar colecionável resgatável neste comunicado (só pode ser resgatado enquanto estiver visível)</span>
           </label>
         </div>
         <div id="announcementCoinFields" style="display:none;">
           <div class="coin-preview-box">
             <div class="coin-preview-thumb" id="announcementCoinPreview"></div>
             <div style="font-size:0.82rem; color:var(--ink-soft); line-height:1.4;">
-              <strong style="color:var(--ink); display:block;">Moeda do comunicado</strong>
-              Quem resgatar enquanto o comunicado estiver no ar mantém a moeda permanentemente no perfil.
+              <strong style="color:var(--ink); display:block;">Colecionável do comunicado</strong>
+              Quem resgatar enquanto o comunicado estiver no ar mantém o colecionável permanentemente no perfil.
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label for="announcementCoinName">Nome da moeda</label>
-              <input class="input" type="text" id="announcementCoinName" placeholder="Ex.: Moeda de Abertura 2027" />
+              <label for="announcementCoinName">Nome do colecionável</label>
+              <input class="input" type="text" id="announcementCoinName" placeholder="Ex.: Selo de Abertura 2027" />
             </div>
             <div class="form-group">
-              <label for="announcementCoinImage">Imagem da moeda (.png)</label>
+              <label for="announcementCoinImage">Imagem do colecionável (.png)</label>
               <input class="input" type="text" id="announcementCoinImage" placeholder="moedas/abertura.png" />
             </div>
           </div>
@@ -2953,8 +2997,34 @@
       </svg>`;
     }
 
+    const KNOWN_COLLECTIBLE_PLURALS = {
+      moeda: "Moedas",
+      selo: "Selos",
+      medalha: "Medalhas",
+      adesivo: "Adesivos",
+      trofeu: "Troféus",
+      "troféu": "Troféus",
+      botton: "Bottons",
+      pin: "Pins",
+      insignia: "Insígnias",
+      "insígnia": "Insígnias",
+      carta: "Cartas",
+      chapeu: "Chapéus",
+      "chapéu": "Chapéus"
+    };
+
+    function getCollectibleCategory(item) {
+      const name = String(getCoinTitle(item) || "").trim();
+      if (!name) return "Outros";
+      const firstWord = name.split(/\s+/)[0].replace(/[:\-–—.,!?;()\[\]]+$/g, "").trim();
+      if (!firstWord) return "Outros";
+      const key = firstWord.toLowerCase();
+      if (KNOWN_COLLECTIBLE_PLURALS[key]) return KNOWN_COLLECTIBLE_PLURALS[key];
+      return firstWord.charAt(0).toUpperCase() + firstWord.slice(1);
+    }
+
     function getCoinTitle(book) {
-      if (!book) return "Moeda do Clube";
+      if (!book) return "Colecionável do Clube";
       const custom = (book.coin_name || "").trim();
       return custom || `Moeda — ${book.title}`;
     }
@@ -3386,7 +3456,7 @@
 
       if (!payload.title || !payload.author || !payload.synopsis) return;
       if (!isValidCoinPng(payload.coin_image_url)) {
-        showToast("A imagem da moeda precisa ser um arquivo .png (ex.: moedas/livro.png).");
+        showToast("A imagem do colecionável precisa ser um arquivo .png (ex.: moedas/item.png).");
         return;
       }
 
@@ -3750,7 +3820,7 @@
       showToast(
         participating
           ? "Participação removida desta leitura."
-          : "Participação confirmada! Você receberá a moeda quando o livro for marcado como Lido."
+          : "Participação confirmada! Você receberá o colecionável quando o livro for marcado como Lido."
       );
       render();
     }
@@ -3782,7 +3852,7 @@
       const coinImageUrl = document.getElementById("coinConfigImageUrl").value.trim();
 
       if (!isValidCoinPng(coinImageUrl)) {
-        showToast("A imagem da moeda precisa ser um arquivo .png (ex.: moedas/livro.png).");
+        showToast("A imagem do colecionável precisa ser um arquivo .png (ex.: moedas/item.png).");
         return;
       }
 
@@ -3792,7 +3862,7 @@
           .update({ coin_name: coinName, coin_image_url: coinImageUrl })
           .eq("id", bookId);
         if (error) {
-          showToast("Erro ao salvar moeda: " + error.message);
+          showToast("Erro ao salvar colecionável: " + error.message);
           return;
         }
         await fetchSupabaseData();
@@ -3806,7 +3876,7 @@
       }
 
       closeModal("coinConfigModal");
-      showToast("Moeda do livro atualizada!");
+      showToast("Colecionável do livro atualizado!");
       render();
     }
 
@@ -3833,7 +3903,7 @@
           .update({ featured_coin_ids: cleanIds })
           .eq("id", currentUser.id);
         if (error) {
-          showToast("Erro ao salvar moedas em destaque: " + error.message);
+          showToast("Erro ao salvar colecionáveis em destaque: " + error.message);
           return;
         }
         await fetchSupabaseData();
@@ -3844,7 +3914,7 @@
       }
 
       state.coinsEditMode = false;
-      showToast("Destaques de moedas atualizados no seu perfil!");
+      showToast("Destaques de colecionáveis atualizados no seu perfil!");
       renderCoinsModal();
       render();
     }
@@ -3859,13 +3929,13 @@
       const isOwn = Boolean(currentUser && currentUser.id === profile.id);
       const earned = getUserEarnedCoins(profile.id);
 
-      titleEl.textContent = `Moedas de ${profile.display_name}`;
+      titleEl.textContent = `Colecionáveis de ${profile.display_name}`;
 
       if (!earned.length) {
         container.innerHTML = `<div class="empty-state">${
           isOwn
-            ? "Você ainda não conquistou nenhuma moeda. Clique em <strong>Participar</strong> no livro em destaque do Clube 2027!"
-            : `${escapeHtml(profile.display_name)} ainda não conquistou moedas no clube.`
+            ? "Você ainda não conquistou nenhum colecionável. Clique em <strong>Participar</strong> no livro em destaque do Clube 2027 ou resgate nos comunicados!"
+            : `${escapeHtml(profile.display_name)} ainda não conquistou colecionáveis no clube.`
         }</div>`;
         return;
       }
@@ -3875,7 +3945,7 @@
           ? `
             <div class="coins-modal-toolbar">
               <div style="font-size:0.84rem; color:var(--ink-soft);">
-                Clique nas moedas na ordem desejada (<strong>${state.coinsDraftIds.length}/10</strong>). A <strong>1ª moeda</strong> aparece ao lado do seu nome.
+                Clique nos itens na ordem desejada (<strong>${state.coinsDraftIds.length}/10</strong>). O <strong>1º item</strong> aparece ao lado do seu nome.
               </div>
               <div style="display:flex; gap:0.45rem;">
                 <button type="button" class="btn btn-outline btn-sm" id="btnCancelEditCoins">Cancelar</button>
@@ -3886,7 +3956,7 @@
           : `
             <div class="coins-modal-toolbar">
               <div style="font-size:0.84rem; color:var(--ink-soft);">
-                Total: <strong>${earned.length} ${earned.length === 1 ? "moeda" : "moedas"}</strong> conquistadas.
+                Total: <strong>${earned.length} ${earned.length === 1 ? "colecionável" : "colecionáveis"}</strong> conquistados.
               </div>
               <button type="button" class="btn btn-outline btn-sm" id="btnStartEditCoins">Escolher destaques (até 10)</button>
             </div>
@@ -3894,40 +3964,73 @@
         : `
           <div class="coins-modal-toolbar">
             <div style="font-size:0.84rem; color:var(--ink-soft);">
-              Total: <strong>${earned.length} ${earned.length === 1 ? "moeda" : "moedas"}</strong> conquistadas no Clube 2027.
+              Total: <strong>${earned.length} ${earned.length === 1 ? "colecionável" : "colecionáveis"}</strong> conquistados no Clube 2027.
             </div>
           </div>
         `;
 
-      const cardsHtml = earned
-        .map((coin) => {
-          const monthLabel = coin.monthLabel || "";
-          const draftIdx = state.coinsEditMode ? state.coinsDraftIds.indexOf(coin.coinKey) : -1;
-          const isSelected = draftIdx !== -1;
-          const subLabel = coin.kind === "announcement" ? `Comunicado: ${coin.title}` : coin.title;
+      const groupsMap = new Map();
+      for (const coin of earned) {
+        const category = getCollectibleCategory(coin);
+        if (!groupsMap.has(category)) groupsMap.set(category, []);
+        groupsMap.get(category).push(coin);
+      }
+
+      const preferredOrder = ["Moedas", "Selos", "Medalhas", "Adesivos"];
+      const sortedCategories = Array.from(groupsMap.keys()).sort((a, b) => {
+        const ia = preferredOrder.indexOf(a);
+        const ib = preferredOrder.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a.localeCompare(b, "pt-BR");
+      });
+
+      const sectionsHtml = sortedCategories
+        .map((category) => {
+          const items = groupsMap.get(category);
+          const cardsHtml = items
+            .map((coin) => {
+              const monthLabel = coin.monthLabel || "";
+              const draftIdx = state.coinsEditMode ? state.coinsDraftIds.indexOf(coin.coinKey) : -1;
+              const isSelected = draftIdx !== -1;
+              const subLabel = coin.kind === "announcement" ? `Comunicado: ${coin.title}` : coin.title;
+              return `
+                <div class="coin-collection-card ${state.coinsEditMode ? "selectable" : ""} ${isSelected ? "selected" : ""}" ${
+                  state.coinsEditMode ? `data-toggle-draft-coin="${escapeHtml(coin.coinKey)}"` : ""
+                } title="${escapeHtml(getCoinTooltipPlain(coin))}">
+                  ${
+                    state.coinsEditMode && isSelected
+                      ? `<span class="coin-order-badge ${draftIdx === 0 ? "primary" : ""}">${draftIdx === 0 ? "1º · Nome" : `${draftIdx + 1}º`}</span>`
+                      : ""
+                  }
+                  <div class="coin-collection-art">${renderCoinVisual(coin)}</div>
+                  <div class="coin-collection-name">${escapeHtml(getCoinTitle(coin))}</div>
+                  ${
+                    state.coinsEditMode || coin.kind === "announcement"
+                      ? `<span style="font-size:0.78rem; color:var(--ink-soft);">${escapeHtml(subLabel)}</span>`
+                      : `<button type="button" class="coin-collection-book" data-coin-go-book="${escapeHtml(coin.id)}">${escapeHtml(coin.title)}</button>`
+                  }
+                  ${monthLabel ? `<span class="coin-collection-month">${escapeHtml(monthLabel)}</span>` : ""}
+                </div>
+              `;
+            })
+            .join("");
+
           return `
-            <div class="coin-collection-card ${state.coinsEditMode ? "selectable" : ""} ${isSelected ? "selected" : ""}" ${
-              state.coinsEditMode ? `data-toggle-draft-coin="${escapeHtml(coin.coinKey)}"` : ""
-            } title="${escapeHtml(getCoinTooltipPlain(coin))}">
-              ${
-                state.coinsEditMode && isSelected
-                  ? `<span class="coin-order-badge ${draftIdx === 0 ? "primary" : ""}">${draftIdx === 0 ? "1ª · Nome" : `${draftIdx + 1}ª`}</span>`
-                  : ""
-              }
-              <div class="coin-collection-art">${renderCoinVisual(coin)}</div>
-              <div class="coin-collection-name">${escapeHtml(getCoinTitle(coin))}</div>
-              ${
-                state.coinsEditMode || coin.kind === "announcement"
-                  ? `<span style="font-size:0.78rem; color:var(--ink-soft);">${escapeHtml(subLabel)}</span>`
-                  : `<button type="button" class="coin-collection-book" data-coin-go-book="${escapeHtml(coin.id)}">${escapeHtml(coin.title)}</button>`
-              }
-              ${monthLabel ? `<span class="coin-collection-month">${escapeHtml(monthLabel)}</span>` : ""}
+            <div class="collectible-section">
+              <div class="collectible-section-header">
+                <h3 class="collectible-section-title">${escapeHtml(category)}</h3>
+                <span class="collectible-section-count">${items.length}</span>
+                <span class="collectible-section-line"></span>
+              </div>
+              <div class="coins-modal-grid">${cardsHtml}</div>
             </div>
           `;
         })
         .join("");
 
-      container.innerHTML = `${toolbarHtml}<div class="coins-modal-grid">${cardsHtml}</div>`;
+      container.innerHTML = `${toolbarHtml}<div class="collectibles-modal-scroll">${sectionsHtml}</div>`;
 
       const startEdit = document.getElementById("btnStartEditCoins");
       if (startEdit) {
@@ -3959,7 +4062,7 @@
             state.coinsDraftIds.splice(idx, 1);
           } else {
             if (state.coinsDraftIds.length >= 10) {
-              showToast("Você pode destacar no máximo 10 moedas no perfil.");
+              showToast("Você pode destacar no máximo 10 colecionáveis no perfil.");
               return;
             }
             state.coinsDraftIds.push(id);
@@ -4035,7 +4138,7 @@
         return;
       }
       if (hasCoin && !isValidCoinPng(coinImage)) {
-        showToast("A imagem da moeda precisa ser um arquivo .png (ex.: moedas/evento.png).");
+        showToast("A imagem do colecionável precisa ser um arquivo .png (ex.: moedas/evento.png).");
         return;
       }
 
@@ -4130,18 +4233,18 @@
     async function handleClaimAnnouncementCoin(annId) {
       const user = getCurrentUser();
       if (!user) {
-        showToast("Entre na sua conta para resgatar esta moeda.");
+        showToast("Entre na sua conta para resgatar este colecionável.");
         openModal("loginModal");
         return;
       }
       const ann = (state.data.announcements || []).find((a) => a.id === annId);
       if (!ann || !ann.has_coin || !isAnnouncementActive(ann)) {
-        showToast("O prazo para resgatar a moeda deste comunicado já encerrou.");
+        showToast("O prazo para resgatar o colecionável deste comunicado já encerrou.");
         render();
         return;
       }
       if (hasUserClaimedAnnouncement(annId, user.id)) {
-        showToast("Você já resgatou esta moeda!");
+        showToast("Você já resgatou este colecionável!");
         return;
       }
 
@@ -4150,7 +4253,7 @@
           .from("announcement_claims")
           .insert([{ announcement_id: annId, user_id: user.id }]);
         if (error) {
-          showToast("Não foi possível resgatar a moeda: " + error.message);
+          showToast("Não foi possível resgatar o colecionável: " + error.message);
           return;
         }
         await fetchSupabaseData();
@@ -4164,7 +4267,7 @@
         saveDemoState();
       }
 
-      showToast("Moeda resgatada! Ela já está disponível no seu perfil.");
+      showToast("Colecionável resgatado! Ele já está disponível no seu perfil.");
       render();
     }
 
@@ -5285,13 +5388,13 @@
                                           <strong style="color:var(--ink); display:block;">${escapeHtml(getCoinTitle(ann))}</strong>
                                           ${
                                             claimed
-                                              ? "Moeda resgatada e salva no seu perfil!"
+                                              ? "Colecionável resgatado e salvo no seu perfil!"
                                               : "Disponível para resgate somente enquanto este comunicado estiver visível."
                                           }${claimsCount ? ` (${claimsCount} ${claimsCount === 1 ? "resgate" : "resgates"})` : ""}
                                         </div>
                                       </div>
                                       <button type="button" class="btn btn-participate btn-sm ${claimed ? "active" : ""}" data-claim-ann-coin="${escapeHtml(ann.id)}" ${claimed ? "disabled" : ""}>
-                                        ${claimed ? "✓ Moeda resgatada" : "Resgatar moeda"}
+                                        ${claimed ? "✓ Resgatado" : "Resgatar colecionável"}
                                       </button>
                                     </div>
                                   `
@@ -5542,7 +5645,7 @@
                     <button type="button" class="btn btn-outline btn-sm" id="btnToggleLockDetail">${locked ? "🔓 Desbloquear" : "🔒 Bloquear"}</button>
                     <button type="button" class="btn btn-outline btn-sm" id="btnToggleFeaturedDetail">${book.is_featured ? "★ Remover destaque" : "★ Destacar"}</button>
                     <button type="button" class="btn btn-outline btn-sm" id="btnToggleReadDetail">${book.is_read ? "↩ Mover para Próximos" : "✓ Marcar como lido"}</button>
-                    <button type="button" class="btn btn-outline btn-sm" id="btnCoinConfigDetail">🪙 Moeda</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnCoinConfigDetail">🪙 Colecionável</button>
                   `
                   : ""
               }
@@ -5617,8 +5720,8 @@
                             <strong>${escapeHtml(getCoinTitle(book))}${monthLbl ? ` · ${escapeHtml(monthLbl)}` : ""}</strong>
                             ${
                               participating
-                                ? "Você está participando! A moeda aparecerá no seu perfil quando este livro for para Lidos."
-                                : "Clique em Participar enquanto este livro está em Destaque para garantir a moeda ao final da leitura."
+                                ? "Você está participando! O colecionável aparecerá no seu perfil quando este livro for para Lidos."
+                                : "Clique em Participar enquanto este livro está em Destaque para garantir o colecionável ao final da leitura."
                             }${pCount ? ` (${pCount} ${pCount === 1 ? "participante" : "participantes"})` : ""}
                           </div>
                         </div>
@@ -6011,11 +6114,11 @@
           const earnedCoins = getUserEarnedCoins(profile.id);
           const featuredCoins = getUserFeaturedCoins(profile.id);
           return `
-            <section class="profile-coins-card" id="btnOpenCoinsModal" role="button" tabindex="0" aria-label="Abrir todas as moedas conquistadas">
+            <section class="profile-coins-card" id="btnOpenCoinsModal" role="button" tabindex="0" aria-label="Abrir todos os colecionáveis">
               <div class="profile-coins-header">
                 <div class="profile-coins-title-wrap">
-                  <h2 class="profile-coins-title">Moedas conquistadas</h2>
-                  <span class="profile-coins-count">${earnedCoins.length} ${earnedCoins.length === 1 ? "moeda" : "moedas"}</span>
+                  <h2 class="profile-coins-title">Colecionáveis</h2>
+                  <span class="profile-coins-count">${earnedCoins.length} ${earnedCoins.length === 1 ? "item" : "itens"}</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:0.55rem;">
                   ${
@@ -6023,7 +6126,7 @@
                       ? `<button type="button" class="btn btn-outline btn-sm" id="btnEditCoinsShowcase">Editar destaques</button>`
                       : ""
                   }
-                  <span class="profile-coins-cta">Ver todas →</span>
+                  <span class="profile-coins-cta">Ver todos →</span>
                 </div>
               </div>
               ${
@@ -6044,8 +6147,8 @@
                   `
                   : `<p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">${
                       isOwnProfile
-                        ? "Nenhuma moeda conquistada ainda. Clique em Participar no livro em destaque do Clube 2027!"
-                        : `${escapeHtml(profile.display_name)} ainda não conquistou moedas no clube.`
+                        ? "Nenhum colecionável conquistado ainda. Clique em Participar no livro em destaque do Clube 2027!"
+                        : `${escapeHtml(profile.display_name)} ainda não conquistou colecionáveis no clube.`
                     }</p>`
               }
             </section>
