@@ -2151,6 +2151,232 @@
       color: var(--accent);
     }
 
+    /* ================= MISSÕES E OBJETIVOS (BARRA LATERAL) ================= */
+    .missions-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 17, 14, 0.45);
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .missions-drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .missions-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(460px, 100vw);
+      background: var(--bg);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: -12px 0 36px rgba(20, 17, 14, 0.2);
+      z-index: 96;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.24s ease;
+    }
+
+    .missions-drawer.open {
+      transform: translateX(0);
+    }
+
+    .missions-drawer-header {
+      padding: 1.05rem 1.25rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .missions-drawer-header h2 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .missions-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.1rem 1.2rem 2rem;
+    }
+
+    .missions-section-block {
+      margin-bottom: 1.5rem;
+    }
+
+    .missions-section-head {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .missions-section-head h3 {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .missions-section-head .line {
+      flex: 1;
+      height: 1px;
+      background: var(--border-strong);
+    }
+
+    .mission-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 0.95rem;
+      margin-bottom: 0.65rem;
+      box-shadow: 0 1px 3px rgba(20, 17, 14, 0.04);
+    }
+
+    .mission-card.claimable {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, #fffdf9 0%, #fbf2ea 100%);
+    }
+
+    .mission-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .mission-title {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .mission-level-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--mod);
+      background: rgba(31, 78, 67, 0.11);
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .mission-desc {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.5rem;
+      line-height: 1.35;
+    }
+
+    .mission-progress-track {
+      width: 100%;
+      height: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mission-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .mission-progress-fill.done {
+      background: var(--mod);
+    }
+
+    .mission-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.48rem;
+      flex-wrap: wrap;
+    }
+
+    .mission-progress-text {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .mission-reward-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .mission-reward-art {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mission-manager-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-height: 44vh;
+      overflow-y: auto;
+      padding-right: 0.15rem;
+    }
+
+    .mission-manager-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.68rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-missions-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .missions-badge-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
   </style>
 </head>
 <body>
@@ -2270,7 +2496,7 @@
           </div>
           <div class="form-group">
             <label for="bookGenre">Gênero</label>
-            <input class="input" type="text" id="bookGenre" required placeholder="Ex.: Ficção, Fantasia, Clássico" />
+            <select class="select" id="bookGenre" required></select>
           </div>
         </div>
         <div class="form-group">
@@ -2329,7 +2555,7 @@
         <div class="form-row">
           <div class="form-group">
             <label for="profileFavoriteGenre">Gênero favorito (opcional)</label>
-            <input class="input" type="text" id="profileFavoriteGenre" maxlength="50" placeholder="Ex.: Ficção Científica, Romance" />
+            <select class="select" id="profileFavoriteGenre"></select>
           </div>
           <div class="form-group">
             <label for="profileReadingGoal">Meta de livros no ano (opcional)</label>
@@ -2382,7 +2608,7 @@
           </div>
           <div class="form-group">
             <label for="userBookGenre">Gênero (opcional)</label>
-            <input class="input" type="text" id="userBookGenre" placeholder="Ex.: Clássico, Fantasia" />
+            <select class="select" id="userBookGenre"></select>
           </div>
         </div>
         <div class="form-row">
@@ -2451,7 +2677,7 @@
           </div>
           <div class="form-group">
             <label for="recBookGenre">Gênero (opcional)</label>
-            <input class="input" type="text" id="recBookGenre" placeholder="Ex.: Fantasia, Romance" />
+            <select class="select" id="recBookGenre"></select>
           </div>
         </div>
         <div class="form-row">
@@ -2686,6 +2912,85 @@
     </div>
   </div>
 
+  <!-- Barra lateral: Missões e Progresso -->
+  <div class="missions-drawer-backdrop" id="missionsDrawerBackdrop"></div>
+  <aside class="missions-drawer" id="missionsDrawer" role="dialog" aria-modal="true" aria-labelledby="missionsDrawerTitle">
+    <div class="missions-drawer-header">
+      <div>
+        <h2 id="missionsDrawerTitle">Missões</h2>
+        <div id="missionsDrawerSub" style="font-size:0.78rem; color:var(--ink-muted);">Progresso baseado nas leituras do perfil e do Clube 2027</div>
+      </div>
+      <div style="display:flex; gap:0.4rem; align-items:center;">
+        <button type="button" class="btn btn-outline btn-sm" id="btnOpenMissionsManagerFromDrawer" style="display:none;">⚙ Gerenciar</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeMissionsDrawer">Fechar</button>
+      </div>
+    </div>
+    <div class="missions-drawer-body" id="missionsDrawerBody"></div>
+  </aside>
+
+  <!-- Modal: Gerenciar Missões (Apenas Moderador) -->
+  <div class="modal-backdrop" id="missionsManagerModal">
+    <div class="modal" style="max-width:660px;" role="dialog" aria-modal="true" aria-labelledby="missionsManagerTitle">
+      <div class="modal-header">
+        <h2 id="missionsManagerTitle">Gerenciar missões</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeMissionsManagerModal">Fechar</button>
+      </div>
+      <div style="margin-bottom:1rem;">
+        <form id="missionForm" style="background:var(--surface-alt); border:1px solid var(--border); border-radius:var(--radius-sm); padding:0.9rem;">
+          <input type="hidden" id="missionEditKey" />
+          <input type="hidden" id="missionEditIsDb" />
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.65rem;">
+            <strong id="missionFormTitle" style="font-family:var(--font-serif); font-size:0.98rem;">Nova missão única / personalizada</strong>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnResetMissionForm" style="display:none;">Cancelar edição</button>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="missionTitleInput">Nome da missão</label>
+              <input class="input" type="text" id="missionTitleInput" required placeholder="Ex.: Maratona de Inverno" />
+            </div>
+            <div class="form-group">
+              <label for="missionMetricSelect">Tipo de progresso</label>
+              <select class="select" id="missionMetricSelect">
+                <option value="livros_total">Total de livros lidos</option>
+                <option value="paginas">Total de páginas lidas</option>
+                <option value="genero">Livros de um gênero</option>
+                <option value="clube">Participações no Clube 2027</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="missionDescInput">Descrição</label>
+            <input class="input" type="text" id="missionDescInput" placeholder="Ex.: Leia 3 livros durante o inverno" />
+          </div>
+          <div class="form-row">
+            <div class="form-group" id="missionGenreGroup" style="display:none;">
+              <label for="missionGenreSelect">Gênero</label>
+              <select class="select" id="missionGenreSelect"></select>
+            </div>
+            <div class="form-group">
+              <label for="missionTargetInput">Meta (número)</label>
+              <input class="input" type="number" id="missionTargetInput" min="1" required placeholder="Ex.: 3" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="missionCollectibleName">Nome do colecionável</label>
+              <input class="input" type="text" id="missionCollectibleName" required placeholder="Ex.: Medalha Maratona" />
+            </div>
+            <div class="form-group">
+              <label for="missionCollectibleImg">Imagem (.png opcional no GitHub)</label>
+              <input class="input" type="text" id="missionCollectibleImg" placeholder="moedas/maratona.png" />
+            </div>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+            <button type="submit" class="btn btn-mod btn-sm" id="missionSubmitBtn">+ Salvar missão</button>
+          </div>
+        </form>
+      </div>
+      <div id="missionsManagerList"></div>
+    </div>
+  </div>
+
   <script>
     /* =========================================================================
        CONFIGURAÇÃO PARA PUBLICAÇÃO NO GITHUB PAGES + SUPABASE
@@ -2842,10 +3147,11 @@
       coinsModalProfileId: null,
       coinsEditMode: false,
       coinsDraftIds: [],
+      missionsDrawerProfileId: null,
       supabase: null,
       authUser: null,
       data: USE_SUPABASE
-        ? { currentUserId: null, profiles: [], books: [], ratings: [], comments: [], userBooks: [], schedule: [], participations: [], announcements: [], announcementClaims: [] }
+        ? { currentUserId: null, profiles: [], books: [], ratings: [], comments: [], userBooks: [], schedule: [], participations: [], announcements: [], announcementClaims: [], customMissions: [], missionClaims: [] }
         : defaultDemoData()
     };
 
@@ -2915,7 +3221,7 @@
 
     async function fetchSupabaseData() {
       if (!state.supabase) return;
-      const [booksRes, profilesRes, ratingsRes, commentsRes, userBooksRes, scheduleRes, partRes, annRes, annClaimsRes] = await Promise.all([
+      const [booksRes, profilesRes, ratingsRes, commentsRes, userBooksRes, scheduleRes, partRes, annRes, annClaimsRes, missionsRes, missionClaimsRes] = await Promise.all([
         state.supabase.from("books").select("*").order("created_at", { ascending: false }),
         state.supabase.from("profiles").select("*"),
         state.supabase.from("ratings").select("*"),
@@ -2924,7 +3230,9 @@
         state.supabase.from("reading_schedule").select("*").order("start_date", { ascending: true }),
         state.supabase.from("book_participations").select("*").order("created_at", { ascending: true }),
         state.supabase.from("announcements").select("*").order("created_at", { ascending: false }),
-        state.supabase.from("announcement_claims").select("*").order("claimed_at", { ascending: true })
+        state.supabase.from("announcement_claims").select("*").order("claimed_at", { ascending: true }),
+        state.supabase.from("missions").select("*").order("created_at", { ascending: true }),
+        state.supabase.from("mission_claims").select("*").order("claimed_at", { ascending: true })
       ]);
 
       state.data.books = (booksRes.data || []).map((b, idx) => ({
@@ -2942,6 +3250,8 @@
       state.data.participations = partRes.data || [];
       state.data.announcements = annRes.data || [];
       state.data.announcementClaims = annClaimsRes.data || [];
+      state.data.customMissions = missionsRes && !missionsRes.error ? (missionsRes.data || []) : [];
+      state.data.missionClaims = missionClaimsRes && !missionClaimsRes.error ? (missionClaimsRes.data || []) : [];
     }
 
     /* ================= HELPERS ================= */
@@ -3103,7 +3413,7 @@
     function getCoinTooltipHtml(item) {
       const coinTitle = getCoinTitle(item);
       const monthLabel = item.monthLabel !== undefined ? item.monthLabel : getBookScheduleMonthLabel(item.id);
-      const subBase = item.kind === "announcement" ? `Comunicado: ${item.title}` : item.title;
+      const subBase = item.kind === "announcement" ? `Comunicado: ${item.title}` : item.kind === "mission" ? `Missão: ${item.title}` : item.title;
       const subLine = monthLabel ? `${subBase} · ${monthLabel}` : subBase;
       return `<span class="coin-tooltip"><strong>${escapeHtml(coinTitle)}</strong>${escapeHtml(subLine)}</span>`;
     }
@@ -3111,7 +3421,7 @@
     function getCoinTooltipPlain(item) {
       const coinTitle = getCoinTitle(item);
       const monthLabel = item.monthLabel !== undefined ? item.monthLabel : getBookScheduleMonthLabel(item.id);
-      const subBase = item.kind === "announcement" ? `Comunicado: ${item.title}` : item.title;
+      const subBase = item.kind === "announcement" ? `Comunicado: ${item.title}` : item.kind === "mission" ? `Missão: ${item.title}` : item.title;
       return monthLabel ? `${coinTitle} — ${subBase} (${monthLabel})` : `${coinTitle} — ${subBase}`;
     }
 
@@ -3122,6 +3432,263 @@
 
     function getBookParticipantsCount(bookId) {
       return (state.data.participations || []).filter((p) => p.book_id === bookId).length;
+    }
+
+    const CLUB_GENRES = [
+      "Fantasia",
+      "Ficção",
+      "Romance",
+      "Horror/Terror",
+      "Ficção Científica",
+      "Clássico",
+      "Filosofia",
+      "Mangá",
+      "Poesia",
+      "Infantil",
+      "Mitologia",
+      "Psicologia",
+      "Des. Pessoal",
+      "Política",
+      "História",
+      "Conto",
+      "Biografia",
+      "Ciência",
+      "Outros"
+    ];
+
+    const DEFAULT_PAGE_MISSIONS = [
+      { key: "pag_500", title: "Leitor Iniciante", desc: "Leia 500 páginas", metric: "paginas", target: 500, collectible_name: "Medalha Leitor Iniciante" },
+      { key: "pag_1000", title: "Leitor Novato", desc: "Leia 1.000 páginas", metric: "paginas", target: 1000, collectible_name: "Medalha Leitor Novato" },
+      { key: "pag_1500", title: "Leitor Aprendiz", desc: "Leia 1.500 páginas", metric: "paginas", target: 1500, collectible_name: "Medalha Leitor Aprendiz" },
+      { key: "pag_2000", title: "Leitor Praticante", desc: "Leia 2.000 páginas", metric: "paginas", target: 2000, collectible_name: "Medalha Leitor Praticante" },
+      { key: "pag_5000", title: "Leitor Veterano", desc: "Leia 5.000 páginas", metric: "paginas", target: 5000, collectible_name: "Medalha Leitor Veterano" },
+      { key: "pag_10000", title: "Leitor Especialista", desc: "Leia 10.000 páginas", metric: "paginas", target: 10000, collectible_name: "Medalha Leitor Especialista" },
+      { key: "pag_20000", title: "Leitor Mestre", desc: "Leia 20.000 páginas", metric: "paginas", target: 20000, collectible_name: "Medalha Leitor Mestre" },
+      { key: "pag_50000", title: "Leitor Herói", desc: "Leia 50.000 páginas", metric: "paginas", target: 50000, collectible_name: "Medalha Leitor Herói" },
+      { key: "pag_100000", title: "Leitor ????", desc: "Leia 100.000 páginas", metric: "paginas", target: 100000, collectible_name: "Medalha Leitor ????" }
+    ];
+
+    const DEFAULT_BOOK_MISSIONS = [
+      { key: "liv_1", title: "O Primeiro de Muitos", desc: "Leia 1 livro", metric: "livros_total", target: 1, collectible_name: "Medalha 1° Livro" },
+      { key: "liv_5", title: "Intusiasta", desc: "Leia 5 livros", metric: "livros_total", target: 5, collectible_name: "Medalha Já foram 5" },
+      { key: "liv_10", title: "Uma Dezena", desc: "Leia 10 livros", metric: "livros_total", target: 10, collectible_name: "Medalha Uma Dezena" },
+      { key: "liv_20", title: "Agora já é rotina", desc: "Leia 20 livros", metric: "livros_total", target: 20, collectible_name: "Medalha Só Foram 20" },
+      { key: "liv_30", title: "Devorador de Livros", desc: "Leia 30 livros", metric: "livros_total", target: 30, collectible_name: "Medalha Só Foram 30" },
+      { key: "liv_50", title: "Meia Centena", desc: "Leia 50 livros", metric: "livros_total", target: 50, collectible_name: "Medalha Meia Centena" },
+      { key: "liv_75", title: "Quase 100", desc: "Leia 75 livros", metric: "livros_total", target: 75, collectible_name: "Medalha Falta Pouco" }
+    ];
+
+    function stripAccents(str) {
+      return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function genreSlug(genre) {
+      return stripAccents(String(genre || "")).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+    }
+
+    function normalizeGenre(raw) {
+      const clean = String(raw || "").trim();
+      if (!clean) return "Outros";
+      const low = stripAccents(clean).toLowerCase();
+      const exact = CLUB_GENRES.find((g) => stripAccents(g).toLowerCase() === low);
+      if (exact) return exact;
+      if (low.includes("cientif") || low.includes("sci-fi") || low.includes("scifi")) return "Ficção Científica";
+      if (low.includes("terror") || low.includes("horror")) return "Horror/Terror";
+      if (low.includes("fantas")) return "Fantasia";
+      if (low.includes("classic")) return "Clássico";
+      if (low.includes("romanc")) return "Romance";
+      if (low.includes("filosof")) return "Filosofia";
+      if (low.includes("manga") || low.includes("hq") || low.includes("quadrinho")) return "Mangá";
+      if (low.includes("poes") || low.includes("poema")) return "Poesia";
+      if (low.includes("infant")) return "Infantil";
+      if (low.includes("mitolog")) return "Mitologia";
+      if (low.includes("psicolog")) return "Psicologia";
+      if (low.includes("pessoal") || low.includes("autoajuda")) return "Des. Pessoal";
+      if (low.includes("politic")) return "Política";
+      if (low.includes("histor")) return "História";
+      if (low.includes("conto")) return "Conto";
+      if (low.includes("biograf")) return "Biografia";
+      if (low.includes("cienc")) return "Ciência";
+      if (low.includes("ficc")) return "Ficção";
+      return "Outros";
+    }
+
+    function populateGenreSelect(selectId, value = "", allowEmpty = false, emptyLabel = "Selecione um gênero...") {
+      const el = document.getElementById(selectId);
+      if (!el) return;
+      const trimmed = String(value || "").trim();
+      const normalized = trimmed ? normalizeGenre(trimmed) : "";
+      const opts = [];
+      if (allowEmpty) {
+        opts.push(`<option value="">${escapeHtml(emptyLabel)}</option>`);
+      }
+      CLUB_GENRES.forEach((g) => {
+        const selected = g === normalized ? "selected" : "";
+        opts.push(`<option value="${escapeHtml(g)}" ${selected}>${escapeHtml(g)}</option>`);
+      });
+      el.innerHTML = opts.join("");
+      if (!allowEmpty && normalized && CLUB_GENRES.includes(normalized)) {
+        el.value = normalized;
+      } else if (allowEmpty) {
+        el.value = normalized && CLUB_GENRES.includes(normalized) ? normalized : "";
+      }
+    }
+
+    function getUserCompletedReadingStats(userId) {
+      const personal = (state.data.userBooks || []).filter((b) => b.user_id === userId);
+      const userParts = (state.data.participations || []).filter((p) => p.user_id === userId);
+      const clubReadBooks = [];
+      const seenClubIds = new Set();
+      for (const p of userParts) {
+        if (seenClubIds.has(p.book_id)) continue;
+        const b = (state.data.books || []).find(
+          (bk) => bk.id === p.book_id && (bk.section || "club") === "club" && Boolean(bk.is_read)
+        );
+        if (b) {
+          seenClubIds.add(b.id);
+          clubReadBooks.push(b);
+        }
+      }
+
+      const uniqueMap = new Map();
+      for (const ub of personal) {
+        const key = `${stripAccents((ub.title || "").trim().toLowerCase())}__${stripAccents((ub.author || "").trim().toLowerCase())}`;
+        uniqueMap.set(key, { pages: Number(ub.pages) || 0, genre: normalizeGenre(ub.genre) });
+      }
+      for (const cb of clubReadBooks) {
+        const key = `${stripAccents((cb.title || "").trim().toLowerCase())}__${stripAccents((cb.author || "").trim().toLowerCase())}`;
+        if (!uniqueMap.has(key)) {
+          uniqueMap.set(key, { pages: Number(cb.pages) || 0, genre: normalizeGenre(cb.genre) });
+        }
+      }
+
+      const allBooks = Array.from(uniqueMap.values());
+      const genreCounts = {};
+      CLUB_GENRES.forEach((g) => { genreCounts[g] = 0; });
+      let totalPages = 0;
+      for (const b of allBooks) {
+        totalPages += b.pages;
+        genreCounts[b.genre] = (genreCounts[b.genre] || 0) + 1;
+      }
+
+      return {
+        totalBooks: allBooks.length,
+        totalPages,
+        clubReadCount: clubReadBooks.length,
+        genreCounts
+      };
+    }
+
+    function getUserMissionClaims(userId) {
+      return (state.data.missionClaims || []).filter((c) => c.user_id === userId);
+    }
+
+    function hasClaimedMission(userId, missionKey) {
+      return getUserMissionClaims(userId).some((c) => c.mission_key === missionKey);
+    }
+
+    function getMissionOverride(missionKey) {
+      return (state.data.customMissions || []).find((m) => m.mission_key === missionKey) || null;
+    }
+
+    function getCustomUniqueMissions() {
+      return (state.data.customMissions || []).filter(
+        (m) => !String(m.mission_key || "").startsWith("pag_") &&
+               !String(m.mission_key || "").startsWith("liv_") &&
+               !String(m.mission_key || "").startsWith("gen_img_")
+      );
+    }
+
+    function getProgressForMetric(stats, metric, genre) {
+      if (metric === "paginas") return stats.totalPages;
+      if (metric === "livros_total") return stats.totalBooks;
+      if (metric === "clube") return stats.clubReadCount;
+      if (metric === "genero") return stats.genreCounts[normalizeGenre(genre)] || 0;
+      return 0;
+    }
+
+    function getTrackCurrentState(userId, baseList, currentVal) {
+      const enriched = baseList.map((m) => {
+        const ov = getMissionOverride(m.key);
+        return {
+          ...m,
+          title: ov && ov.title ? ov.title : m.title,
+          desc: ov && ov.description ? ov.description : m.desc,
+          target: ov && Number(ov.target_value) ? Number(ov.target_value) : m.target,
+          collectible_name: ov && ov.collectible_name ? ov.collectible_name : m.collectible_name,
+          collectible_image_url: ov && ov.collectible_image_url ? ov.collectible_image_url : ""
+        };
+      });
+
+      let prevTarget = 0;
+      for (let i = 0; i < enriched.length; i++) {
+        const item = enriched[i];
+        const claimed = hasClaimedMission(userId, item.key);
+        if (!claimed) {
+          return {
+            item,
+            levelIndex: i,
+            totalLevels: enriched.length,
+            prevTarget,
+            currentVal,
+            canClaim: currentVal >= item.target,
+            allDone: false
+          };
+        }
+        prevTarget = item.target;
+      }
+      const last = enriched[enriched.length - 1];
+      return {
+        item: last,
+        levelIndex: enriched.length,
+        totalLevels: enriched.length,
+        prevTarget: last.target,
+        currentVal,
+        canClaim: false,
+        allDone: true
+      };
+    }
+
+    function getGenreMissionState(userId, genre, count) {
+      const slug = genreSlug(genre);
+      const ov = getMissionOverride(`gen_img_${slug}`);
+      let level = 0;
+      while (hasClaimedMission(userId, `gen_${slug}_lv_${level}`)) {
+        level++;
+      }
+      const prevTarget = level * 5;
+      const target = (level + 1) * 5;
+      const missionKey = `gen_${slug}_lv_${level}`;
+      return {
+        genre,
+        slug,
+        level,
+        missionKey,
+        prevTarget,
+        target,
+        currentVal: count,
+        canClaim: count >= target,
+        collectible_name: ov && ov.collectible_name
+          ? `${ov.collectible_name} Nv. ${level + 1}`
+          : `Medalha ${genre} Nv. ${level + 1}`,
+        collectible_image_url: ov && ov.collectible_image_url ? ov.collectible_image_url : ""
+      };
+    }
+
+    function getUserClaimableMissionsCount(userId) {
+      if (!userId) return 0;
+      const stats = getUserCompletedReadingStats(userId);
+      let count = 0;
+      if (getTrackCurrentState(userId, DEFAULT_PAGE_MISSIONS, stats.totalPages).canClaim) count++;
+      if (getTrackCurrentState(userId, DEFAULT_BOOK_MISSIONS, stats.totalBooks).canClaim) count++;
+      CLUB_GENRES.forEach((g) => {
+        if (getGenreMissionState(userId, g, stats.genreCounts[g] || 0).canClaim) count++;
+      });
+      getCustomUniqueMissions().forEach((m) => {
+        const val = getProgressForMetric(stats, m.metric_type, m.genre);
+        if (!hasClaimedMission(userId, m.mission_key) && val >= Number(m.target_value || 1)) count++;
+      });
+      return count;
     }
 
     function getUserEarnedCoins(userId) {
@@ -3168,6 +3735,41 @@
             monthLabel: getMonthLabelFromIso(ann.created_at || ann.expires_at)
           });
         }
+      }
+
+      // 3. Colecionáveis resgatados em Missões
+      const mClaims = getUserMissionClaims(userId);
+      for (const mc of mClaims) {
+        const key = `mis:${mc.mission_key}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const rawKey = String(mc.mission_key || "");
+        let imgUrl = mc.collectible_image_url || "";
+        let cName = mc.collectible_name || "Medalha do Clube";
+        let subTitle = mc.mission_title || "Missão";
+        if (rawKey.startsWith("pag_") || rawKey.startsWith("liv_")) {
+          const ov = getMissionOverride(rawKey);
+          if (ov && ov.collectible_image_url) imgUrl = ov.collectible_image_url;
+          if (ov && ov.collectible_name) cName = ov.collectible_name;
+        } else if (rawKey.startsWith("gen_")) {
+          const parts = rawKey.split("_lv_");
+          const gSlug = parts[0].replace(/^gen_/, "");
+          const ov = getMissionOverride(`gen_img_${gSlug}`);
+          if (ov && ov.collectible_image_url) imgUrl = ov.collectible_image_url;
+        } else {
+          const ov = getMissionOverride(rawKey);
+          if (ov && ov.collectible_image_url) imgUrl = ov.collectible_image_url;
+          if (ov && ov.collectible_name) cName = ov.collectible_name;
+        }
+        earned.push({
+          coinKey: key,
+          kind: "mission",
+          id: mc.mission_key,
+          title: subTitle,
+          coin_name: cName,
+          coin_image_url: imgUrl,
+          monthLabel: getMonthLabelFromIso(mc.claimed_at)
+        });
       }
 
       return earned;
@@ -3995,7 +4597,7 @@
               const monthLabel = coin.monthLabel || "";
               const draftIdx = state.coinsEditMode ? state.coinsDraftIds.indexOf(coin.coinKey) : -1;
               const isSelected = draftIdx !== -1;
-              const subLabel = coin.kind === "announcement" ? `Comunicado: ${coin.title}` : coin.title;
+              const subLabel = coin.kind === "announcement" ? `Comunicado: ${coin.title}` : coin.kind === "mission" ? `Missão: ${coin.title}` : coin.title;
               return `
                 <div class="coin-collection-card ${state.coinsEditMode ? "selectable" : ""} ${isSelected ? "selected" : ""}" ${
                   state.coinsEditMode ? `data-toggle-draft-coin="${escapeHtml(coin.coinKey)}"` : ""
@@ -4008,7 +4610,7 @@
                   <div class="coin-collection-art">${renderCoinVisual(coin)}</div>
                   <div class="coin-collection-name">${escapeHtml(getCoinTitle(coin))}</div>
                   ${
-                    state.coinsEditMode || coin.kind === "announcement"
+                    state.coinsEditMode || coin.kind === "announcement" || coin.kind === "mission"
                       ? `<span style="font-size:0.78rem; color:var(--ink-soft);">${escapeHtml(subLabel)}</span>`
                       : `<button type="button" class="coin-collection-book" data-coin-go-book="${escapeHtml(coin.id)}">${escapeHtml(coin.title)}</button>`
                   }
@@ -4892,7 +5494,7 @@
       document.getElementById("bookAuthor").value = book ? book.author : "";
       document.getElementById("bookPublisher").value = book && book.publisher ? book.publisher : "";
       document.getElementById("bookPages").value = book && book.pages ? book.pages : "";
-      document.getElementById("bookGenre").value = book ? book.genre : "";
+      populateGenreSelect("bookGenre", book ? book.genre : "", false);
       document.getElementById("bookCoverUrl").value = book ? book.cover_url || "" : "";
       document.getElementById("bookCoinName").value = book ? book.coin_name || "" : "";
       document.getElementById("bookCoinImageUrl").value = book ? book.coin_image_url || "" : "";
@@ -4908,7 +5510,7 @@
       if (!user) return;
       document.getElementById("profileDisplayName").value = user.display_name || "";
       document.getElementById("profileBio").value = user.bio || "";
-      document.getElementById("profileFavoriteGenre").value = user.favorite_genre || "";
+      populateGenreSelect("profileFavoriteGenre", user.favorite_genre || "", true, "Nenhum selecionado");
       document.getElementById("profileCurrentReading").value = user.current_reading || "";
       document.getElementById("profileReadingGoal").value = user.reading_goal || "";
       document.getElementById("profileNewPassword").value = "";
@@ -4927,7 +5529,7 @@
       document.getElementById("userBookAuthor").value = userBook ? userBook.author || "" : "";
       document.getElementById("userBookPublisher").value = userBook ? userBook.publisher || "" : "";
       document.getElementById("userBookPages").value = userBook && userBook.pages ? userBook.pages : "";
-      document.getElementById("userBookGenre").value = userBook ? userBook.genre || "" : "";
+      populateGenreSelect("userBookGenre", userBook ? userBook.genre || "" : "", true, "Selecione um gênero...");
       document.getElementById("userBookScore").value =
         userBook && userBook.score !== null && userBook.score !== undefined ? String(userBook.score) : "";
       document.getElementById("userBookCoverUrl").value = userBook ? userBook.cover_url || "" : "";
@@ -4953,7 +5555,7 @@
       document.getElementById("recBookAuthor").value = book ? book.author || "" : "";
       document.getElementById("recBookPublisher").value = book ? book.publisher || "" : "";
       document.getElementById("recBookPages").value = book && book.pages ? book.pages : "";
-      document.getElementById("recBookGenre").value = book ? book.genre || "" : "";
+      populateGenreSelect("recBookGenre", book ? book.genre || "" : "", true, "Selecione um gênero...");
       const myScore = book ? getUserRating(book.id, user.id) : null;
       document.getElementById("recBookScore").value =
         myScore !== null && myScore !== undefined ? String(myScore) : "";
@@ -5038,6 +5640,441 @@
         if (searchEl && searchEl.value !== state.search) searchEl.value = state.search;
         if (sortEl && sortEl.value !== state.sort) sortEl.value = state.sort;
       }
+    }
+
+    /* ================= MISSÕES (SIDEBAR E PAINEL MOD) ================= */
+    function openMissionsDrawer(profileId) {
+      state.missionsDrawerProfileId = profileId;
+      renderMissionsDrawer();
+      document.getElementById("missionsDrawerBackdrop").classList.add("open");
+      document.getElementById("missionsDrawer").classList.add("open");
+    }
+
+    function closeMissionsDrawer() {
+      document.getElementById("missionsDrawerBackdrop").classList.remove("open");
+      document.getElementById("missionsDrawer").classList.remove("open");
+    }
+
+    async function handleClaimMission(missionKey, missionTitle, collectibleName, collectibleImageUrl) {
+      const user = getCurrentUser();
+      if (!user) return;
+      if (hasClaimedMission(user.id, missionKey)) {
+        showToast("Você já resgatou essa recompensa!");
+        return;
+      }
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase
+          .from("mission_claims")
+          .insert([{
+            mission_key: missionKey,
+            user_id: user.id,
+            mission_title: missionTitle,
+            collectible_name: collectibleName,
+            collectible_image_url: collectibleImageUrl || ""
+          }]);
+        if (error) {
+          showToast("Erro ao resgatar recompensa: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        if (!Array.isArray(state.data.missionClaims)) state.data.missionClaims = [];
+        state.data.missionClaims.push({
+          mission_key: missionKey,
+          user_id: user.id,
+          mission_title: missionTitle,
+          collectible_name: collectibleName,
+          collectible_image_url: collectibleImageUrl || "",
+          claimed_at: new Date().toISOString()
+        });
+        saveDemoState();
+      }
+
+      showToast(`🎉 Resgatado! "${collectibleName}" entrou nos seus Colecionáveis.`);
+      renderMissionsDrawer();
+      render();
+    }
+
+    function renderMissionCardHtml({ key, title, desc, levelLabel, prevTarget, currentVal, target, canClaim, allDone, isOwn, rewardName, rewardImg }) {
+      const span = Math.max(1, target - prevTarget);
+      const pct = allDone ? 100 : Math.max(0, Math.min(100, ((currentVal - prevTarget) / span) * 100));
+      const progressLabel = allDone
+        ? `Concluída! (${currentVal.toLocaleString("pt-BR")})`
+        : `${currentVal.toLocaleString("pt-BR")} / ${target.toLocaleString("pt-BR")}`;
+
+      return `
+        <div class="mission-card ${canClaim && isOwn ? "claimable" : ""}">
+          <div class="mission-card-top">
+            <div>
+              <div class="mission-title">${escapeHtml(title)}</div>
+              ${desc ? `<div class="mission-desc">${escapeHtml(desc)}</div>` : ""}
+            </div>
+            ${levelLabel ? `<span class="mission-level-pill">${escapeHtml(levelLabel)}</span>` : ""}
+          </div>
+          <div class="mission-progress-track">
+            <div class="mission-progress-fill ${allDone ? "done" : ""}" style="width:${pct.toFixed(1)}%;"></div>
+          </div>
+          <div class="mission-card-footer">
+            <span class="mission-progress-text">${escapeHtml(progressLabel)}</span>
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <span class="mission-reward-preview" title="${escapeHtml(rewardName)}">
+                <span class="mission-reward-art">${renderCoinVisual({ coin_image_url: rewardImg, coin_name: rewardName, title: rewardName })}</span>
+                <span>${escapeHtml(rewardName)}</span>
+              </span>
+              ${
+                canClaim && isOwn && !allDone
+                  ? `<button type="button" class="btn btn-primary btn-sm" data-claim-mission="${escapeHtml(key)}" data-claim-title="${escapeHtml(title)}" data-claim-name="${escapeHtml(rewardName)}" data-claim-img="${escapeHtml(rewardImg || "")}">Resgatar</button>`
+                  : ""
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMissionsDrawer() {
+      const body = document.getElementById("missionsDrawerBody");
+      const titleEl = document.getElementById("missionsDrawerTitle");
+      const modBtn = document.getElementById("btnOpenMissionsManagerFromDrawer");
+      if (!body || !state.missionsDrawerProfileId) return;
+
+      const profile = getProfile(state.missionsDrawerProfileId);
+      const currentUser = getCurrentUser();
+      const isOwn = Boolean(currentUser && currentUser.id === profile.id);
+      const mod = isModerator(currentUser);
+      if (modBtn) modBtn.style.display = mod ? "inline-flex" : "none";
+      titleEl.textContent = `Missões de ${profile.display_name}`;
+
+      const stats = getUserCompletedReadingStats(profile.id);
+      const pageState = getTrackCurrentState(profile.id, DEFAULT_PAGE_MISSIONS, stats.totalPages);
+      const bookState = getTrackCurrentState(profile.id, DEFAULT_BOOK_MISSIONS, stats.totalBooks);
+
+      const generalHtml =
+        renderMissionCardHtml({
+          key: pageState.item.key,
+          title: pageState.item.title,
+          desc: pageState.item.desc,
+          levelLabel: pageState.allDone ? "Máximo" : `Etapa ${pageState.levelIndex + 1}/${pageState.totalLevels}`,
+          prevTarget: pageState.prevTarget,
+          currentVal: stats.totalPages,
+          target: pageState.item.target,
+          canClaim: pageState.canClaim,
+          allDone: pageState.allDone,
+          isOwn,
+          rewardName: pageState.item.collectible_name,
+          rewardImg: pageState.item.collectible_image_url
+        }) +
+        renderMissionCardHtml({
+          key: bookState.item.key,
+          title: bookState.item.title,
+          desc: bookState.item.desc,
+          levelLabel: bookState.allDone ? "Máximo" : `Etapa ${bookState.levelIndex + 1}/${bookState.totalLevels}`,
+          prevTarget: bookState.prevTarget,
+          currentVal: stats.totalBooks,
+          target: bookState.item.target,
+          canClaim: bookState.canClaim,
+          allDone: bookState.allDone,
+          isOwn,
+          rewardName: bookState.item.collectible_name,
+          rewardImg: bookState.item.collectible_image_url
+        });
+
+      const uniqueList = getCustomUniqueMissions();
+      const uniqueHtml = uniqueList.length
+        ? `
+          <div class="missions-section-block">
+            <div class="missions-section-head">
+              <h3>Missões especiais</h3>
+              <span class="line"></span>
+            </div>
+            ${uniqueList
+              .map((m) => {
+                const claimed = hasClaimedMission(profile.id, m.mission_key);
+                const val = getProgressForMetric(stats, m.metric_type, m.genre);
+                const target = Math.max(1, Number(m.target_value) || 1);
+                return renderMissionCardHtml({
+                  key: m.mission_key,
+                  title: m.title,
+                  desc: m.description || "",
+                  levelLabel: claimed ? "Concluída" : "Única",
+                  prevTarget: 0,
+                  currentVal: val,
+                  target,
+                  canClaim: !claimed && val >= target,
+                  allDone: claimed,
+                  isOwn,
+                  rewardName: m.collectible_name || "Medalha Especial",
+                  rewardImg: m.collectible_image_url || ""
+                });
+              })
+              .join("")}
+          </div>
+        `
+        : "";
+
+      const genresSorted = CLUB_GENRES.slice().sort((a, b) => {
+        const ca = stats.genreCounts[a] || 0;
+        const cb = stats.genreCounts[b] || 0;
+        if (cb !== ca) return cb - ca;
+        return a.localeCompare(b, "pt-BR");
+      });
+
+      const genresHtml = genresSorted
+        .map((g) => {
+          const gs = getGenreMissionState(profile.id, g, stats.genreCounts[g] || 0);
+          return renderMissionCardHtml({
+            key: gs.missionKey,
+            title: g,
+            desc: `${gs.prevTarget} → ${gs.target} livros de ${g}`,
+            levelLabel: `Nível ${gs.level}`,
+            prevTarget: gs.prevTarget,
+            currentVal: gs.currentVal,
+            target: gs.target,
+            canClaim: gs.canClaim,
+            allDone: false,
+            isOwn,
+            rewardName: gs.collectible_name,
+            rewardImg: gs.collectible_image_url
+          });
+        })
+        .join("");
+
+      body.innerHTML = `
+        <div class="missions-section-block">
+          <div class="missions-section-head">
+            <h3>Gerais</h3>
+            <span class="line"></span>
+          </div>
+          ${generalHtml}
+        </div>
+        ${uniqueHtml}
+        <div class="missions-section-block">
+          <div class="missions-section-head">
+            <h3>Por gênero</h3>
+            <span class="line"></span>
+          </div>
+          ${genresHtml}
+        </div>
+      `;
+
+      body.querySelectorAll("[data-claim-mission]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          handleClaimMission(
+            btn.dataset.claimMission,
+            btn.dataset.claimTitle,
+            btn.dataset.claimName,
+            btn.dataset.claimImg
+          );
+        });
+      });
+    }
+
+    function openMissionsManagerModal() {
+      const user = getCurrentUser();
+      if (!isModerator(user)) return;
+      populateGenreSelect("missionGenreSelect", "Fantasia", false);
+      resetMissionForm();
+      renderMissionsManagerList();
+      openModal("missionsManagerModal");
+    }
+
+    function resetMissionForm() {
+      document.getElementById("missionEditKey").value = "";
+      document.getElementById("missionEditIsDb").value = "";
+      document.getElementById("missionFormTitle").textContent = "Nova missão única / personalizada";
+      document.getElementById("missionSubmitBtn").textContent = "+ Salvar missão";
+      document.getElementById("btnResetMissionForm").style.display = "none";
+      document.getElementById("missionTitleInput").value = "";
+      document.getElementById("missionDescInput").value = "";
+      document.getElementById("missionMetricSelect").value = "livros_total";
+      document.getElementById("missionGenreGroup").style.display = "none";
+      document.getElementById("missionTargetInput").value = "";
+      document.getElementById("missionCollectibleName").value = "";
+      document.getElementById("missionCollectibleImg").value = "";
+    }
+
+    function loadMissionIntoForm(m) {
+      document.getElementById("missionEditKey").value = m.mission_key;
+      document.getElementById("missionEditIsDb").value = m.isDb ? "1" : "";
+      document.getElementById("missionFormTitle").textContent = `Editando: ${m.title}`;
+      document.getElementById("missionSubmitBtn").textContent = "Salvar alterações";
+      document.getElementById("btnResetMissionForm").style.display = "inline-flex";
+      document.getElementById("missionTitleInput").value = m.title || "";
+      document.getElementById("missionDescInput").value = m.description || "";
+      document.getElementById("missionMetricSelect").value = m.metric_type || "livros_total";
+      document.getElementById("missionGenreGroup").style.display = m.metric_type === "genero" ? "block" : "none";
+      populateGenreSelect("missionGenreSelect", m.genre || "Fantasia", false);
+      document.getElementById("missionTargetInput").value = m.target_value || 1;
+      document.getElementById("missionCollectibleName").value = m.collectible_name || "";
+      document.getElementById("missionCollectibleImg").value = m.collectible_image_url || "";
+    }
+
+    async function handleSaveMission(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!isModerator(user)) return;
+
+      const existingKey = document.getElementById("missionEditKey").value.trim();
+      const missionKey = existingKey || `custom_${Date.now()}`;
+      const title = document.getElementById("missionTitleInput").value.trim();
+      const description = document.getElementById("missionDescInput").value.trim();
+      const metric_type = document.getElementById("missionMetricSelect").value;
+      const genre = metric_type === "genero" ? document.getElementById("missionGenreSelect").value : "";
+      const target_value = Math.max(1, Number(document.getElementById("missionTargetInput").value) || 1);
+      const collectible_name = document.getElementById("missionCollectibleName").value.trim();
+      const collectible_image_url = document.getElementById("missionCollectibleImg").value.trim();
+
+      if (!title || !collectible_name) {
+        showToast("Preencha o nome da missão e do colecionável.");
+        return;
+      }
+      if (!isValidCoinPng(collectible_image_url)) {
+        showToast("A imagem do colecionável precisa ser um arquivo .png (ex.: moedas/medalha.png).");
+        return;
+      }
+
+      const payload = {
+        mission_key: missionKey,
+        title,
+        description,
+        metric_type,
+        genre,
+        target_value,
+        collectible_name,
+        collectible_image_url
+      };
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase
+          .from("missions")
+          .upsert([payload], { onConflict: "mission_key" });
+        if (error) {
+          showToast("Erro ao salvar missão: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        if (!Array.isArray(state.data.customMissions)) state.data.customMissions = [];
+        const idx = state.data.customMissions.findIndex((m) => m.mission_key === missionKey);
+        if (idx !== -1) state.data.customMissions[idx] = { ...state.data.customMissions[idx], ...payload };
+        else state.data.customMissions.push(payload);
+        saveDemoState();
+      }
+
+      showToast(existingKey ? "Missão atualizada!" : "Nova missão criada!");
+      resetMissionForm();
+      renderMissionsManagerList();
+      if (state.missionsDrawerProfileId) renderMissionsDrawer();
+      render();
+    }
+
+    async function handleDeleteMission(missionKey) {
+      const user = getCurrentUser();
+      if (!isModerator(user) || !missionKey) return;
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase.from("missions").delete().eq("mission_key", missionKey);
+        if (error) {
+          showToast("Erro ao excluir missão: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        state.data.customMissions = (state.data.customMissions || []).filter((m) => m.mission_key !== missionKey);
+        saveDemoState();
+      }
+
+      showToast("Missão removida.");
+      renderMissionsManagerList();
+      if (state.missionsDrawerProfileId) renderMissionsDrawer();
+      render();
+    }
+
+    function renderMissionsManagerList() {
+      const box = document.getElementById("missionsManagerList");
+      if (!box) return;
+
+      const uniques = getCustomUniqueMissions().map((m) => ({ ...m, isDb: true, group: "Especiais" }));
+      const pagesAndBooks = [...DEFAULT_PAGE_MISSIONS, ...DEFAULT_BOOK_MISSIONS].map((m) => {
+        const ov = getMissionOverride(m.key);
+        return {
+          mission_key: m.key,
+          title: ov && ov.title ? ov.title : m.title,
+          description: ov && ov.description ? ov.description : m.desc,
+          metric_type: m.metric,
+          genre: "",
+          target_value: ov && Number(ov.target_value) ? Number(ov.target_value) : m.target,
+          collectible_name: ov && ov.collectible_name ? ov.collectible_name : m.collectible_name,
+          collectible_image_url: ov && ov.collectible_image_url ? ov.collectible_image_url : "",
+          isDb: false,
+          group: "Padrão (Planilha)"
+        };
+      });
+
+      const genreImgs = CLUB_GENRES.map((g) => {
+        const slug = genreSlug(g);
+        const key = `gen_img_${slug}`;
+        const ov = getMissionOverride(key);
+        return {
+          mission_key: key,
+          title: `Gênero: ${g}`,
+          description: "Usado em todos os níveis (+5 em +5)",
+          metric_type: "genero",
+          genre: g,
+          target_value: 5,
+          collectible_name: ov && ov.collectible_name ? ov.collectible_name : `Medalha ${g}`,
+          collectible_image_url: ov && ov.collectible_image_url ? ov.collectible_image_url : "",
+          isDb: false,
+          group: "Artes dos Gêneros"
+        };
+      });
+
+      const renderGroup = (label, arr, allowDelete) => {
+        if (!arr.length) return "";
+        return `
+          <div style="margin-top:0.85rem;">
+            <div style="font-size:0.78rem; font-weight:700; color:var(--ink-muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.4rem;">${escapeHtml(label)} (${arr.length})</div>
+            ${arr
+              .map(
+                (m) => `
+                  <div class="mission-manager-item">
+                    <div style="display:flex; align-items:center; gap:0.55rem; min-width:0;">
+                      <span class="mission-reward-art">${renderCoinVisual({ coin_image_url: m.collectible_image_url, coin_name: m.collectible_name, title: m.title })}</span>
+                      <div>
+                        <div style="font-size:0.88rem; font-weight:700; color:var(--ink);">${escapeHtml(m.title)}</div>
+                        <div style="font-size:0.75rem; color:var(--ink-muted);">${escapeHtml(m.collectible_name)} · Meta: ${escapeHtml(m.target_value)}</div>
+                      </div>
+                    </div>
+                    <div style="display:flex; gap:0.35rem;">
+                      <button type="button" class="btn btn-outline btn-sm" data-edit-mission-key="${escapeHtml(m.mission_key)}">Editar / PNG</button>
+                      ${allowDelete ? `<button type="button" class="btn btn-ghost btn-sm" style="color:var(--danger);" data-del-mission-key="${escapeHtml(m.mission_key)}">Excluir</button>` : ""}
+                    </div>
+                  </div>
+                `
+              )
+              .join("")}
+          </div>
+        `;
+      };
+
+      const allEditable = [...uniques, ...pagesAndBooks, ...genreImgs];
+      box.innerHTML = `<div class="mission-manager-list">
+        ${renderGroup("Missões especiais criadas", uniques, true)}
+        ${renderGroup("Missões padrão (planilha)", pagesAndBooks, false)}
+        ${renderGroup("Artes por gênero (5 em 5)", genreImgs, false)}
+      </div>`;
+
+      box.querySelectorAll("[data-edit-mission-key]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = allEditable.find((x) => x.mission_key === btn.dataset.editMissionKey);
+          if (found) loadMissionIntoForm(found);
+        });
+      });
+
+      box.querySelectorAll("[data-del-mission-key]").forEach((btn) => {
+        btn.addEventListener("click", () => handleDeleteMission(btn.dataset.delMissionKey));
+      });
     }
 
     function renderSchedule() {
@@ -6146,16 +7183,20 @@
       app.innerHTML = `
         <div class="back-row">
           <button type="button" class="btn btn-outline btn-sm" id="btnBackFromProfile">← Voltar à estante do clube</button>
-          ${
-            isOwnProfile
-              ? `
-                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+            ${(() => {
+              const claimable = isOwnProfile ? getUserClaimableMissionsCount(profile.id) : 0;
+              return `<button type="button" class="btn btn-outline btn-sm profile-missions-btn" id="btnOpenMissionsDrawer">🎯 Missões${claimable > 0 ? `<span class="missions-badge-dot">${claimable}</span>` : ""}</button>`;
+            })()}
+            ${
+              isOwnProfile
+                ? `
                   <button type="button" class="btn btn-outline btn-sm" id="btnEditProfile">Editar meu perfil</button>
                   <button type="button" class="btn btn-primary btn-sm" id="btnAddUserBook">+ Adicionar leitura feita</button>
-                </div>
-              `
-              : ""
-          }
+                `
+                : ""
+            }
+          </div>
         </div>
 
         <section class="profile-card">
@@ -6255,6 +7296,9 @@
         state.view = "catalog";
         render();
       });
+
+      const openMissionsBtn = document.getElementById("btnOpenMissionsDrawer");
+      if (openMissionsBtn) openMissionsBtn.addEventListener("click", () => openMissionsDrawer(profile.id));
 
       const editProfBtn = document.getElementById("btnEditProfile");
       if (editProfBtn) editProfBtn.addEventListener("click", openEditProfileModal);
@@ -6400,8 +7444,17 @@
     document.getElementById("closeCoinsModal").addEventListener("click", () => closeModal("coinsModal"));
     document.getElementById("closeAnnouncementModal").addEventListener("click", () => closeModal("announcementModal"));
     document.getElementById("closeAnnouncementHistoryModal").addEventListener("click", () => closeModal("announcementHistoryModal"));
+    document.getElementById("closeMissionsDrawer").addEventListener("click", closeMissionsDrawer);
+    document.getElementById("missionsDrawerBackdrop").addEventListener("click", closeMissionsDrawer);
+    document.getElementById("btnOpenMissionsManagerFromDrawer").addEventListener("click", openMissionsManagerModal);
+    document.getElementById("closeMissionsManagerModal").addEventListener("click", () => closeModal("missionsManagerModal"));
+    document.getElementById("btnResetMissionForm").addEventListener("click", resetMissionForm);
+    document.getElementById("missionForm").addEventListener("submit", handleSaveMission);
+    document.getElementById("missionMetricSelect").addEventListener("change", (e) => {
+      document.getElementById("missionGenreGroup").style.display = e.target.value === "genero" ? "block" : "none";
+    });
 
-    ["loginModal", "bookModal", "profileModal", "userBookModal", "recBookModal", "startDateModal", "readingStatusModal", "scheduleModal", "coinConfigModal", "coinsModal", "announcementModal", "announcementHistoryModal"].forEach((id) => {
+    ["loginModal", "bookModal", "profileModal", "userBookModal", "recBookModal", "startDateModal", "readingStatusModal", "scheduleModal", "coinConfigModal", "coinsModal", "announcementModal", "announcementHistoryModal", "missionsManagerModal"].forEach((id) => {
       document.getElementById(id).addEventListener("click", (e) => {
         if (e.target.id === id) closeModal(id);
       });
