@@ -3737,23 +3737,51 @@
         }
       }
 
-      // 3. Colecionáveis resgatados em Missões
+      // 3. Colecionáveis resgatados em Missões (trilhas progressivas exibem apenas a mais recente)
       const mClaims = getUserMissionClaims(userId);
+      const bestByTrack = new Map();
+      const customClaims = [];
+
       for (const mc of mClaims) {
-        const key = `mis:${mc.mission_key}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
+        const rawKey = String(mc.mission_key || "");
+        if (rawKey.startsWith("pag_")) {
+          const rank = DEFAULT_PAGE_MISSIONS.findIndex((m) => m.key === rawKey);
+          const fallbackNum = Number(rawKey.replace("pag_", "")) || 0;
+          const score = rank !== -1 ? rank : fallbackNum;
+          const prev = bestByTrack.get("track_pag");
+          if (!prev || score > prev.score) {
+            bestByTrack.set("track_pag", { mc, score, trackKey: "mis:track_pag" });
+          }
+        } else if (rawKey.startsWith("liv_")) {
+          const rank = DEFAULT_BOOK_MISSIONS.findIndex((m) => m.key === rawKey);
+          const fallbackNum = Number(rawKey.replace("liv_", "")) || 0;
+          const score = rank !== -1 ? rank : fallbackNum;
+          const prev = bestByTrack.get("track_liv");
+          if (!prev || score > prev.score) {
+            bestByTrack.set("track_liv", { mc, score, trackKey: "mis:track_liv" });
+          }
+        } else if (rawKey.startsWith("gen_") && rawKey.includes("_lv_")) {
+          const parts = rawKey.split("_lv_");
+          const gSlug = parts[0].replace(/^gen_/, "");
+          const lv = Number(parts[1]) || 0;
+          const mapKey = `track_gen_${gSlug}`;
+          const prev = bestByTrack.get(mapKey);
+          if (!prev || lv > prev.score) {
+            bestByTrack.set(mapKey, { mc, score: lv, trackKey: `mis:${mapKey}`, gSlug });
+          }
+        } else {
+          customClaims.push(mc);
+        }
+      }
+
+      for (const { mc, trackKey, gSlug } of bestByTrack.values()) {
+        if (seen.has(trackKey)) continue;
+        seen.add(trackKey);
         const rawKey = String(mc.mission_key || "");
         let imgUrl = mc.collectible_image_url || "";
         let cName = mc.collectible_name || "Medalha do Clube";
         let subTitle = mc.mission_title || "Missão";
-        if (rawKey.startsWith("pag_") || rawKey.startsWith("liv_")) {
-          const ov = getMissionOverride(rawKey);
-          if (ov && ov.collectible_image_url) imgUrl = ov.collectible_image_url;
-          if (ov && ov.collectible_name) cName = ov.collectible_name;
-        } else if (rawKey.startsWith("gen_")) {
-          const parts = rawKey.split("_lv_");
-          const gSlug = parts[0].replace(/^gen_/, "");
+        if (gSlug) {
           const ov = getMissionOverride(`gen_img_${gSlug}`);
           if (ov && ov.collectible_image_url) imgUrl = ov.collectible_image_url;
         } else {
@@ -3762,12 +3790,29 @@
           if (ov && ov.collectible_name) cName = ov.collectible_name;
         }
         earned.push({
-          coinKey: key,
+          coinKey: trackKey,
           kind: "mission",
           id: mc.mission_key,
           title: subTitle,
           coin_name: cName,
           coin_image_url: imgUrl,
+          monthLabel: getMonthLabelFromIso(mc.claimed_at)
+        });
+      }
+
+      for (const mc of customClaims) {
+        const rawKey = String(mc.mission_key || "");
+        const key = `mis:${rawKey}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const ov = getMissionOverride(rawKey);
+        earned.push({
+          coinKey: key,
+          kind: "mission",
+          id: rawKey,
+          title: mc.mission_title || "Missão",
+          coin_name: (ov && ov.collectible_name) ? ov.collectible_name : (mc.collectible_name || "Medalha do Clube"),
+          coin_image_url: (ov && ov.collectible_image_url) ? ov.collectible_image_url : (mc.collectible_image_url || ""),
           monthLabel: getMonthLabelFromIso(mc.claimed_at)
         });
       }
