@@ -2837,6 +2837,7 @@
       confirmDeleteBookId: null,
       confirmDeleteUserBookId: null,
       confirmDeleteScheduleId: null,
+      confirmDeleteCommentId: null,
       authMode: "login",
       coinsModalProfileId: null,
       coinsEditMode: false,
@@ -4501,6 +4502,32 @@
       render();
     }
 
+    async function handleDeleteComment(commentId) {
+      const user = getCurrentUser();
+      if (!isModerator(user) || !commentId) return;
+
+      if (USE_SUPABASE) {
+        const { error } = await state.supabase
+          .from("comments")
+          .delete()
+          .eq("id", commentId);
+        if (error) {
+          showToast("Erro ao excluir comentário: " + error.message);
+          return;
+        }
+        await fetchSupabaseData();
+      } else {
+        state.data.comments = state.data.comments.filter(
+          (c) => c.id !== commentId && c.parent_id !== commentId
+        );
+        saveDemoState();
+      }
+
+      state.confirmDeleteCommentId = null;
+      showToast("Comentário excluído.");
+      render();
+    }
+
     async function handleDeleteSchedule(scheduleId) {
       const user = getCurrentUser();
       if (!isModerator(user)) return;
@@ -5578,6 +5605,16 @@
                             <div class="reply-actions">
                               ${!locked ? `<button type="button" class="btn btn-ghost btn-sm" data-start-reply="${escapeHtml(rep.id)}" data-root-id="${escapeHtml(c.id)}" data-reply-name="${escapeHtml(repAuthor.display_name)}">Responder</button>` : ""}
                               <button type="button" class="btn btn-ghost btn-sm" data-open-profile="${escapeHtml(rep.user_id)}">Ver perfil</button>
+                              ${
+                                mod
+                                  ? state.confirmDeleteCommentId === rep.id
+                                    ? `
+                                      <button type="button" class="btn btn-danger btn-sm" data-confirm-del-comment="${escapeHtml(rep.id)}">Confirmar exclusão</button>
+                                      <button type="button" class="btn btn-outline btn-sm" data-cancel-del-comment>Cancelar</button>
+                                    `
+                                    : `<button type="button" class="btn btn-ghost btn-sm" style="color:var(--danger);" data-ask-del-comment="${escapeHtml(rep.id)}">Excluir</button>`
+                                  : ""
+                              }
                             </div>
                             ${isReplyingToThis ? renderReplyForm(c.id, repAuthor.display_name, true) : ""}
                           </div>
@@ -5614,6 +5651,16 @@
                   <div class="comment-actions">
                     ${!locked ? `<button type="button" class="btn btn-ghost btn-sm" data-start-reply="${escapeHtml(c.id)}" data-root-id="${escapeHtml(c.id)}" data-reply-name="${escapeHtml(author.display_name)}">Responder</button>` : ""}
                     <button type="button" class="btn btn-ghost btn-sm" data-open-profile="${escapeHtml(c.user_id)}">Ver perfil</button>
+                    ${
+                      mod
+                        ? state.confirmDeleteCommentId === c.id
+                          ? `
+                            <button type="button" class="btn btn-danger btn-sm" data-confirm-del-comment="${escapeHtml(c.id)}">Confirmar exclusão</button>
+                            <button type="button" class="btn btn-outline btn-sm" data-cancel-del-comment>Cancelar</button>
+                          `
+                          : `<button type="button" class="btn btn-ghost btn-sm" style="color:var(--danger);" data-ask-del-comment="${escapeHtml(c.id)}">Excluir</button>`
+                        : ""
+                    }
                   </div>
                   ${replyBoxHtml}
                   ${repliesHtml}
@@ -5895,6 +5942,24 @@
         });
       });
 
+      app.querySelectorAll("[data-ask-del-comment]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.confirmDeleteCommentId = btn.dataset.askDelComment;
+          renderBookDetail();
+        });
+      });
+
+      app.querySelectorAll("[data-cancel-del-comment]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.confirmDeleteCommentId = null;
+          renderBookDetail();
+        });
+      });
+
+      app.querySelectorAll("[data-confirm-del-comment]").forEach((btn) => {
+        btn.addEventListener("click", () => handleDeleteComment(btn.dataset.confirmDelComment));
+      });
+
       app.querySelectorAll("[data-cancel-reply]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.replyingToId = null;
@@ -5958,7 +6023,21 @@
                     .map(
                       (rev) => `
                         <div class="comment-item" style="margin-top:0.25rem;">
-                          <div class="comment-date" style="margin-bottom:0.3rem;">Resenha publicada em ${formatDate(rev.created_at)}</div>
+                          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.3rem;">
+                            <div class="comment-date" style="margin-bottom:0;">Resenha publicada em ${formatDate(rev.created_at)}</div>
+                            ${
+                              isModerator(currentUser)
+                                ? state.confirmDeleteCommentId === rev.id
+                                  ? `
+                                    <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                                      <button type="button" class="btn btn-danger btn-sm" data-confirm-del-comment="${escapeHtml(rev.id)}">Confirmar exclusão</button>
+                                      <button type="button" class="btn btn-outline btn-sm" data-cancel-del-comment>Cancelar</button>
+                                    </div>
+                                  `
+                                  : `<button type="button" class="btn btn-ghost btn-sm" style="color:var(--danger);" data-ask-del-comment="${escapeHtml(rev.id)}">Excluir</button>`
+                                : ""
+                            }
+                          </div>
                           <div class="comment-body" style="margin-bottom:0;">${escapeHtml(rev.body)}</div>
                         </div>
                       `
@@ -6217,6 +6296,24 @@
           const found = personalBooks.find((b) => b.id === btn.dataset.editUb);
           if (found) openUserBookModal(found);
         });
+      });
+
+      app.querySelectorAll("[data-ask-del-comment]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.confirmDeleteCommentId = btn.dataset.askDelComment;
+          renderProfile();
+        });
+      });
+
+      app.querySelectorAll("[data-cancel-del-comment]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.confirmDeleteCommentId = null;
+          renderProfile();
+        });
+      });
+
+      app.querySelectorAll("[data-confirm-del-comment]").forEach((btn) => {
+        btn.addEventListener("click", () => handleDeleteComment(btn.dataset.confirmDelComment));
       });
 
       app.querySelectorAll("[data-ask-del-ub]").forEach((btn) => {
