@@ -3334,13 +3334,36 @@
       return /\.png(\?.*)?$/i.test(clean);
     }
 
-    function defaultCoinSvg() {
+    function defaultCoinSvg(tier = "gold") {
+      const palettes = {
+        bronze: { outer: "#C9854B", stroke: "#8C5222", inner: "#DF9E64", dash: "#9A5E2B", left: "#6E3E16", right: "#874F20" },
+        silver: { outer: "#C4C9CE", stroke: "#7F8790", inner: "#E1E5E9", dash: "#949CA4", left: "#5A626A", right: "#717A83" },
+        gold: { outer: "#E8B949", stroke: "#B7811A", inner: "#F6D478", dash: "#C58E22", left: "#9A6612", right: "#B77E1A" }
+      };
+      const p = palettes[tier] || palettes.gold;
       return `<svg class="coin-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="32" cy="32" r="29" fill="#E8B949" stroke="#B7811A" stroke-width="4"/>
-        <circle cx="32" cy="32" r="22" fill="#F6D478" stroke="#C58E22" stroke-width="2" stroke-dasharray="3 2"/>
-        <path d="M22 24C22 22.9 22.9 22 24 22H30C31.1 22 32 22.9 32 24V42C32 40.9 31.1 40 30 40H24C22.9 40 22 39.1 22 38V24Z" fill="#9A6612"/>
-        <path d="M42 24C42 22.9 41.1 22 40 22H34C32.9 22 32 22.9 32 24V42C32 40.9 32.9 40 34 40H40C41.1 40 42 39.1 42 38V24Z" fill="#B77E1A"/>
+        <circle cx="32" cy="32" r="29" fill="${p.outer}" stroke="${p.stroke}" stroke-width="4"/>
+        <circle cx="32" cy="32" r="22" fill="${p.inner}" stroke="${p.dash}" stroke-width="2" stroke-dasharray="3 2"/>
+        <path d="M22 24C22 22.9 22.9 22 24 22H30C31.1 22 32 22.9 32 24V42C32 40.9 31.1 40 30 40H24C22.9 40 22 39.1 22 38V24Z" fill="${p.left}"/>
+        <path d="M42 24C42 22.9 41.1 22 40 22H34C32.9 22 32 22.9 32 24V42C32 40.9 32.9 40 34 40H40C41.1 40 42 39.1 42 38V24Z" fill="${p.right}"/>
       </svg>`;
+    }
+
+    function getGenreTierInfo(achievedLevel) {
+      if (achievedLevel <= 5) {
+        return { tier: "bronze", label: "Bronze", defaultImage: "moedas/medalha-bronze.png" };
+      }
+      if (achievedLevel <= 12) {
+        return { tier: "silver", label: "Prata", defaultImage: "moedas/medalha-prata.png" };
+      }
+      return { tier: "gold", label: "Ouro", defaultImage: "moedas/medalha-ouro.png" };
+    }
+
+    function inferCoinTierFromItem(book) {
+      const text = `${book && book.coin_name ? book.coin_name : ""} ${book && book.coin_image_url ? book.coin_image_url : ""}`.toLowerCase();
+      if (text.includes("bronze")) return "bronze";
+      if (text.includes("prata") || text.includes("silver")) return "silver";
+      return "gold";
     }
 
     const KNOWN_COLLECTIBLE_PLURALS = {
@@ -3389,10 +3412,11 @@
 
     function renderCoinVisual(book) {
       const url = book && book.coin_image_url ? String(book.coin_image_url).trim() : "";
+      const tier = inferCoinTierFromItem(book);
       if (url) {
-        return `<img class="coin-img" src="${escapeHtml(url)}" alt="${escapeHtml(getCoinTitle(book))}" loading="lazy" />`;
+        return `<span style="display:inline-flex; width:100%; height:100%; align-items:center; justify-content:center;"><img class="coin-img" src="${escapeHtml(url)}" alt="${escapeHtml(getCoinTitle(book))}" loading="lazy" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';" /><span style="display:none; width:100%; height:100%;">${defaultCoinSvg(tier)}</span></span>`;
       }
-      return defaultCoinSvg();
+      return defaultCoinSvg(tier);
     }
 
     function formatDateTimeBR(isoStr) {
@@ -3511,7 +3535,8 @@
       { key: "liv_20", title: "Agora já é rotina", desc: "Leia 20 livros", metric: "livros_total", target: 20, collectible_name: "Medalha Só Foram 20" },
       { key: "liv_30", title: "Devorador de Livros", desc: "Leia 30 livros", metric: "livros_total", target: 30, collectible_name: "Medalha Só Foram 30" },
       { key: "liv_50", title: "Meia Centena", desc: "Leia 50 livros", metric: "livros_total", target: 50, collectible_name: "Medalha Meia Centena" },
-      { key: "liv_75", title: "Quase 100", desc: "Leia 75 livros", metric: "livros_total", target: 75, collectible_name: "Medalha Falta Pouco" }
+      { key: "liv_75", title: "Quase 100", desc: "Leia 75 livros", metric: "livros_total", target: 75, collectible_name: "Medalha Falta Pouco" },
+      { key: "liv_100", title: "Viciado", desc: "Leia 100 livros", metric: "livros_total", target: 100, collectible_name: "Medalha Viciado" }
     ];
 
     function stripAccents(str) {
@@ -3695,20 +3720,23 @@
       }
       const prevTarget = level * 5;
       const target = (level + 1) * 5;
+      const nextAchievedLevel = level + 1;
+      const tierInfo = getGenreTierInfo(nextAchievedLevel);
       const missionKey = `gen_${slug}_lv_${level}`;
       return {
         genre,
         slug,
         level,
+        tierInfo,
         missionKey,
         prevTarget,
         target,
         currentVal: count,
         canClaim: count >= target,
         collectible_name: ov && ov.collectible_name
-          ? `${ov.collectible_name} Nv. ${level + 1}`
-          : `Medalha ${genre} Nv. ${level + 1}`,
-        collectible_image_url: ov && ov.collectible_image_url ? ov.collectible_image_url : ""
+          ? `${ov.collectible_name} ${tierInfo.label} Nv. ${nextAchievedLevel}`
+          : `Medalha ${tierInfo.label} ${genre} Nv. ${nextAchievedLevel}`,
+        collectible_image_url: ov && ov.collectible_image_url ? ov.collectible_image_url : tierInfo.defaultImage
       };
     }
 
@@ -3811,7 +3839,7 @@
         }
       }
 
-      for (const { mc, trackKey, gSlug } of bestByTrack.values()) {
+      for (const { mc, score, trackKey, gSlug } of bestByTrack.values()) {
         if (seen.has(trackKey)) continue;
         seen.add(trackKey);
         const rawKey = String(mc.mission_key || "");
@@ -3819,8 +3847,10 @@
         let cName = mc.collectible_name || "Medalha do Clube";
         let subTitle = mc.mission_title || "Missão";
         if (gSlug) {
+          const tierInfo = getGenreTierInfo((Number(score) || 0) + 1);
           const ov = getMissionOverride(`gen_img_${gSlug}`);
           if (ov && ov.collectible_image_url) imgUrl = ov.collectible_image_url;
+          else if (!imgUrl) imgUrl = tierInfo.defaultImage;
         } else {
           const ov = getMissionOverride(rawKey);
           if (ov && ov.collectible_image_url) imgUrl = ov.collectible_image_url;
@@ -3900,14 +3930,25 @@
       return `${y}-${m}-${d}`;
     }
 
+    function getEffectiveReadingStartDate(book) {
+      if (!book) return null;
+      const entries = (state.data.schedule || [])
+        .filter((s) => s.book_id === book.id && s.start_date)
+        .map((s) => String(s.start_date).slice(0, 10))
+        .sort();
+      if (entries.length) return entries[0];
+      return book.reading_start_date ? String(book.reading_start_date).slice(0, 10) : null;
+    }
+
     function renderCoverTopMeta(book) {
       if (!book || book.section === "recommendations") return "";
-      const hasStart = Boolean(book.reading_start_date);
+      const effectiveStart = getEffectiveReadingStartDate(book);
+      const hasStart = Boolean(effectiveStart);
       const hasStatus = Boolean((book.reading_status || "").trim());
       if (!hasStart && !hasStatus) return "";
       return `
         <div class="book-cover-top-meta">
-          ${hasStart ? `<span class="cover-top-pill" title="Início da leitura">Início: ${formatDateBR(book.reading_start_date)}</span>` : "<span></span>"}
+          ${hasStart ? `<span class="cover-top-pill" title="Início da leitura">Início: ${formatDateBR(effectiveStart)}</span>` : "<span></span>"}
           ${hasStatus ? `<span class="cover-top-pill status-pill" title="Status da leitura">${escapeHtml(book.reading_status)}</span>` : ""}
         </div>
       `;
@@ -5036,8 +5077,9 @@
 
     function openStartDateModal(book) {
       if (!book) return;
+      const effectiveStart = getEffectiveReadingStartDate(book);
       document.getElementById("startDateBookId").value = book.id;
-      document.getElementById("startDateInput").value = book.reading_start_date ? String(book.reading_start_date).slice(0, 10) : "";
+      document.getElementById("startDateInput").value = effectiveStart ? String(effectiveStart).slice(0, 10) : "";
       openModal("startDateModal");
     }
 
@@ -5126,6 +5168,24 @@
       openModal("scheduleModal");
     }
 
+    async function syncBookStartDateFromSchedule(bookId, scheduleList) {
+      if (!bookId) return;
+      const dates = (scheduleList || [])
+        .filter((s) => s.book_id === bookId && s.start_date)
+        .map((s) => String(s.start_date).slice(0, 10))
+        .sort();
+      const nextStartDate = dates.length ? dates[0] : null;
+      if (USE_SUPABASE) {
+        await state.supabase
+          .from("books")
+          .update({ reading_start_date: nextStartDate })
+          .eq("id", bookId);
+      } else {
+        const book = (state.data.books || []).find((b) => b.id === bookId);
+        if (book) book.reading_start_date = nextStartDate;
+      }
+    }
+
     async function handleSaveSchedule(e) {
       e.preventDefault();
       const user = getCurrentUser();
@@ -5142,6 +5202,10 @@
         return;
       }
 
+      const existingEntry = editId
+        ? (state.data.schedule || []).find((s) => s.id === editId)
+        : null;
+      const prevBookId = existingEntry ? existingEntry.book_id : null;
       const payload = { book_id, start_date, end_date };
 
       if (USE_SUPABASE) {
@@ -5159,6 +5223,11 @@
             return;
           }
           await fetchSupabaseData();
+          await syncBookStartDateFromSchedule(book_id, state.data.schedule);
+          if (prevBookId && prevBookId !== book_id) {
+            await syncBookStartDateFromSchedule(prevBookId, state.data.schedule);
+          }
+          await fetchSupabaseData();
         } catch (err) {
           showToast("Erro ao salvar no cronograma: " + (err && err.message ? err.message : err));
           return;
@@ -5174,6 +5243,10 @@
         } else {
           state.data.schedule.push({ id: "sc_" + Date.now(), ...payload, created_at: new Date().toISOString() });
         }
+        await syncBookStartDateFromSchedule(book_id, state.data.schedule);
+        if (prevBookId && prevBookId !== book_id) {
+          await syncBookStartDateFromSchedule(prevBookId, state.data.schedule);
+        }
         saveDemoState();
       }
 
@@ -5182,7 +5255,7 @@
       closeModal("scheduleModal");
       document.getElementById("scheduleForm").reset();
       document.getElementById("scheduleEditId").value = "";
-      showToast(editId ? "Cronograma atualizado!" : "Leitura adicionada ao cronograma!");
+      showToast(editId ? "Cronograma e data de início atualizados!" : "Leitura adicionada ao cronograma e vinculada ao livro!");
       render();
     }
 
@@ -5216,6 +5289,9 @@
       const user = getCurrentUser();
       if (!isModerator(user)) return;
 
+      const removedEntry = (state.data.schedule || []).find((s) => s.id === scheduleId);
+      const affectedBookId = removedEntry ? removedEntry.book_id : null;
+
       if (USE_SUPABASE) {
         const { error } = await state.supabase.from("reading_schedule").delete().eq("id", scheduleId);
         if (error) {
@@ -5223,8 +5299,15 @@
           return;
         }
         await fetchSupabaseData();
+        if (affectedBookId) {
+          await syncBookStartDateFromSchedule(affectedBookId, state.data.schedule);
+          await fetchSupabaseData();
+        }
       } else {
         state.data.schedule = (state.data.schedule || []).filter((s) => s.id !== scheduleId);
+        if (affectedBookId) {
+          await syncBookStartDateFromSchedule(affectedBookId, state.data.schedule);
+        }
         saveDemoState();
       }
 
@@ -6843,14 +6926,16 @@
             <div class="detail-top-row">
               <span class="mod-tag">${isRecBook ? "Recomendação da comunidade" : "Clube 2027"}</span>
               ${
-                !isRecBook && (book.reading_start_date || (book.reading_status || "").trim())
-                  ? `
+                (() => {
+                  const effectiveStart = getEffectiveReadingStartDate(book);
+                  if (isRecBook || (!effectiveStart && !(book.reading_status || "").trim())) return "";
+                  return `
                     <div class="detail-status-group">
-                      ${book.reading_start_date ? `<span class="detail-info-pill">Início: ${formatDateBR(book.reading_start_date)}</span>` : ""}
+                      ${effectiveStart ? `<span class="detail-info-pill">Início: ${formatDateBR(effectiveStart)}</span>` : ""}
                       ${(book.reading_status || "").trim() ? `<span class="detail-info-pill status">${escapeHtml(book.reading_status)}</span>` : ""}
                     </div>
-                  `
-                  : ""
+                  `;
+                })()
               }
             </div>
             <h1>${escapeHtml(book.title)}</h1>
