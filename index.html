@@ -6485,7 +6485,7 @@
           : `<div class="empty-state">${
               query
                 ? "Nenhum livro encontrado com esse filtro."
-                : "Ainda não há recomendações publicadas. Seja o primeiro a recomendar um livro!"
+                : "Ainda não há recomendações publicadas. Adicione um livro no seu perfil e clique no botão \"recomendar\" para compartilhar!"
             }</div>`;
         mainContentHtml = recsCardsHtml;
       } else {
@@ -6582,16 +6582,14 @@
             <h1>${isRecsTab ? "Recomendações dos leitores" : "Clube 2027"}</h1>
             ${
               isRecsTab
-                ? `<p>Sugestões de leitura enviadas pela comunidade. Recomende um livro, dê sua nota de 0 a 11 e converse nos comentários.</p>`
+                ? `<p>Para compartilhar um livro, adicione no seu perfil e clique no botão "recomendar".</p>`
                 : ""
             }
           </div>
           ${
-            isRecsTab
-              ? `<button type="button" class="btn btn-primary" id="btnAddRecHero">+ Recomendar livro</button>`
-              : mod
-                ? `<button type="button" class="btn btn-mod" id="btnAddBookHero">+ Publicar novo livro</button>`
-                : ""
+            !isRecsTab && mod
+              ? `<button type="button" class="btn btn-mod" id="btnAddBookHero">+ Publicar novo livro</button>`
+              : ""
           }
         </section>
 
@@ -6686,8 +6684,6 @@
       const addHero = document.getElementById("btnAddBookHero");
       if (addHero) addHero.addEventListener("click", () => openAddBookModal());
 
-      const addRecHero = document.getElementById("btnAddRecHero");
-      if (addRecHero) addRecHero.addEventListener("click", () => openRecBookModal(null));
 
       app.querySelectorAll("[data-new-ann]").forEach((btn) => {
         btn.addEventListener("click", () => openAnnouncementModal(null));
